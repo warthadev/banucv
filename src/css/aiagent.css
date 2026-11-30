@@ -737,6 +737,15 @@
   align-items: center;
 }
 
+/* Gambar kiriman user rata KANAN, bukan kiri: carousel gambar itu flex
+   horizontal. JANGAN pakai justify-content: flex-end di sini — kalau
+   total gambar lebih lebar dari layar, gambar pertama jadi terpotong di
+   kiri dan tidak bisa di-scroll (sudah terbukti di Chromium: firstL -440).
+   margin-left: auto di gambar pertama aman: kalau muat, grup gambar
+   terdorong ke kanan; kalau overflow, margin jadi 0 dan scroll jalan
+   normal seperti sebelumnya. Gambar bot tetap di kiri. */
+.aiagent-message.user .aiagent-message-images .aiagent-message-image:first-child { margin-left: auto; }
+
 .aiagent-message.user .aiagent-message-images .aiagent-message-image,
 .aiagent-message.bot .aiagent-message-images .aiagent-message-image {
   flex: 0 0 auto;

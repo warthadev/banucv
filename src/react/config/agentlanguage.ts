@@ -24,6 +24,7 @@ export interface AgentProcessStrings {
   understanding: string;
   usingTool: string;
   toolDone: string;
+  runningOnKaggle: string;
 }
 
 export const AGENT_PROCESS_STRINGS: Record<AgentLanguage, AgentProcessStrings> = {
@@ -40,6 +41,7 @@ export const AGENT_PROCESS_STRINGS: Record<AgentLanguage, AgentProcessStrings> =
     understanding: "Memahami permintaan…",
     usingTool: "Memakai tool",
     toolDone: "selesai",
+    runningOnKaggle: "Berjalan di Kaggle",
   },
   en: {
     working: "Working…",
@@ -54,6 +56,7 @@ export const AGENT_PROCESS_STRINGS: Record<AgentLanguage, AgentProcessStrings> =
     understanding: "Understanding the request…",
     usingTool: "Using tool",
     toolDone: "done",
+    runningOnKaggle: "Running on Kaggle",
   },
 };
 

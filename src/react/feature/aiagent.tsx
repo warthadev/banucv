@@ -53,8 +53,40 @@ const ProcessBlock: React.FC<{ steps: ProcessStep[]; live: boolean; open: boolea
   const running = steps.filter((step) => step.status === "running");
   const failed = steps.filter((step) => step.status === "error").length;
   const toolCount = steps.filter((step) => step.kind === "tool").length;
+  // Timer per langkah yang sedang jalan: dicatat saat langkah pertama kali
+  // terlihat "running", supaya user melihat "Running on Kaggle · 42s" dan
+  // tahu prosesnya hidup — bukan diam. Berhenti saat live selesai.
+  const startedAtRef = useRef(new Map<string, number>());
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    if (!live) return;
+    const id = window.setInterval(() => setTick((t) => t + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [live]);
+  useEffect(() => {
+    const now = Date.now();
+    for (const step of steps) {
+      if (step.status === "running" && !startedAtRef.current.has(step.id)) startedAtRef.current.set(step.id, now);
+      if (step.status !== "running") startedAtRef.current.delete(step.id);
+    }
+  }, [steps]);
+  const elapsedFor = (step: ProcessStep): number | null => {
+    const started = startedAtRef.current.get(step.id);
+    if (step.status !== "running" || started === undefined) return null;
+    return Math.max(0, Math.floor((Date.now() - started) / 1000));
+  };
+  const displayTitle = (step: ProcessStep): string => {
+    const elapsed = elapsedFor(step);
+    if (step.tool === "run_bash" && step.status === "running") {
+      return elapsed === null ? strings.runningOnKaggle : `${strings.runningOnKaggle} · ${elapsed}s`;
+    }
+    return elapsed === null ? step.title : `${step.title} · ${elapsed}s`;
+  };
+  const liveTitle = live
+    ? (running.length > 0 ? displayTitle(running[running.length - 1]) : strings.working)
+    : "";
   const title = live
-    ? (running[running.length - 1]?.title || strings.working)
+    ? liveTitle
     : `${strings.process} · ${toolCount > 0 ? `${toolCount} tool${lang === "en" && toolCount > 1 ? "s" : ""}` : `${steps.length} ${strings.steps}`}${failed ? ` · ${failed} ${strings.failed}` : ""}`;
   return (
     <div className={`aiagent-process${live ? " live" : ""}`}>
@@ -83,7 +115,7 @@ const ProcessBlock: React.FC<{ steps: ProcessStep[]; live: boolean; open: boolea
               </span>
               <div className="aiagent-process-body">
                 <div className="aiagent-process-step-title">
-                  {step.title}
+                  {displayTitle(step)}
                   {step.detail && step.tool !== "run_bash" ? <span className="aiagent-process-detail"> {step.detail}</span> : null}
                 </div>
                 {step.tool === "run_bash" && terminalCommand(step.detail) ? (

@@ -5807,3 +5807,10 @@
     display: none !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-bc-current,
+  .cloudview-bc-file-name {
+    font-size: clamp(24px, 6vw, 30px) !important;
+  }
+}

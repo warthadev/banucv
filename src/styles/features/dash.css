@@ -1505,3 +1505,7 @@
     margin-top: 14px;
   }
 }
+
+.dash-tools-toolbar {
+  justify-content: flex-end;
+}

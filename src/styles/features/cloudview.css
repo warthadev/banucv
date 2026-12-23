@@ -5441,3 +5441,10 @@
 .cva-country-list {
   max-height: 150px;
 }
+
+.cva-modal,
+.cva-modal *,
+.cloudroot-modal,
+.cloudroot-modal * {
+  border-radius: 16px;
+}

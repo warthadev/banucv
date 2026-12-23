@@ -1442,3 +1442,14 @@
   top: 50%;
   transform: translateY(-50%);
 }
+
+.settings-page-container .content-wrapper {
+  width: min(100%, 1240px);
+  padding-inline: 20px;
+}
+
+@media (min-width: 1024px) {
+  .settings-page-container .content-wrapper {
+    padding-inline: 40px;
+  }
+}

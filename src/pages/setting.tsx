@@ -14,8 +14,8 @@ const SettingsPage: React.FC = () => {
   const isSettingsLoading = isProfileLoading;
 
   return (
-    <div className="settings-page-container global-page">
-      <main className="content-wrapper global-wrapper" aria-busy={isSettingsLoading}>
+    <div className="settings-page-container">
+      <main className="content-wrapper" aria-busy={isSettingsLoading}>
         <header className="settings-header">
           <div className="header-left">
             <h1 className="header-title"><span>Control Center</span></h1>

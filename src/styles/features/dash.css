@@ -1782,3 +1782,27 @@
 .dash-tools-count {
   font-size: 16px;
 }
+
+.dash-tools-count {
+  font-size: 13px;
+}
+
+.dash-tools-count span {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dash-tools-search input,
+.dash-tool-row,
+.dash-tool-open,
+.dash-tools-filters button,
+.dash-tools-empty button {
+  border-radius: 16px;
+}
+
+@media (max-width: 600px) {
+  .dash-tools-menu > button,
+  .dash-tools-menu nav {
+    border-radius: 16px;
+  }
+}

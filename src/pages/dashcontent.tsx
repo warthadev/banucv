@@ -625,7 +625,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
             <button key={category} type="button" className={toolCategory === category ? "is-active" : ""} onClick={() => setToolCategory(category)}>{category}</button>
           ))}
         </div>
-        <p className="dash-tools-count">Showing {visibleTools.length} of {projectItems.length} tools</p>
+        <p className="dash-tools-count"><span>Showing</span> {visibleTools.length} of {projectItems.length} tools</p>
         <div className="dash-tools-list">
           {visibleTools.length === 0 && (
             <div className="dash-tools-empty">

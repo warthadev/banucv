@@ -200,8 +200,6 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
   const handleLogout = useCallback(async () => { if (clearSession) await clearSession(); }, [clearSession]);
 
   const handleRootClick = useCallback(() => {
-    // The first breadcrumb item is the source root: it always goes to the source home,
-    // never to the Repositories list (that has its own breadcrumb item).
     handleBackToRoot();
   }, [handleBackToRoot]);
 
@@ -419,4 +417,3 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
   );
 };
 
-export default CloudViewPack;

@@ -1,4 +1,4 @@
-// src/react/feature/barcode.tsx - UPDATED: Inline styles moved to CSS classes
+// src/react/feature/barcode.tsx
 import React, { useState, useRef, useMemo } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { motion, AnimatePresence } from "framer-motion";

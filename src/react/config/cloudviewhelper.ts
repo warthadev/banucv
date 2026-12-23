@@ -22,7 +22,6 @@ export interface SortableItem {
   _isFolder?: boolean;
 }
 
-export const SORT_FIELDS: readonly SortField[] = ['name', 'date', 'size', 'type'];
 
 export const sortItems = <T extends SortableItem>(
   items: readonly T[],

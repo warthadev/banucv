@@ -1,3 +1,4 @@
+// src/react/default/settingagent.tsx
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { AlertCircle, Check, CheckCircle, Copy, Eye, EyeOff, LoaderCircle, Save, ShieldCheck } from "lucide-react";
@@ -157,9 +158,7 @@ const SettingAgent: React.FC<SettingAgentProps> = ({ onLoadingChange = ignoreLoa
         setCopyStatus("copied");
         return;
       }
-    } catch {
-      // Fall back for browsers without clipboard permission/API support.
-    }
+    } catch { void 0; }
 
     const textarea = document.createElement("textarea");
     textarea.value = enteredKey;

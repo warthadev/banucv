@@ -1,14 +1,9 @@
-/* ============================================= */
-/* COLLECT PHOTO - MODERN DASHBOARD STYLE        */
-/* ============================================= */
-
+/* src/css/collectphoto.css */
 .collectphoto-container {
   min-height: 100vh;
   background: var(--global-color-background);
   padding: 80px 5% 40px;
 }
-
-/* Header */
 .collectphoto-header {
   max-width: 1400px;
   margin: 0 auto 48px;
@@ -31,8 +26,6 @@
   font-size: var(--global-font-size-0-95rem);
   margin-bottom: 32px;
 }
-
-/* Controls */
 .collectphoto-controls {
   display: flex;
   justify-content: center;
@@ -76,8 +69,6 @@
 .collectphoto-search input::placeholder {
   color: var(--global-color-text-muted);
 }
-
-/* Toggle Switch Modern */
 .collectphoto-toggle {
   display: flex;
   background: var(--global-color-surface);
@@ -124,8 +115,6 @@
   z-index: 0;
   transition: left 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), width 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
 }
-
-/* Grid Cards */
 .collectphoto-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -208,8 +197,6 @@
   font-size: var(--global-font-size-0-7rem);
   color: var(--global-color-text-muted);
 }
-
-/* Loading & Error States */
 .collectphoto-loading,
 .collectphoto-error {
   display: flex;
@@ -244,8 +231,6 @@
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
-
-/* Empty State */
 .collectphoto-empty {
   grid-column: 1 / -1;
   text-align: center;
@@ -268,10 +253,6 @@
   opacity: 0.7;
   margin-top: 4px;
 }
-
-/* ============================================= */
-/* MODAL - PREMIUM DESIGN                       */
-/* ============================================= */
 .collectphoto-modal-overlay {
   position: fixed;
   top: 0;
@@ -296,10 +277,7 @@
   overflow-y: auto;
   position: relative;
   box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
-  /* border: 1px solid var(--border-color); */
 }
-
-/* Custom scrollbar */
 .collectphoto-modal::-webkit-scrollbar {
   width: 5px;
 }
@@ -311,8 +289,6 @@
   background: var(--global-color-accent);
   border-radius: 10px;
 }
-
-/* Tombol close - SOLID */
 .modal-close {
   position: absolute;
   top: 30px;
@@ -329,7 +305,6 @@
   color: var(--global-color-text);
   z-index: 10;
   transition: all 0.2s;
-  /* box-shadow: 0 2px 8px rgba(0,0,0,0.1); */
 }
 
 .modal-close:hover {
@@ -337,23 +312,17 @@
   color: white;
   border-color: var(--global-color-accent);
 }
-
-/* Modal Content Layout */
 .modal-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px;
   padding: 32px;
 }
-
-/* Photo Carousel Section */
 .modal-photo-section {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
-
-/* Pastikan carousel-root memiliki ruang untuk dot */
 .carousel-root {
   width: 100%;
   position: relative;
@@ -379,8 +348,6 @@
   height: 100%;
   object-fit: cover;
 }
-
-/* Overlay pada foto (tanpa badge teks) */
 .carousel-overlay {
   position: absolute;
   bottom: 0;
@@ -474,11 +441,6 @@
   height: 100%;
   color: var(--global-color-text-muted);
 }
-
-/* ============================================= */
-/* DOT CAROUSEL - DITEMPATKAN DI BAWAH FOTO     */
-/* ============================================= */
-/* Reset semua posisi dot carousel */
 .carousel .control-dots {
   position: relative !important;
   bottom: auto !important;
@@ -498,8 +460,6 @@
   z-index: 5 !important;
   height: auto !important;
 }
-
-/* Gaya dot */
 .carousel .control-dots .dot {
   background: var(--global-color-text-muted) !important;
   box-shadow: none !important;
@@ -519,8 +479,6 @@
   border-radius: 10px !important;
   opacity: 1 !important;
 }
-
-/* Data Container */
 .modal-details-container {
   background: var(--global-color-background);
   border-radius: 20px;
@@ -588,8 +546,6 @@
   max-width: 70%;
   display: inline-block;
 }
-
-/* Fullscreen Image Modal */
 .fullscreen-overlay {
   position: fixed;
   top: 0;
@@ -629,8 +585,6 @@
 .fullscreen-close:hover {
   background: var(--global-color-accent);
 }
-
-/* Responsive */
 @media (max-width: 800px) {
   .collectphoto-modal {
     max-width: 95%;
@@ -745,19 +699,6 @@
   }
 }
 
-/* ============================================= */
-/* CUSTOM DOTS - DITEMPATKAN DI BAWAH FOTO      */
-/* ============================================= */
-
-.custom-dots-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin-top: 20px;
-  padding: 8px 0;
-}
-
 .custom-dots {
   display: flex;
   justify-content: center;
@@ -789,8 +730,6 @@
   opacity: 0.8;
   transform: scale(1.1);
 }
-
-/* Sembunyikan dot bawaan carousel */
 .carousel .control-dots {
   display: none !important;
 }

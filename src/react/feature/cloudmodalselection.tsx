@@ -1029,7 +1029,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
   );
 };
 
-export interface CloudModalSelectionProps {
+interface CloudModalSelectionProps {
   renameOpen: boolean;
   renameValue: string;
   renameTarget: SelectionTarget;

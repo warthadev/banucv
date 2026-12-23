@@ -1,10 +1,4 @@
-// Tampilan AI Agent selalu berbahasa Inggris (permintaan user 2026-11-26):
-// semua label Proses, tombol, dan info token pakai Inggris, apa pun bahasa
-// browser. Bahasa JAWABAN AI tetap mengikuti bahasa yang dipakai user di
-// chat (aturan "Reply in the user's language" di system prompt) — kalau
-// jawaban juga mau dipaksa Inggris, itu perubahan terpisah di system prompt.
-// Bahasa lain jatuh ke Inggris. Tambah bahasa baru = tambah satu entri di
-// AGENT_PROCESS_STRINGS (dan AGENT_STRINGS di workerlocal.py untuk label tool).
+// src/react/config/agentlanguage.ts
 export type AgentLanguage = "id" | "en";
 
 export const detectAgentLanguage = (): AgentLanguage => {
@@ -27,7 +21,7 @@ export interface AgentProcessStrings {
   runningOnKaggle: string;
 }
 
-export const AGENT_PROCESS_STRINGS: Record<AgentLanguage, AgentProcessStrings> = {
+const AGENT_PROCESS_STRINGS: Record<AgentLanguage, AgentProcessStrings> = {
   id: {
     working: "Bekerja…",
     process: "Proses",
@@ -63,17 +57,10 @@ export const AGENT_PROCESS_STRINGS: Record<AgentLanguage, AgentProcessStrings> =
 export const getAgentProcessStrings = (lang: AgentLanguage): AgentProcessStrings =>
   AGENT_PROCESS_STRINGS[lang];
 
-// Konteks waktu untuk AI Local: zona waktu browser, waktu lokal saat ini, dan
-// locale. Dikirim di tiap chat supaya worker tahu waktu dan tanggal. Data diri
-// user (nama, tempat tinggal) SENGAJA tidak dikirim: AI mengetahuinya hanya
-// dari isi chat dan ingatan tersimpan, bukan dari catatan konteks.
 export interface AgentUserContext {
   timezone: string;
   local_time: string;
   locale: string;
-  // Tanggal & jam yang sudah bisa dibaca manusia (mis. "Thursday, 26 November
-  // 2026", "11:03") supaya AI bisa langsung menjawab pertanyaan tanggal/jam
-  // tanpa harus mengurai ISO.
   date: string;
   time: string;
 }
@@ -86,8 +73,6 @@ export const detectUserContext = (): AgentUserContext => {
   } catch {
     timezone = "UTC";
   }
-  // Waktu lokal user dengan offset-nya (misal 2026-11-25T22:20:00+07:00),
-  // bukan toISOString() yang selalu UTC dan bisa bikin AI salah baca jam user.
   const pad = (n: number) => String(n).padStart(2, "0");
   const offsetMin = -now.getTimezoneOffset();
   const sign = offsetMin >= 0 ? "+" : "-";
@@ -97,7 +82,6 @@ export const detectUserContext = (): AgentUserContext => {
     `T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}` +
     `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
   const locale = typeof navigator !== "undefined" ? (navigator.language || "") : "";
-  // Tanggal & jam yang bisa dibaca manusia, mengikuti locale browser.
   let date = "";
   let time = "";
   try {
@@ -116,8 +100,7 @@ export const detectUserContext = (): AgentUserContext => {
   };
 };
 
-// Label tampilan tool — sama dengan AGENT_STRINGS di workerlocal.py.
-export const AGENT_TOOL_LABELS: Record<string, Record<AgentLanguage, string>> = {
+const AGENT_TOOL_LABELS: Record<string, Record<AgentLanguage, string>> = {
   list_dir: { id: "Memeriksa isi folder…", en: "Checking folder contents…" },
   read_file: { id: "Membaca file…", en: "Reading file…" },
   patch_file: { id: "Mengedit file…", en: "Editing file…" },

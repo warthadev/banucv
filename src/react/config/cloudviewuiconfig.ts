@@ -1,17 +1,16 @@
 // src/react/config/cloudviewuiconfig.ts
-
 export const SIDEBAR_MIN_WIDTH = 160;
 export const SIDEBAR_MAX_WIDTH = 500;
 export const LONG_PRESS_DURATION = 500;
 export const CACHE_TTL = 5 * 60 * 1000;
-export const MAX_CONCURRENT_THUMBS = 4;
-export const MAX_CACHE_SIZE = 100;
-export const VIDEO_THUMB_PERCENT = 0.25;
+const MAX_CONCURRENT_THUMBS = 4;
+const MAX_CACHE_SIZE = 100;
+const VIDEO_THUMB_PERCENT = 0.25;
 export const VIDEO_THUMB_TIMEOUT = 20000;
 export const VIDEO_METADATA_TIMEOUT = 5000;
 export const VIDEO_THUMB_FORMAT = 'image/jpeg';
 export const VIDEO_THUMB_QUALITY = 0.75;
-export const MIN_VALID_BLOB_BYTES = 512;
+const MIN_VALID_BLOB_BYTES = 512;
 export const IMG_RENDER_TIMEOUT = 3000;
 export const FINGERPRINT_HEAD_BYTES = 64 * 1024;
 export const THUMB_CACHE_VERSION = 'v2';
@@ -23,8 +22,8 @@ export const VIDEO_TRUNCATED_SAFETY = 0.6;
 export const THUMB_MAX_AUTO_RETRIES = 2;
 export const THUMB_RETRY_BASE_DELAY = 1500;
 export const VIDEO_CANDIDATE_PERCENTS = [VIDEO_THUMB_PERCENT, 0.1, 0.5, 0.02];
-export const VRES_STORAGE_KEY = 'cloudview_vres_v1';
-export const VRES_MAX_ENTRIES = 3000;
+const VRES_STORAGE_KEY = 'cloudview_vres_v1';
+const VRES_MAX_ENTRIES = 3000;
 export const REPO_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$/;
 
 export type ResTier = '4K' | '2K' | 'FHD' | 'HD' | 'SD';
@@ -38,16 +37,14 @@ export const RES_TIER_COLORS: Record<ResTier, string> = {
 };
 
 export const thumbnailCache = new Map<string, { url: string; timestamp: number }>();
-export const videoResCache = new Map<string, { w: number; h: number }>();
-export const videoResListeners = new Map<string, Set<() => void>>();
+const videoResCache = new Map<string, { w: number; h: number }>();
+const videoResListeners = new Map<string, Set<() => void>>();
 
-export let videoResLoaded = false;
-export let videoResPersistTimer: ReturnType<typeof setTimeout> | null = null;
+let videoResLoaded = false;
+let videoResPersistTimer: ReturnType<typeof setTimeout> | null = null;
 
-export const setVideoResLoaded = (val: boolean) => { videoResLoaded = val; };
-export const setVideoResPersistTimer = (val: ReturnType<typeof setTimeout> | null) => { videoResPersistTimer = val; };
 
-export const cleanupCache = () => {
+const cleanupCache = () => {
   const now = Date.now();
   for (const [key, value] of thumbnailCache) {
     if (now - value.timestamp > CACHE_TTL) {
@@ -135,7 +132,7 @@ export const getResolutionTier = (w: number, h: number): ResTier => {
 
 export const videoResKey = (url: string, size?: number): string => `${(url || '').split('?')[0]}|${size || 0}`;
 
-export const loadVideoResCache = () => {
+const loadVideoResCache = () => {
   if (videoResLoaded) return;
   videoResLoaded = true;
   try {

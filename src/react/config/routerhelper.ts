@@ -1,3 +1,4 @@
+// src/react/config/routerhelper.ts
 import { getAuth } from "./firebase";
 import { AI_AGENT_API_BASE } from "./api";
 import { extractAgentModels, type AgentModel } from "./agentmodels";
@@ -55,7 +56,6 @@ export const saveOpenRouterCredentials = async (apiKey: string): Promise<OpenRou
   const normalizedKey = apiKey.trim();
   const { idToken } = await getAuthenticatedUser();
   const body: Record<string, string> = { provider: "openrouter" };
-  // Empty means verify and migrate this account's existing saved key.
   if (normalizedKey) body.api_key = normalizedKey;
   const data = await requestAgent(idToken, "/agent/keys", "PUT", body);
   if (typeof data.apiKey !== "string" || !data.apiKey) {
@@ -96,7 +96,3 @@ export const loadOpenRouterModelCatalog = async (): Promise<AgentModel[]> => {
   return extractAgentModels(data);
 };
 
-export const clearOpenRouterCredentials = async (): Promise<void> => {
-  const { idToken } = await getAuthenticatedUser();
-  await requestAgent(idToken, "/agent/keys/openrouter", "DELETE");
-};

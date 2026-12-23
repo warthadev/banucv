@@ -1,18 +1,14 @@
-/* Import Font */
+/* src/css/global-style.css */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
 
 :root {
   --font-family-ui: 'Inter', system-ui, -apple-system, sans-serif;
 }
-
-/* Typography & Global Styles */
 body {
   font-family: var(--font-family-ui);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-/* Link Styling */
 a {
   text-decoration: none;
   color: inherit;
@@ -22,9 +18,7 @@ a {
 a:hover {
   opacity: 0.8;
 }
-
-/* Button & Interactive Elements */
-button, .btn {
+button {
   cursor: pointer;
   outline: none;
   font-family: inherit;
@@ -38,8 +32,6 @@ button, .btn {
 input, select, textarea {
   font-family: inherit;
 }
-
-/* Scrollbar - Chrome/Edge/Safari */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -56,20 +48,14 @@ input, select, textarea {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--global-color-text-muted);
 }
-
-/* Scrollbar - Firefox */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--global-color-border) var(--global-color-background);
 }
-
-/* Selection Color */
 ::selection {
   background-color: var(--global-color-accent);
   color: var(--global-color-on-accent);
 }
-
-/* Animasi spin untuk Loader */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }

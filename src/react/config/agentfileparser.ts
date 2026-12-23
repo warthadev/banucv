@@ -1,3 +1,4 @@
+// src/react/config/agentfileparser.ts
 export interface ParsedAgentFile {
   name: string;
   content: string;
@@ -75,7 +76,6 @@ export const parseAgentFile = async (file: File, name = file.name): Promise<Pars
   return { name, content, type: file.type };
 };
 
-export const KAGGLE_UPLOAD_LIMIT_BYTES = 20 * 1024 * 1024;
 
 const KAGGLE_STAGE_EXTENSIONS = new Set([
   "pdf", "doc", "docx", "ppt", "pptx",
@@ -86,9 +86,8 @@ const KAGGLE_STAGE_EXTENSIONS = new Set([
   "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff",
 ]);
 
-export const fileExtensionOf = (name: string): string => name.split(/[/\\]/).pop()?.split(".").pop()?.toLowerCase() || "";
+const fileExtensionOf = (name: string): string => name.split(/[/\\]/).pop()?.split(".").pop()?.toLowerCase() || "";
 
-/** File yang lebih baik diproses di sandbox Kaggle daripada diekstrak di browser. */
 export const shouldStageFileOnKaggle = (file: File, name = file.name): boolean => {
   const extension = fileExtensionOf(name);
   if (KAGGLE_STAGE_EXTENSIONS.has(extension)) return true;

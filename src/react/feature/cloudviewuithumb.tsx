@@ -4,7 +4,7 @@ import { Video, Music, File, HardDrive, Mic, Sticker, Gift, Camera, Folder } fro
 import { getColor } from '@config/telegram';
 import { getThumb, setThumb } from '@config/thumbnailstore';
 import { fetchWithGlobalCache } from '@config/imagecache';
-import { resolveHfSignedUrl } from '@system/mediarender';
+import { resolveHfSignedUrl } from '@system/mediavideo';
 import {
   CACHE_TTL, VIDEO_THUMB_TIMEOUT, VIDEO_METADATA_TIMEOUT, VIDEO_THUMB_FORMAT, VIDEO_THUMB_QUALITY,
   IMG_RENDER_TIMEOUT, FINGERPRINT_HEAD_BYTES, THUMB_CACHE_VERSION,
@@ -380,7 +380,6 @@ interface ThumbnailImageProps {
   fileSize?: number;
   fileName?: string;
   fallbackUrl?: string;
-  /** Ikon/warna placeholder saat loading atau gagal (default: sama dengan type). */
   iconType?: string;
 }
 
@@ -464,14 +463,12 @@ export const ThumbnailImage: React.FC<ThumbnailImageProps> = ({ url, alt, type, 
       if (cancelled) { releaseThumbSlot(); return; }
       try {
         try {
-          // Untuk video asli (bukan thumb jpg) jangan di-fetch penuh lewat cache global.
           if (useFallback && type === 'video') throw new Error('skip-global-for-video');
           const globalUrl = await fetchWithGlobalCache(activeUrl, token);
           if (cancelled) return;
           thumbnailCache.set(activeUrl, { url: globalUrl, timestamp: Date.now() });
           setImgSrc(globalUrl); setLoading(false); return;
         } catch (err: unknown) {
-          // Thumb belum ada / 404 -> langsung pakai file asli.
           if (fallbackUrl && !useFallback) { if (!cancelled) setFallbackFor(url); return; }
           console.warn(
             'Global cache failed, falling back to manual fetch',
@@ -570,8 +567,6 @@ export const ThumbnailImage: React.FC<ThumbnailImageProps> = ({ url, alt, type, 
     if (!imgSrc) return;
     if (renderTimeoutRef.current) clearTimeout(renderTimeoutRef.current);
     renderTimeoutRef.current = setTimeout(() => {
-      // Gambar bisa selesai load sebelum timer ini dipasang (onLoad sudah lewat),
-      // jadi cek langsung ke elemen: kalau sudah tampil, jangan di-retry.
       const el = imgRef.current;
       if (el && el.complete && el.naturalWidth > 0) return;
       handleRetryOnce();

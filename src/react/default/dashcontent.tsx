@@ -282,7 +282,6 @@ const techItems: TechItem[] = [
       "eslint-plugin-react-refresh",
       "@types/node",
       "@types/react",
-      "@types/prismjs",
     ],
   },
 ];

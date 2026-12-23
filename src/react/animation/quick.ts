@@ -1,7 +1,6 @@
 // src/react/animation/quick.ts
 import type { Variants } from "framer-motion";
 
-// path quickMenuVariants: animasi untuk dropdown menu quick access
 export const quickMenuVariants: Variants = {
   initial: { opacity: 0, y: 10, scale: 0.95 },
   animate: { 
@@ -24,7 +23,6 @@ export const quickMenuVariants: Variants = {
   }
 };
 
-// path quickToggleVariants: animasi untuk tombol toggle quick access
 export const quickToggleVariants: Variants = {
   idle: { 
     scale: 1,
@@ -49,7 +47,6 @@ export const quickToggleVariants: Variants = {
   }
 };
 
-// path quickItemVariants: animasi untuk setiap item dalam dropdown
 export const quickItemVariants: Variants = {
   hidden: { opacity: 0, x: -5 },
   visible: (custom: number) => ({
@@ -71,27 +68,7 @@ export const quickItemVariants: Variants = {
   }
 };
 
-// path quickWrapperVariants: animasi untuk posisi wrapper (responsif terhadap player)
-export const quickWrapperVariants: Variants = {
-  withPlayer: { 
-    bottom: 110,
-    right: '5%',
-    transition: { 
-      duration: 0.2,
-      ease: "easeOut"
-    }
-  },
-  withoutPlayer: { 
-    bottom: 24,
-    right: '5%',
-    transition: { 
-      duration: 0.2,
-      ease: "easeOut"
-    }
-  }
-};
 
-// path quickOverlayVariants: animasi untuk overlay
 export const quickOverlayVariants: Variants = {
   initial: { opacity: 0 },
   animate: { 

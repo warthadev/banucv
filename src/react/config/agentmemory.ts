@@ -1,3 +1,4 @@
+// src/react/config/agentmemory.ts
 import { getAuth } from "./firebase";
 import { AI_AGENT_API_BASE } from "./api";
 

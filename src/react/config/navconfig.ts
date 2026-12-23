@@ -1,13 +1,12 @@
+// src/react/config/navconfig.ts
 import { FiHome, FiHeart, FiSettings } from "react-icons/fi";
 
-// Data Link Navigasi
 export const navLinks = [
   { to: "/", label: "Home", icon: FiHome },
   { to: "/donation", label: "Support", icon: FiHeart },
   { to: "/setting", label: "Setting", icon: FiSettings },
 ];
 
-// Animasi Hamburger
 export const hamburgerVariants = {
   line1: { 
     closed: { rotate: 0, translateY: 0 }, 
@@ -23,7 +22,6 @@ export const hamburgerVariants = {
   },
 };
 
-// Animasi Dropdown Mobile
 export const dropdownVariants = {
   initial: { opacity: 0, y: -10, scale: 0.95 },
   animate: { opacity: 1, y: 0, scale: 1 },

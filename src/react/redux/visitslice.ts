@@ -6,7 +6,6 @@ interface VisitState {
   hasVisited: boolean;
 }
 
-// path loadVisitFromStorage: fungsi helper untuk baca dari localStorage
 const loadVisitFromStorage = () => {
   const hasVisited = localStorage.getItem("hasVisitedBefore") === "true";
   return { hasVisited };

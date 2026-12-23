@@ -85,8 +85,6 @@ const Visit: React.FC<VisitProps> = ({ onComplete }) => {
       unlockEvents.forEach((evt) => document.removeEventListener(evt, retryOnGesture, true));
     };
 
-    // Browsers block autoplay until the visitor interacts with the page. When the
-    // first attempt is rejected, wait for the first tap/click/key press and retry.
     function retryOnGesture() {
       if (!isCurrentStep) { removeUnlockListeners(); return; }
       audio!.play()
@@ -94,7 +92,7 @@ const Visit: React.FC<VisitProps> = ({ onComplete }) => {
           removeUnlockListeners();
           if (isCurrentStep) setIsArchenaPlaying(true);
         })
-        .catch(() => { /* keep listeners; try again on the next gesture */ });
+        .catch(() => {  });
     }
 
     const playAudio = async () => {

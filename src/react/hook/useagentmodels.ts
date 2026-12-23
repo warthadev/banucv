@@ -1,3 +1,4 @@
+// src/react/hook/useagentmodels.ts
 import { useState, useCallback, useEffect, useRef } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { getAuth } from "@config/firebase";
@@ -6,7 +7,7 @@ import type { AgentModel } from "@config/agentmodels";
 
 export const ROUTER_CREDENTIAL_UPDATED_EVENT = "openRouterCredentialUpdated";
 
-export const useAgentModels = () => {
+const useAgentModels = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isConfigured, setIsConfigured] = useState(false);
   const [hasSavedKey, setHasSavedKey] = useState(false);

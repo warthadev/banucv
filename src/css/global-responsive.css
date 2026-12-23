@@ -1,4 +1,4 @@
-/* Shared responsive contract for all pages: mobile <=639px, tablet 640-1023px, desktop >=1024px. */
+/* src/css/global-responsive.css */
 :root {
   --global-layout-content-width: 1440px;
   --global-layout-gutter-mobile: 16px;
@@ -26,8 +26,6 @@
 .global-wrapper,
 .global-section,
 .global-stack,
-.global-row,
-.global-grid,
 .global-card,
 .global-modal,
 .global-popover {
@@ -40,14 +38,6 @@
 
 .global-page > * {
   min-width: 0;
-}
-
-.global-responsive-container {
-  box-sizing: border-box;
-  width: min(100%, var(--global-layout-content-width));
-  min-width: 0;
-  margin-inline: auto;
-  padding-inline: var(--global-layout-gutter);
 }
 
 .global-responsive-grid {
@@ -67,32 +57,12 @@
   --global-responsive-columns-desktop: 4;
 }
 
-.global-responsive-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  min-width: 0;
-  gap: var(--global-layout-gap);
-}
-
-.global-responsive-stack {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: var(--global-section-gap);
-}
-
 @media (max-width: 639px) {
   :root {
     --global-layout-gutter: var(--global-layout-gutter-mobile);
     --global-layout-gap: var(--global-layout-gap-mobile);
     --global-section-gap: var(--global-section-gap-mobile);
     --global-card-padding: var(--global-card-padding-mobile);
-  }
-
-  .global-responsive-row {
-    flex-direction: column;
-    align-items: stretch;
   }
 
   .global-modal-overlay {

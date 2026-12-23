@@ -1,3 +1,4 @@
+// src/react/animation/tutorial.ts
 export const slideVariants = {
   initial: { opacity: 0, x: 20 },
   animate: { 

@@ -1,3 +1,4 @@
+/* src/css/global-ui.css */
 .global-page {
   box-sizing: border-box;
   width: 100%;
@@ -33,14 +34,6 @@
   gap: 10px;
 }
 
-.global-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  min-width: 0;
-  gap: var(--global-layout-gap);
-}
-
 .global-inline-row {
   display: flex;
   align-items: center;
@@ -58,12 +51,6 @@
   gap: 12px;
 }
 
-.global-grid {
-  display: grid;
-  min-width: 0;
-  gap: var(--global-layout-gap);
-}
-
 .global-page .global-card {
   box-sizing: border-box;
   min-width: 0;
@@ -78,24 +65,12 @@
   padding: var(--global-card-padding);
 }
 
-.global-page .global-card--flat {
-  box-shadow: none;
-}
-
 .global-page .global-card--glass {
   background: var(--global-color-glass-surface);
   border-color: var(--global-color-glass-border);
   box-shadow: var(--global-shadow-glass);
   -webkit-backdrop-filter: blur(var(--global-glass-blur));
   backdrop-filter: blur(var(--global-glass-blur));
-}
-
-.global-control {
-  box-sizing: border-box;
-  border: 1px solid var(--global-color-border);
-  border-radius: var(--global-radius-control);
-  background: var(--global-color-surface);
-  color: var(--global-color-text);
 }
 
 .global-modal-overlay {
@@ -154,15 +129,6 @@
   backdrop-filter: blur(var(--global-glass-blur));
 }
 
-.global-popup {
-  box-sizing: border-box;
-  color: var(--global-color-text);
-  background: var(--global-color-surface);
-  border: 1px solid var(--global-color-border);
-  border-radius: var(--global-radius-medium);
-  box-shadow: var(--global-shadow-popover);
-}
-
 .global-sidebar-resizer {
   position: absolute;
   top: 0;
@@ -204,30 +170,6 @@
 
 .global-sidebar-resizing .global-sidebar-resizer::before {
   opacity: 0;
-}
-
-.global-text {
-  color: var(--global-color-text);
-}
-
-.global-text-secondary {
-  color: var(--global-color-text-secondary);
-}
-
-.global-text-muted {
-  color: var(--global-color-text-muted);
-}
-
-.global-accent {
-  color: var(--global-color-accent);
-}
-
-.global-on-accent {
-  color: var(--global-color-on-accent);
-}
-
-.global-theme-transition {
-  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .global-icon-button {

@@ -5,7 +5,7 @@ import { Music, Pause, Play, Volume2 } from 'lucide-react';
 import { useAudio } from '@hook/useaudio';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export interface PlaylistFloatProps {
+interface PlaylistFloatProps {
   title: string;
   currentTime: number;
   duration: number;
@@ -56,7 +56,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
   const location = useLocation();
   const { isPlaying, setIsPlaying, selectedGenre, volume, isStopped } = useAudio();
   const [mediaOverlays, setMediaOverlays] = useState(() => ({
-    mediarender: typeof document !== 'undefined' && !!document.querySelector('.mediarender-container'),
+    mediavideo: typeof document !== 'undefined' && !!document.querySelector('.mediavideo-container'),
     slideshow: typeof document !== 'undefined' && !!document.querySelector('.cloudslideshow-overlay'),
   }));
   const [isMinimized, setIsMinimized] = useState(() => !playlist && localStorage.getItem('floating_player_minimized') === 'true');
@@ -64,11 +64,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
   const playlistMode = !!playlist;
   const playing = playlist?.playing ?? isPlaying;
   const title = playlist?.title || selectedGenre;
-  const visible = location.pathname !== '/setting' && !mediaOverlays.mediarender && !mediaOverlays.slideshow && (playlistMode || (!isStopped && !!selectedGenre));
-  // Dipakai untuk player penuh maupun tombol restore saat minimize, supaya bounds yang
-  // dikirim ke Quick (lewat event 'floating:bounds') selalu mengikuti elemen yang sedang
-  // tampil - sebelumnya ref hanya nempel di player penuh, jadi saat minimize bounds-nya
-  // hilang dan Quick jadi bisa menjangkau area tombol restore.
+  const visible = location.pathname !== '/setting' && !mediaOverlays.mediavideo && !mediaOverlays.slideshow && (playlistMode || (!isStopped && !!selectedGenre));
   const boundsRef = useRef<HTMLDivElement | HTMLButtonElement | null>(null);
   const dragStartXRef = useRef<number | null>(null);
   const dragDistanceRef = useRef(0);
@@ -117,7 +113,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
 
   useEffect(() => {
     const handleOverlayState = (event: Event) => {
-      const detail = (event as CustomEvent<{ source?: 'mediarender' | 'slideshow'; active?: boolean }>).detail;
+      const detail = (event as CustomEvent<{ source?: 'mediavideo' | 'slideshow'; active?: boolean }>).detail;
       const source = detail?.source;
       if (!source) return;
       setMediaOverlays((current) => ({ ...current, [source]: detail.active === true }));
@@ -218,8 +214,6 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
           transition={{ duration: 0.3, ease: 'easeOut' }}
           style={{
             ...(playlist?.cover ? { backgroundImage: `url(${playlist.cover})` } : {}),
-            // Hanya posisi vertikal yang bisa digeser saat minimize; tombol tetap
-            // menempel di tepi kanan (horizontal tidak bisa dipindah seperti Quick).
             ...(restoreY !== null ? { top: restoreY + 'px', bottom: 'auto' } : {}),
             touchAction: 'none',
           }}
@@ -250,8 +244,6 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
               suppressRestoreClickRef.current = true;
               window.setTimeout(() => { suppressRestoreClickRef.current = false; }, 0);
             } else if (draggedVertically) {
-              // Baru dianggap "digeser", bukan diklik - simpan posisi vertikal barunya
-              // dan jangan buka playernya.
               const finalTop = clampRestoreY(restoreDragStartTopRef.current + restoreDragDistanceYRef.current);
               localStorage.setItem('floating_player_restore_y', String(finalTop));
               suppressRestoreClickRef.current = true;

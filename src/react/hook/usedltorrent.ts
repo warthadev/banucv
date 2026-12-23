@@ -637,8 +637,6 @@ export const useDlTorrent = ({
     currentSubmittedIdxRef.current = 0;
 
     const firstFile = files[0];
-    // Every submission gets a fresh session. The backend reuses the Kaggle worker
-    // through its queue; old session IDs are never reopened or overwritten.
     onLog(`Submitting a fresh torrent session for ${files.length} file${files.length > 1 ? 's' : ''}.`, 'system');
     onLog('Requesting the reusable Kaggle worker queue...', 'system');
 

@@ -7,12 +7,10 @@ import { useVisit } from "@hook/usevisit";
 const Visit = lazy(() => import("@default/visit")); 
 const Dash = lazy(() => import("@default/dash"));
 
-// path GateVisit: komponen penentu tampilan tutorial atau dashboard
 const GateVisit: React.FC = () => {
   const { setIsTutorialActive } = useAudio();
   const { hasVisited, markComplete } = useVisit();
 
-  // path effect: set isTutorialActive saat tutorial aktif
   useEffect(() => {
     if (!hasVisited) {
       setIsTutorialActive(true);

@@ -90,9 +90,7 @@ export const useTelegramAuth = () => {
           telegramSessions: null,
           telegramAccountNames: null,
         });
-      } catch {
-        // Silently fail
-      }
+      } catch { void 0; }
     }
     setSessionString(null);
     setShowAuthModal(true);
@@ -107,9 +105,7 @@ export const useTelegramAuth = () => {
           telegramSessions: null,
           telegramAccountNames: null,
         });
-      } catch {
-        // Silently fail
-      }
+      } catch { void 0; }
     }
     setSessionString(null);
     setShowAuthModal(true);

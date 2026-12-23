@@ -1,3 +1,4 @@
+// src/react/default/agentmodelcatalog.tsx
 import React from "react";
 import { getAgentModelClassification, isLocalInferenceAgentModel } from "@config/agentmodes";
 import type { AgentModel } from "@config/agentmodels";

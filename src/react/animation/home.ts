@@ -1,6 +1,6 @@
+// src/react/animation/home.ts
 import type { Variants } from "framer-motion";
 
-// Variants untuk Judul & Subtitle (Hero)
 export const heroVariants: Variants = {
   initial: { opacity: 0, y: -30 },
   animate: { 
@@ -13,7 +13,6 @@ export const heroVariants: Variants = {
   }
 };
 
-// Variants untuk Grid Container (Stagger logic)
 export const gridVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -25,7 +24,6 @@ export const gridVariants: Variants = {
   }
 };
 
-// Variants untuk Feature Card
 export const cardVariants: Variants = {
   hidden: { opacity: 0, scale: 0.9, y: 20 },
   visible: { 
@@ -40,7 +38,6 @@ export const cardVariants: Variants = {
   }
 };
 
-// Variants untuk Social Icons (Quick Connect)
 export const socialIconVariants: Variants = {
   hover: { scale: 1.2 },
   tap: { scale: 0.9 }

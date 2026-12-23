@@ -22,7 +22,7 @@ import "./css/downloader.css";
 import "./css/collectphoto.css";
 import "./css/aiagent.css";
 import "./css/cloudview.css";
-import "./css/mediarender.css";
+import "./css/mediavideo.css";
 import "./css/apiaichecking.css";
 import "./css/dash.css";
 import "./css/global-ui.css";

@@ -1,4 +1,4 @@
-// PATH: frontend/src/react/control/loading.tsx
+// src/react/control/loading.tsx
 import React from "react";
 
 const Loading: React.FC = () => {

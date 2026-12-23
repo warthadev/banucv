@@ -1,5 +1,4 @@
-/* src/css/dashvisitshow.css - gaya seragam seperti AI Chat, scrollbar hidden di semua mode */
-
+/* src/css/dashvisitshow.css */
 .setting-overlay {
   position: fixed;
   inset: 0;
@@ -259,8 +258,6 @@
     padding: 32px 28px;
   }
 }
-
-/* Layar pendek / mode landscape di HP: rapatkan spacing & kecilkan ikon */
 @media (max-height: 560px) {
   .setting-overlay {
     align-items: stretch;
@@ -306,8 +303,6 @@
     max-height: 140px;
   }
 }
-
-/* Layar sangat kecil (HP lama, lebar < 360px) */
 @media (max-width: 359px) {
   .setting-overlay .barcode-card {
     padding: 20px 16px;

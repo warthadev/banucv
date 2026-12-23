@@ -1,3 +1,4 @@
+// src/react/default/settingmemory.tsx
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { AlertCircle, Brain, CheckCircle, LoaderCircle, Plus, Save, Trash2 } from "lucide-react";

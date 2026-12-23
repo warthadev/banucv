@@ -212,10 +212,6 @@ export const useHuggingFace = (options: HuggingFaceStateOptions = {}) => {
     return repos;
   }, [fetchWithAuth, getRepoSize]);
 
-  /**
-   * Tanggal commit terakhir per item (file dan folder) di satu folder, dari API tree HF (expand=true).
-   * Hasilnya { namaItem: unixSeconds }. Ini tanggal commit, bukan tanggal file dibuat (git tidak menyimpannya).
-   */
   const getFolderDates = useCallback(async (
     repoId: string,
     repoType: string,
@@ -283,7 +279,6 @@ export const useHuggingFace = (options: HuggingFaceStateOptions = {}) => {
             const currentSize = foldersMap.get(folderName) || 0;
             foldersMap.set(folderName, currentSize + (sibling.size || 0));
 
-            // Cover folder: pilih gambar (lalu video) pertama di dalam folder, rekursif.
             const coverExt = filePath.split('.').pop()?.toLowerCase() || '';
             const rank = COVER_IMAGE_EXT.has(coverExt) ? 0 : COVER_VIDEO_EXT.has(coverExt) ? 1 : -1;
             if (rank >= 0) {

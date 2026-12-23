@@ -1,3 +1,4 @@
+// src/react/config/agentmodes.ts
 import { isLocalAgentModel } from "./agentrouting.ts";
 import type { AgentModel } from "./agentmodels.ts";
 
@@ -13,18 +14,16 @@ type StoredConversationMessage = {
   error?: boolean;
 };
 
-// Single source of truth is isLocalAgentModel: it recognises the runtime
-// GGUF filename reported by the Kaggle worker and the "ai-local" sentinel.
 export const isLocalInferenceAgentModel = (model: string): boolean =>
   isLocalAgentModel(model);
 
 const findCatalogModel = (model: string, catalog: readonly AgentModel[]): AgentModel | undefined =>
   catalog.find((entry) => entry.id === model);
 
-export const isDocumentedThinkingAgentModel = (model: string, catalog: readonly AgentModel[] = []): boolean =>
+const isDocumentedThinkingAgentModel = (model: string, catalog: readonly AgentModel[] = []): boolean =>
   !isLocalInferenceAgentModel(model) && findCatalogModel(model, catalog)?.capabilities?.reasoning === true;
 
-export const isDocumentedFastAgentModel = (model: string, catalog: readonly AgentModel[] = []): boolean =>
+const isDocumentedFastAgentModel = (model: string, catalog: readonly AgentModel[] = []): boolean =>
   !isLocalInferenceAgentModel(model) && findCatalogModel(model, catalog)?.capabilities?.reasoning === false;
 
 export const getAgentModelClassification = (model: string, catalog: readonly AgentModel[] = []): string => {
@@ -66,7 +65,7 @@ const getAutoModelSequence = (
   return cloudSequence;
 };
 
-export const getAgentModelsForMode = (
+const getAgentModelsForMode = (
   models: string[],
   mode: AgentMode,
   modelCatalog: readonly AgentModel[] = [],
@@ -126,7 +125,6 @@ export const buildModelScopedHistory = (
       history.push({ role: "user", content: `${message.content}${formatAgentFileContext(message.files || [])}` });
       continue;
     }
-    // The actual responding model owns the reply; requestedModel is only a fallback attribution.
     const sourceModel = (message.model || message.requestedModel || "unknown model").trim();
     if (sourceModel.toLowerCase() === activeModel) {
       history.push({ role: "assistant", content: message.content });
@@ -153,7 +151,6 @@ export const parseAgentModeSettings = (value: string | null): AgentModeSettings 
     return {
       mode,
       webSearchEnabled: parsed.webSearchEnabled === true,
-      // Local model selections are not stored as a cloud mode preference.
       model: isLocalInferenceAgentModel(model) ? "" : model,
     };
   } catch {

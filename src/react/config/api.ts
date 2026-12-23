@@ -1,12 +1,12 @@
 // src/react/config/api.ts
-export const API_FALLBACKS: string[] = (() => {
+const API_FALLBACKS: string[] = (() => {
   const raw = (import.meta.env.VITE_API_FALLBACKS as string | undefined)?.trim();
   if (!raw) return [];
   return raw.split(',').map(s => s.trim()).filter(Boolean);
 })();
 
 const STORAGE_KEY = 'wartha_active_api_base';
-const HEALTH_TIMEOUT_MS = 45000; // Render free tier bisa cold start 30-60 dtk
+const HEALTH_TIMEOUT_MS = 45000;
 const CONFIG_TIMEOUT_MS = 45000;
 
 const normalize = (url: string): string => url.replace(/\/+$/, '');
@@ -108,12 +108,11 @@ const initialBase: string = envBase && envBase.length > 0
   ? normalize(envBase)
   : normalize(API_FALLBACKS[0] || '');
 
-export let API_BASE: string = initialBase;
+let API_BASE: string = initialBase;
 
 export const getActiveBase = (): string => API_BASE;
 
 const configuredAgentApiBase = (import.meta.env.VITE_AGENT_API_URL as string | undefined)?.trim().replace(/\/+$/, "");
-export const AGENT_API_BASE = configuredAgentApiBase || API_BASE;
 export const AI_AGENT_API_BASE = configuredAgentApiBase || "https://warthadev-backend.onrender.com";
 
 const buildCandidates = (): string[] => {
@@ -189,11 +188,11 @@ export interface FirebaseConfig {
   measurementId: string;
 }
 
-export interface FeaturesConfig {
+interface FeaturesConfig {
   telegram: boolean;
 }
 
-export interface AppConfig {
+interface AppConfig {
   firebase: FirebaseConfig;
   features: FeaturesConfig;
 }
@@ -225,7 +224,7 @@ const fetchConfigFrom = async (base: string): Promise<AppConfig> => {
   }
 };
 
-export const fetchAppConfig = async (): Promise<AppConfig> => {
+const fetchAppConfig = async (): Promise<AppConfig> => {
   if (cachedConfig) {
     return cachedConfig;
   }
@@ -293,19 +292,4 @@ export const getFirebaseConfig = async (): Promise<FirebaseConfig> => {
   return config.firebase;
 };
 
-export const getFeaturesConfig = async (): Promise<FeaturesConfig> => {
-  const config = await fetchAppConfig();
-  return config.features;
-};
 
-export const isTelegramEnabled = async (): Promise<boolean> => {
-  const features = await getFeaturesConfig();
-  return features.telegram;
-};
-
-
-export const resetConfigCache = () => {
-  cachedConfig = null;
-  configLoading = null;
-  clearCachedBase();
-};

@@ -1,7 +1,4 @@
-// Editor crop gambar sebelum dikirim: potong bebas — geser gambar di dalam
-// area potong dan atur rasio area potongnya bebas (tidak ada zoom in/out).
-// Hasilnya dirender via canvas. File asli di perangkat tidak diubah — yang
-// diganti hanya salinan yang mau dikirim.
+// src/react/feature/agentimagecropper.tsx
 import React, { useEffect, useRef, useState } from "react";
 
 export interface CroppedImage {
@@ -30,7 +27,6 @@ export const ImageCropper: React.FC<{
   const [busy, setBusy] = useState(false);
   const dragRef = useRef<{ px: number; py: number; ox: number; oy: number } | null>(null);
 
-  // Ukur viewport (lebar modal bisa beda di HP) + muat gambar asli.
   useEffect(() => {
     const el = viewportRef.current;
     if (el) setSize(el.getBoundingClientRect().width);
@@ -45,20 +41,16 @@ export const ImageCropper: React.FC<{
     return () => window.removeEventListener("resize", onResize);
   }, [src]);
 
-  // Rasio area crop dapat diubah bebas dalam rentang lebar/potret (potong bebas).
   const viewportHeight = size / aspect;
-  // Skala dasar: gambar selalu menutupi viewport penuh tanpa zoom tambahan.
   const base = natural && size > 0 ? Math.max(size / natural.w, viewportHeight / natural.h) : 1;
   const dispW = natural ? natural.w * base : 0;
   const dispH = natural ? natural.h * base : 0;
 
-  // Posisikan di tengah saat gambar pertama kali dimuat / ukuran berubah.
   useEffect(() => {
     if (!natural) return;
     setOffset((prev) => {
       const cx = (size - dispW) / 2;
       const cy = (viewportHeight - dispH) / 2;
-      // Pertama kali: tengah. Setelahnya: jaga tetap menutupi viewport.
       if (prev.x === 0 && prev.y === 0) return { x: cx, y: cy };
       return { x: clamp(prev.x, size - dispW, 0), y: clamp(prev.y, viewportHeight - dispH, 0) };
     });

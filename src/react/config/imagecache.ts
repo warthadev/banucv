@@ -1,5 +1,4 @@
 // src/react/config/imagecache.ts
-
 type CacheEntry = {
   url: string;
   timestamp: number;
@@ -9,7 +8,7 @@ const imageCache = new Map<string, CacheEntry>();
 const MAX_CACHE_SIZE = 100;
 const CACHE_TTL_MS = 1000 * 60 * 30;
 
-export const getGlobalImage = (key: string): string | null => {
+const getGlobalImage = (key: string): string | null => {
   const entry = imageCache.get(key);
   if (!entry) return null;
   if (Date.now() - entry.timestamp > CACHE_TTL_MS) {
@@ -20,7 +19,7 @@ export const getGlobalImage = (key: string): string | null => {
   return entry.url;
 };
 
-export const setGlobalImage = (key: string, url: string) => {
+const setGlobalImage = (key: string, url: string) => {
   if (imageCache.has(key)) {
     const old = imageCache.get(key);
     if (old) URL.revokeObjectURL(old.url);

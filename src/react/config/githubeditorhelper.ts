@@ -2,7 +2,6 @@
 import { Octokit } from "octokit";
 import { db, auth } from "./firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { getFileExtension } from "./utils";
 
 export interface GithubCredentials {
   githubUsername: string;
@@ -27,7 +26,6 @@ export interface GithubEditingFile {
   sha: string;
 }
 
-export const GITHUB_KEY_UPDATED_EVENT = "githubKeyUpdated";
 
 export const saveGithubCredentials = async (username: string, token: string) => {
   const user = auth.currentUser;
@@ -45,7 +43,7 @@ export const saveGithubCredentials = async (username: string, token: string) => 
   return credentials;
 };
 
-export const loadGithubCredentials = async (): Promise<GithubCredentials | null> => {
+const loadGithubCredentials = async (): Promise<GithubCredentials | null> => {
   const user = auth.currentUser;
   if (!user) return null;
 
@@ -90,16 +88,13 @@ export const setGithubCredentials = (username: string, token: string) => {
   currentOctokit = new Octokit({ auth: token });
 };
 
-export const getOctokit = (): Octokit => {
+const getOctokit = (): Octokit => {
   if (!currentOctokit) {
     throw new Error("GitHub credentials not set. Please login first.");
   }
   return currentOctokit;
 };
 
-export const isConfigured = (): boolean => {
-  return !!currentUsername && !!currentToken;
-};
 
 export const refreshOctokit = () => {
   if (currentToken) {
@@ -123,21 +118,6 @@ export interface ItemTarget {
   sha?: string;
 }
 
-export const isImageFile = (filename: string): boolean => {
-  const ext = getFileExtension(filename).toLowerCase();
-  return ["jpg", "jpeg", "png", "gif", "svg", "webp"].includes(ext);
-};
-
-export const isTextFile = (filename: string): boolean => {
-  const ext = getFileExtension(filename).toLowerCase();
-  const textExts = [
-    "txt", "md", "json", "js", "ts", "jsx", "tsx",
-    "css", "scss", "html", "xml", "yml", "yaml",
-    "py", "rb", "go", "rs", "php", "java", "c", "cpp",
-    "h", "hpp", "cs", "sql", "sh", "bash"
-  ];
-  return textExts.includes(ext);
-};
 
 export const sortItems = (items: GithubItem[]): GithubItem[] => {
   return [...items].sort((a, b) => {
@@ -148,26 +128,14 @@ export const sortItems = (items: GithubItem[]): GithubItem[] => {
   });
 };
 
-export const encodeContent = (content: string): string => {
+const encodeContent = (content: string): string => {
   return btoa(unescape(encodeURIComponent(content)));
 };
 
-export const decodeContent = (encoded: string): string => {
+const decodeContent = (encoded: string): string => {
   return decodeURIComponent(escape(atob(encoded)));
 };
 
-export const getLanguage = (filename: string): string => {
-  const ext = getFileExtension(filename);
-  const map: Record<string, string> = {
-    js: "javascript", jsx: "jsx", ts: "typescript", tsx: "tsx",
-    css: "css", scss: "css", json: "json", md: "markdown",
-    py: "python", rs: "rust", go: "go", rb: "ruby",
-    php: "php", java: "java", c: "c", cpp: "cpp",
-    cs: "csharp", sh: "bash", yml: "yaml", sql: "sql",
-    html: "markup", xml: "markup", txt: "text",
-  };
-  return map[ext] || "text";
-};
 
 export const fetchReposAPI = async (): Promise<GithubRepo[]> => {
   const octokit = getOctokit();
@@ -221,7 +189,6 @@ export const saveFileAPI = async (repo: string, path: string, content: string, s
     content: encodeContent(content),
     sha,
   });
-  // The response already carries the new blob sha, so no extra GET is needed.
   return (res.data as { content?: { sha?: string } }).content?.sha;
 };
 
@@ -282,7 +249,7 @@ const collectAllPathsInFolder = async (repo: string, folderPath: string): Promis
   return paths;
 };
 
-export const deleteFolderTreeAPI = async (repo: string, folderPath: string): Promise<void> => {
+const deleteFolderTreeAPI = async (repo: string, folderPath: string): Promise<void> => {
   const octokit = getOctokit();
   
   const pathsToDelete = await collectAllPathsInFolder(repo, folderPath);
@@ -335,7 +302,7 @@ export const deleteFolderTreeAPI = async (repo: string, folderPath: string): Pro
   });
 };
 
-export const deleteFolderRecursiveAPIFallback = async (repo: string, folderPath: string): Promise<void> => {
+const deleteFolderRecursiveAPIFallback = async (repo: string, folderPath: string): Promise<void> => {
   const items = await fetchContentsAPI(repo, folderPath);
   for (const item of items) {
     if (item.type === "dir") {
@@ -372,28 +339,6 @@ export const renameFolderRecursiveAPI = async (repo: string, oldPath: string, ne
   }
 };
 
-export const uploadFileAPI = async (repo: string, path: string, content: string) => {
-  const octokit = getOctokit();
-  await octokit.request("PUT /repos/{owner}/{repo}/contents/{path}", {
-    owner: currentUsername,
-    repo,
-    path,
-    message: `upload ${path}`,
-    content: encodeContent(content),
-  });
-};
-
-export const updateFileAPI = async (repo: string, path: string, content: string, sha: string) => {
-  const octokit = getOctokit();
-  await octokit.request("PUT /repos/{owner}/{repo}/contents/{path}", {
-    owner: currentUsername,
-    repo,
-    path,
-    message: `update ${path}`,
-    content: encodeContent(content),
-    sha,
-  });
-};
 
 export const renameRepoAPI = async (oldName: string, newName: string): Promise<GithubRepo> => {
   const octokit = getOctokit();
@@ -423,40 +368,6 @@ export const createRepoAPI = async (name: string, description: string): Promise<
   return res.data as GithubRepo;
 };
 
-export const uploadFolderToGitHub = async (
-  files: FileList,
-  repo: string,
-  basePath: string = ""
-): Promise<void> => {
-  const octokit = getOctokit();
-  const promises: Promise<unknown>[] = [];
-
-  for (const file of files) {
-    const relativePath = file.webkitRelativePath || file.name;
-    const fullPath = basePath ? `${basePath}/${relativePath}` : relativePath;
-    const content = await file.text();
-    const encodedContent = btoa(unescape(encodeURIComponent(content)));
-
-    promises.push(
-      octokit.request("PUT /repos/{owner}/{repo}/contents/{path}", {
-        owner: currentUsername,
-        repo,
-        path: fullPath,
-        message: `Upload ${fullPath}`,
-        content: encodedContent,
-      })
-    );
-  }
-
-  const batchSize = 10;
-  for (let i = 0; i < promises.length; i += batchSize) {
-    await Promise.all(promises.slice(i, i + batchSize));
-  }
-};
-
-// ---------- Fast multi-file commit (Git Data API) ----------
-// One blob per file (parallel), then ONE tree + ONE commit + ONE ref update,
-// instead of GET + PUT (+ GET) per file with one commit each.
 
 export interface CommitEntry {
   path: string;
@@ -464,7 +375,7 @@ export interface CommitEntry {
 }
 
 export interface CommitFilesResult {
-  uploaded: Record<string, string>; // path -> blob sha
+  uploaded: Record<string, string>;
   failed: string[];
 }
 
@@ -476,7 +387,6 @@ const getStatusCode = (error: unknown): number | undefined => {
   return typeof status === "number" ? status : undefined;
 };
 
-// Read as binary (not text) so images and other non-text files are not corrupted.
 const fileToBase64 = async (file: File): Promise<string> => {
   const bytes = new Uint8Array(await file.arrayBuffer());
   const CHUNK = 0x8000;
@@ -524,7 +434,6 @@ export const commitFilesAPI = async (
   const branchName = await getDefaultBranch(repo);
   const readBranch = () => octokit.rest.repos.getBranch({ owner, repo, branch: branchName });
 
-  // An empty repository has no branch yet: seed it with the first file via the Contents API.
   let hasBranch = true;
   try {
     await readBranch();
@@ -573,7 +482,6 @@ export const commitFilesAPI = async (
   const paths = Object.keys(uploaded);
   if (paths.length === 0) throw firstError ?? new Error("Upload failed");
 
-  // Tree + commit + ref. Retry once if the branch moved while the blobs were uploading.
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {

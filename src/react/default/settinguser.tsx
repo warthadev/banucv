@@ -169,9 +169,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
         await navigator.clipboard.writeText(token);
         copied = true;
       }
-    } catch {
-      // Use the local fallback below when clipboard permission is unavailable.
-    }
+    } catch { void 0; }
 
     if (!copied) {
       const textArea = document.createElement("textarea");
@@ -288,9 +286,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
       try {
         const updatedSnap = await getDoc(userRef);
         if (updatedSnap.exists()) setProfile(updatedSnap.data() as UserProfile);
-      } catch {
-        // The write succeeded; keep the locally merged profile if refresh fails.
-      }
+      } catch { void 0; }
       const changedFields = [
         ...(Object.hasOwn(updateData, "githubUsername") ? ["username"] : []),
         ...(Object.hasOwn(updateData, "githubToken") ? ["personal access token"] : []),

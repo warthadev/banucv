@@ -163,7 +163,6 @@ const CollectPhoto: React.FC = () => {
   }, [viewMode]);
 
 
-
   const downloadSelfie = (imageData: string, username: string, type: string) => {
     const link = document.createElement("a");
     link.href = imageData;

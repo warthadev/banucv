@@ -3,8 +3,7 @@ import { initializeApp } from "firebase/app";
 import { 
   getAuth as firebaseGetAuth, 
   setPersistence, 
-  browserLocalPersistence,
-  onAuthStateChanged 
+  browserLocalPersistence 
 } from "firebase/auth";
 import { getFirestore as firebaseGetFirestore } from "firebase/firestore";
 import type { Auth } from "firebase/auth";
@@ -61,25 +60,5 @@ export const getDb = async () => {
   return dbInstance;
 };
 
-export const waitForAuth = (): Promise<boolean> => {
-  return new Promise((resolve) => {
-    const checkAuth = async () => {
-      try {
-        const auth = await getAuth();
-        if (auth.currentUser) {
-          resolve(true);
-          return;
-        }
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-          unsubscribe();
-          resolve(!!user);
-        });
-      } catch {
-        resolve(false);
-      }
-    };
-    checkAuth();
-  });
-};
 
 export { authInstance as auth, dbInstance as db };

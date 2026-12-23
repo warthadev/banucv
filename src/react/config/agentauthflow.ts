@@ -1,3 +1,4 @@
+// src/react/config/agentauthflow.ts
 export interface RouterAuthModalState {
   isLoading: boolean;
   userUid: string | null;

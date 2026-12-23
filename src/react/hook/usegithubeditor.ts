@@ -83,7 +83,6 @@ export const useGithubEditor = () => {
             refreshOctokit();
             setIsConfigured(true);
             setShowAuthModal(false);
-            // Repository loading is handled after isConfigured changes.
           } else {
             setIsConfigured(false);
             setShowAuthModal(true);
@@ -535,7 +534,6 @@ export const useGithubEditor = () => {
         : `Upload ${entries.length} files`;
 
     try {
-      // One tree + one commit for everything, instead of GET + PUT per file.
       const { uploaded, failed } = await commitFilesAPI(repo, entries, message);
       if (isFolderUpload) {
         await fetchContents(path, repo, false);

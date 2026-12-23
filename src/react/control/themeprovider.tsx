@@ -1,21 +1,17 @@
-// src/react/config/themeprovider.tsx
+// src/react/control/themeprovider.tsx
 import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
 import type { RootState } from "../redux/store";
 import { colorPalettes } from "../redux/themeslice";
 import type { ThemeMode } from "../redux/themeslice";
 
-// path ThemeProvider: komponen untuk mengaplikasikan tema ke root element
 const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { mode, palette } = useSelector((state: RootState) => state.theme);
 
-  // path effect: update class html, meta theme-color, dan primary color
   useEffect(() => {
-    // 1. Hapus semua class tema yang mungkin ada
     const allThemeModes: ThemeMode[] = ['light', 'dark', 'sepia', 'night', 'forest', 'ocean', 'amoled', 'dim', 'solarized', 'dracula'];
     document.documentElement.classList.remove(...allThemeModes);
     
-    // 2. Tentukan tema berdasarkan mode
     let appliedTheme: string;
     if (mode === 'auto') {
       const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -25,14 +21,11 @@ const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     }
     document.documentElement.classList.add(appliedTheme);
     
-    // 3. Hapus semua class palette sebelumnya
     const allPalettes = Object.keys(colorPalettes);
     document.documentElement.classList.remove(...allPalettes.map(p => `palette-${p}`));
     
-    // 4. Tambah class palette baru
     document.documentElement.classList.add(`palette-${palette}`);
     
-    // 5. Update meta theme-color untuk status bar
     let metaThemeColor = document.querySelector("meta[name='theme-color']");
     if (!metaThemeColor) {
       metaThemeColor = document.createElement("meta");
@@ -40,7 +33,6 @@ const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       document.head.appendChild(metaThemeColor);
     }
     
-    // Warna status bar berdasarkan tema yang diaplikasikan
     let statusBarColor = '#ffffff';
     if (appliedTheme === 'dark') statusBarColor = '#0a0a0a';
     else if (appliedTheme === 'sepia') statusBarColor = '#f4ecd8';
@@ -56,7 +48,6 @@ const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     metaThemeColor.setAttribute("content", statusBarColor);
   }, [mode, palette]);
 
-  // path effect: listen perubahan sistem (prefers-color-scheme) untuk mode auto
   useEffect(() => {
     if (mode !== 'auto') return;
     

@@ -78,43 +78,6 @@
   overflow: hidden;
 }
 
-.downloader-hf-inline-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 6px 6px;
-  font-size: var(--global-font-size-12px);
-  font-weight: 600;
-  color: var(--global-color-text);
-  font-family: inherit;
-  line-height: 1.4;
-  flex-shrink: 0;
-}
-
-.downloader-hf-inline-back {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 10px;
-  color: var(--global-color-text);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.downloader-hf-inline-back svg {
-  color: var(--global-color-text);
-  stroke: var(--global-color-text);
-}
-
-.downloader-hf-inline-back:hover {
-  background: var(--global-color-accent-alpha);
-}
-
 .downloader-hf-inline-field {
   display: flex;
   flex-direction: column;
@@ -556,31 +519,6 @@
   background: var(--global-color-background);
 }
 
-.downloader-thumb-wrap {
-  position: relative;
-}
-
-.downloader-thumb {
-  width: 100%;
-  max-height: 200px;
-  object-fit: cover;
-  display: block;
-}
-
-.downloader-platform-badge {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: var(--global-color-accent);
-  color: var(--global-color-on-accent);
-  padding: 2px 8px;
-  font-size: var(--global-font-size-14px);
-  border-radius: 8px;
-  text-transform: lowercase;
-  font-family: inherit;
-  line-height: 1.4;
-}
-
 .downloader-result-body {
   padding: 14px;
 }
@@ -614,180 +552,12 @@
   margin: 0;
 }
 
-.downloader-audio-count-label {
-  font-size: var(--global-font-size-14px);
-  font-family: inherit;
-  color: var(--global-color-text-secondary);
-  line-height: 1.4;
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-}
-
 .downloader-torrent-selection-actions {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
   flex-wrap: wrap;
-}
-
-.downloader-tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.downloader-tab {
-  padding: 6px 20px;
-  border-radius: 10px;
-  border: 1px solid var(--global-color-border);
-  background: transparent;
-  color: var(--global-color-text);
-  font-size: var(--global-font-size-14px);
-  font-family: inherit;
-  cursor: pointer;
-  line-height: 1.4;
-  text-transform: lowercase;
-}
-
-.downloader-tab.active {
-  border: none;
-  background: var(--global-color-accent);
-  color: var(--global-color-on-accent);
-}
-
-.downloader-format-list {
-  display: grid;
-  gap: 8px;
-}
-
-.downloader-format-btn {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: none;
-  background: var(--global-color-accent);
-  color: var(--global-color-on-accent);
-  font-size: var(--global-font-size-14px);
-  font-family: inherit;
-  text-decoration: none;
-  cursor: pointer;
-  box-sizing: border-box;
-  gap: 10px;
-  line-height: 1.4;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.downloader-format-btn--kaggle {
-  cursor: default;
-}
-
-.downloader-format-btn:disabled {
-  cursor: not-allowed;
-}
-
-.downloader-format-res {
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.downloader-format-info {
-  opacity: 0.75;
-  font-size: var(--global-font-size-14px);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  flex-shrink: 0;
-  line-height: 1.4;
-}
-
-.downloader-format-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.downloader-format-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--global-color-on-accent);
-  font-size: var(--global-font-size-12px);
-  font-family: inherit;
-  font-weight: 500;
-  line-height: 1.4;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-  white-space: nowrap;
-}
-
-.downloader-format-action:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.downloader-format-action:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.downloader-format-action--kaggle {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-.downloader-format-action--kaggle:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.3);
-  border-color: rgba(255, 255, 255, 0.7);
-}
-
-.downloader-mux-badge {
-  font-size: var(--global-font-size-14px);
-  font-weight: 400;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  padding: 1px 6px;
-  border-radius: 8px;
-  letter-spacing: 0.5px;
-  line-height: 1.4;
-  text-transform: lowercase;
-}
-
-.downloader-clean-badge {
-  font-size: var(--global-font-size-14px);
-  font-weight: 400;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 1px 6px;
-  border-radius: 8px;
-  letter-spacing: 0.5px;
-  line-height: 1.4;
-  text-transform: lowercase;
-}
-
-.downloader-empty {
-  color: var(--global-color-text-secondary);
-  font-size: var(--global-font-size-14px);
-  line-height: 1.4;
-  margin: 0;
 }
 
 @keyframes spin {
@@ -905,65 +675,11 @@
   color: var(--global-color-background);
 }
 
-.downloader-torrent-plain-kaggle-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border-radius: 10px;
-  border: 1px solid var(--global-color-border);
-  background: transparent;
-  color: var(--global-color-text-secondary);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.downloader-torrent-plain-kaggle-btn:hover:not(:disabled) {
-  background: var(--global-color-accent-alpha);
-  color: var(--global-color-accent);
-  border-color: var(--global-color-accent);
-}
-
-.downloader-torrent-plain-kaggle-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .downloader-result-card .cloudview-selection-bar {
   border-radius: 0;
   border-left: none;
   border-right: none;
   border-top: none;
-}
-
-.downloader-kaggle-url-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 4px 0 8px 0;
-}
-
-.downloader-kaggle-url-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--global-color-border);
-  background: transparent;
-  color: var(--global-color-accent);
-  font-size: var(--global-font-size-12px);
-  font-family: inherit;
-  text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.downloader-kaggle-url-link:hover {
-  background: var(--global-color-accent-alpha);
-  border-color: var(--global-color-accent);
 }
 
 @media (max-width: 480px) {
@@ -978,15 +694,6 @@
   .downloader-console-header-actions {
     gap: 6px;
   }
-
-  .downloader-format-actions {
-    gap: 4px;
-  }
-
-  .downloader-format-action {
-    font-size: var(--global-font-size-11px);
-    padding: 4px 8px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -994,7 +701,6 @@
     display: none !important;
   }
 }
-/* ===== Universal preview (thumbnail + judul) — tempel di akhir downloader.css ===== */
 .downloader-preview {
   display: flex;
   align-items: center;

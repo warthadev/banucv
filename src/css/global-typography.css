@@ -1,4 +1,4 @@
-/* Shared typography values. Each token preserves a size already used by the UI. */
+/* src/css/global-typography.css */
 :root {
   --global-font-size-0-65rem: 0.65rem;
   --global-font-size-0-68rem: 0.68rem;
@@ -13,9 +13,7 @@
   --global-font-size-0-82em: 0.82em;
   --global-font-size-0-85em: 0.85em;
   --global-font-size-0-85rem: 0.85rem;
-  --global-font-size-0-875rem: 0.875rem;
   --global-font-size-0-8rem: 0.8rem;
-  --global-font-size-0-925rem: 0.925rem;
   --global-font-size-0-95rem: 0.95rem;
   --global-font-size-0-96rem: 0.96rem;
   --global-font-size-0-9rem: 0.9rem;
@@ -52,7 +50,6 @@
   --global-font-size-32px: 32px;
   --global-font-size-36px: 36px;
   --global-font-size-44px: 44px;
-  --global-font-size-48px: 48px;
   --global-font-size-56px: 56px;
   --global-font-size-8px: 8px;
   --global-font-size-9px: 9px;

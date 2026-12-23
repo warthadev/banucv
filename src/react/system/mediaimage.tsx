@@ -134,7 +134,6 @@ const MediaImage: React.FC<MediaImageProps> = ({
   const [showProperties, setShowProperties] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
-  // State Full Cover
   const [isCover, setIsCover] = useState(false);
   
   const [controlsVisible, setControlsVisible] = useState(true);

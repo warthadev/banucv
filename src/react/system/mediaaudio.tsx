@@ -5,8 +5,8 @@ import { X, Minimize2, Maximize2, Play, Pause, SkipBack, SkipForward, Shuffle, R
 import { parseBlob } from 'music-metadata';
 import { fetchWithGlobalCache } from '@config/imagecache';
 import { getCover, setCover } from '@config/thumbnailstore';
-import { HF_SIGNED_URL_MAX_AGE_MS } from '@system/mediarendermodal';
-import { resolveHfSignedUrl, downloadMediaWithName } from '@system/mediarendermodalutils';
+import { HF_SIGNED_URL_MAX_AGE_MS } from '@system/mediavideomodal';
+import { resolveHfSignedUrl, downloadMediaWithName } from '@system/mediavideomodalutils';
 import { usePlaylist } from '@hook/useplaylist';
 import PlayerFloatMusic from '@system/playerfloatmusic.tsx';
 

@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, Loader2, User, Folder, Lock, ChevronRight, AlertCircle } from "lucide-react";
 import { modalVariants, overlayVariants } from "@animation/githubeditor";
 import { HF_API_BASE, type HFSearchRepo, type HFSearchUser } from "@config/huggingface";
-export type { HFSearchRepo, HFSearchUser } from "@config/huggingface";
+;
 
 interface CloudModalHFSearchProps {
   isOpen: boolean;
@@ -800,4 +800,3 @@ export const CloudModalHFSearch: React.FC<CloudModalHFSearchProps> = ({
   );
 };
 
-export default CloudModalHFSearch;

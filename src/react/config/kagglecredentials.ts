@@ -1,3 +1,4 @@
+// src/react/config/kagglecredentials.ts
 import { getActiveBase } from "./api";
 import { getAuth } from "./firebase";
 import { onAuthStateChanged } from "firebase/auth";

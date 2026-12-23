@@ -4,19 +4,6 @@ import type { User } from "firebase/auth";
 import { doc, setDoc, getDoc, updateDoc, serverTimestamp, increment } from "firebase/firestore";
 import { formatTimestamp } from "./utils";
 
-export interface UserProfile {
-  uid: string;
-  email: string | null;
-  displayName: string | null;
-  photoURL: string | null;
-  providers: string[];
-  createdAt?: unknown;
-  lastLoginAt?: unknown;
-  lastSeen?: unknown;
-  loginCount?: number;
-  githubUsername?: string;
-  githubToken?: string;
-}
 
 export { formatTimestamp };
 
@@ -265,22 +252,4 @@ export const saveUserOnLogin = async (user: User, provider: string, emailOverrid
   }
 };
 
-export const updateLastSeen = async (uid: string) => {
-  if (!uid) return;
-  const db = await getDb();
-  const userRef = doc(db, "users", uid);
-  await updateDoc(userRef, {
-    lastSeen: serverTimestamp(),
-  });
-};
 
-export const getUserProfile = async (uid: string): Promise<UserProfile | null> => {
-  if (!uid) return null;
-  const db = await getDb();
-  const userRef = doc(db, "users", uid);
-  const userSnap = await getDoc(userRef);
-  if (userSnap.exists()) {
-    return userSnap.data() as UserProfile;
-  }
-  return null;
-};

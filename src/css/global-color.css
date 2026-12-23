@@ -1,3 +1,4 @@
+/* src/css/global-color.css */
 :root, .light {
   --global-color-background: #f5f7fa;
   --global-color-background-alpha: rgba(245, 247, 250, 0.2);
@@ -10,7 +11,6 @@
   --global-color-loading-text: rgba(26, 26, 46, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.08);
   --global-color-on-accent: #ffffff;
-  --global-color-on-accent-strong: #000000;
 
   --global-radius-card: 20px;
   --global-radius-control: 14px;
@@ -34,7 +34,6 @@
   --global-color-loading-text: rgba(255, 255, 255, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.5);
   --global-color-on-accent: #000000;
-  --global-color-on-accent-strong: #ffffff;
   --global-color-accent-rgb: 255, 255, 255;
   --global-color-accent: #ffffff;
   --global-color-accent-alpha: rgba(255, 255, 255, 0.08);
@@ -51,7 +50,6 @@
   --global-color-loading-text: rgba(74, 59, 44, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.1);
   --global-color-on-accent: #ffffff;
-  --global-color-on-accent-strong: #4a3b2c;
   --global-color-accent-rgb: 74, 59, 44;
   --global-color-accent: #4a3b2c;
   --global-color-accent-alpha: rgba(74, 59, 44, 0.08);
@@ -68,7 +66,6 @@
   --global-color-loading-text: rgba(226, 232, 240, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.3);
   --global-color-on-accent: #0f172a;
-  --global-color-on-accent-strong: #e2e8f0;
   --global-color-accent-rgb: 226, 232, 240;
   --global-color-accent: #e2e8f0;
   --global-color-accent-alpha: rgba(226, 232, 240, 0.08);
@@ -85,7 +82,6 @@
   --global-color-loading-text: rgba(212, 230, 212, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.3);
   --global-color-on-accent: #0d2818;
-  --global-color-on-accent-strong: #d4e6d4;
   --global-color-accent-rgb: 212, 230, 212;
   --global-color-accent: #d4e6d4;
   --global-color-accent-alpha: rgba(212, 230, 212, 0.08);
@@ -102,7 +98,6 @@
   --global-color-loading-text: rgba(184, 230, 240, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.3);
   --global-color-on-accent: #0a2a3a;
-  --global-color-on-accent-strong: #b8e6f0;
   --global-color-accent-rgb: 184, 230, 240;
   --global-color-accent: #b8e6f0;
   --global-color-accent-alpha: rgba(184, 230, 240, 0.08);
@@ -119,7 +114,6 @@
   --global-color-loading-text: rgba(255, 255, 255, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.5);
   --global-color-on-accent: #000000;
-  --global-color-on-accent-strong: #ffffff;
   --global-color-accent-rgb: 255, 255, 255;
   --global-color-accent: #ffffff;
   --global-color-accent-alpha: rgba(255, 255, 255, 0.08);
@@ -136,7 +130,6 @@
   --global-color-loading-text: rgba(192, 192, 192, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.3);
   --global-color-on-accent: #1a1a1a;
-  --global-color-on-accent-strong: #c0c0c0;
   --global-color-accent-rgb: 192, 192, 192;
   --global-color-accent: #c0c0c0;
   --global-color-accent-alpha: rgba(192, 192, 192, 0.08);
@@ -154,7 +147,6 @@
   --global-color-loading-text: rgba(101, 123, 131, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.1);
   --global-color-on-accent: #000000;
-  --global-color-on-accent-strong: #657b83;
   --global-color-accent-rgb: 101, 123, 131;
   --global-color-accent: #657b83;
   --global-color-accent-alpha: rgba(101, 123, 131, 0.08);
@@ -171,7 +163,6 @@
   --global-color-loading-text: rgba(248, 242, 248, 1);
   --global-color-shadow: rgba(0, 0, 0, 0.3);
   --global-color-on-accent: #282a36;
-  --global-color-on-accent-strong: #f8f8f2;
   --global-color-accent-rgb: 248, 242, 248;
   --global-color-accent: #f8f8f2;
   --global-color-accent-alpha: rgba(248, 242, 248, 0.08);
@@ -181,22 +172,12 @@
   --global-color-icon-hover: color-mix(in srgb, var(--global-color-accent) 6%, var(--global-color-surface));
   --global-color-success: #15803d;
   --global-color-error: #b91c1c;
-  --global-color-error-foreground: #ffffff;
   --global-color-warning: #a16207;
-  --global-color-info: #1d4ed8;
   --global-color-glass-surface: color-mix(in srgb, var(--global-color-text) 10%, transparent);
   --global-color-glass-border: color-mix(in srgb, var(--global-color-text) 12%, transparent);
   --global-color-overlay: rgba(0, 0, 0, 0.56);
-  --global-space-0: 0;
-  --global-space-1: 4px;
-  --global-space-2: 8px;
   --global-space-3: 12px;
   --global-space-4: 16px;
-  --global-space-5: 20px;
-  --global-space-6: 24px;
-  --global-space-8: 32px;
-  --global-space-10: 40px;
-  --global-space-12: 48px;
   --global-layout-content-width: 1200px;
   --global-layout-gutter: clamp(16px, 3vw, 32px);
   --global-layout-gap: clamp(12px, 2vw, 20px);
@@ -220,66 +201,42 @@
   --global-color-icon: var(--global-color-text);
   --global-color-success: #4ade80;
   --global-color-error: #f87171;
-  --global-color-error-foreground: #1f1010;
   --global-color-warning: #fbbf24;
-  --global-color-info: #60a5fa;
 }
 
-.mediarender-control-btn {
+.mediavideo-control-btn {
   color: var(--global-color-accent);
 }
 
-.mediarender-control-btn:hover {
+.mediavideo-control-btn:hover {
   color: var(--global-color-accent);
   opacity: 1;
 }
 
-.mediarender-audio-controls .mediarender-control-btn {
-  color: var(--global-color-accent);
-  background: var(--global-color-background);
-  border-color: var(--global-color-border);
-}
-
-.mediarender-audio-controls .mediarender-control-btn:hover {
-  color: var(--global-color-accent);
-  background: var(--global-color-accent-alpha);
-  border-color: var(--global-color-accent);
-}
-
-.mediarender-play-btn {
-  background: var(--global-color-accent);
-  color: var(--global-color-on-accent);
-}
-
-.mediarender-play-btn:hover {
-  background: rgba(var(--global-color-accent-rgb), 0.9);
-  color: var(--global-color-on-accent);
-}
-
-.mediarender-center-play {
+.mediavideo-center-play {
   color: #ffffff;
 }
 
-.mediarender-center-play:hover,
-.mediarender-center-play:active,
-.mediarender-center-play:focus-visible {
+.mediavideo-center-play:hover,
+.mediavideo-center-play:active,
+.mediavideo-center-play:focus-visible {
   background: rgba(0, 0, 0, 0.8);
   color: #ffffff;
 }
 
-.mediarender-btn-transparent {
+.mediavideo-btn-transparent {
   color: var(--global-color-accent);
 }
 
-.mediarender-btn-transparent:hover {
+.mediavideo-btn-transparent:hover {
   color: var(--global-color-accent);
 }
 
-.mediarender-time {
+.mediavideo-time {
   color: var(--global-color-accent);
 }
 
-.mediarender-time-sep {
+.mediavideo-time-sep {
   color: var(--global-color-accent);
 }
 
@@ -343,37 +300,6 @@
   color: var(--global-color-on-accent) !important;
 }
 
-.cloudview-chat-row {
-  color: var(--global-color-text);
-}
-
-.cloudview-chat-row:hover {
-  color: var(--global-color-text);
-  background: var(--global-color-accent-alpha);
-}
-
-.cloudview-chat-row--active {
-  color: var(--global-color-accent);
-  background: var(--global-color-accent-alpha);
-}
-
-.cloudview-chat-row-name {
-  color: var(--global-color-text);
-}
-
-.cloudview-chat-row-type {
-  color: var(--global-color-text-muted);
-}
-
-.cloudview-chat-row-icon {
-  color: var(--global-color-accent);
-  background: var(--global-color-accent-alpha);
-}
-
-.cloudview-chat-chevron {
-  color: var(--global-color-text-muted);
-}
-
 .cloudview-unread {
   background: var(--global-color-accent) !important;
   color: var(--global-color-on-accent) !important;
@@ -414,39 +340,11 @@
   background: var(--global-color-accent-alpha);
 }
 
-.cloudview-mobile-back {
-  color: var(--global-color-text-secondary);
-}
-
 .cloudview-mobile-title {
   color: var(--global-color-text);
 }
 
 .cloudview-mobile-count {
-  color: var(--global-color-text-muted);
-}
-
-.cloudview-col-name {
-  color: var(--global-color-text);
-}
-
-.cloudview-col-date {
-  color: var(--global-color-text-secondary);
-}
-
-.cloudview-col-type {
-  color: var(--global-color-text-secondary);
-}
-
-.cloudview-col-size {
-  color: var(--global-color-text-secondary);
-}
-
-.cloudview-file-list-name {
-  color: var(--global-color-text);
-}
-
-.cloudview-file-list-header {
   color: var(--global-color-text-muted);
 }
 
@@ -531,10 +429,6 @@
   color: var(--global-color-text-muted);
 }
 
-.cloudview-empty-icon {
-  color: var(--global-color-text-muted);
-}
-
 .cloudview-detail-empty {
   color: var(--global-color-text-muted);
 }
@@ -575,41 +469,6 @@
 .cloudview-header span {
   color: var(--global-color-text-muted);
 }
-
-.cloudview-file-item {
-  color: var(--global-color-text);
-}
-
-.cloudview-file-item span:first-child {
-  color: var(--global-color-text);
-}
-
-.cloudview-file-item span:last-child {
-  color: var(--global-color-text-muted);
-}
-
-.cloudview-empty p {
-  color: var(--global-color-text-muted);
-}
-.global-text {
-  color: var(--global-color-text) !important;
-}
-
-.global-text-secondary {
-  color: var(--global-color-text-secondary) !important;
-}
-
-.global-text-muted {
-  color: var(--global-color-text-muted) !important;
-}
-
-.global-accent {
-  color: var(--global-color-accent) !important;
-}
-
-.global-on-accent {
-  color: var(--global-color-on-accent) !important;
-}
 html .global-icon-button {
   color: var(--global-color-icon) !important;
 }
@@ -642,42 +501,10 @@ html :is(.setting-eye-btn, .setting-agent-reveal-btn, .su-copy-btn, .setting-age
   outline: 2px solid var(--global-color-icon) !important;
   outline-offset: 2px;
 }
-:is(
-  .global-on-accent,
-  .genre-chip.active,
-  .mode-button.active,
-  .playback-btn.active,
-  .quick-toggle-btn.active,
-  .barcode-type-btn.active,
-  .aic-tab.active .aic-tab-content,
-  .cva-tab.active,
-  .github-modal-confirm:not(.delete),
-  .github-save-btn,
-  .ytdl-btn-run,
-  .ytdl-tab.active,
-  .cloudview-retry-btn,
-  .player-action-btn,
-  .nav-btn-dash,
-  .back-button-right,
-  .su-save-btn,
-  .barcode-download-btn,
-  .aic-fetch-btn,
-  .cva-btn,
-  .next-button,
-  .setting-overlay .barcode-card .mode-button.active,
-  .setting-agent-primary,
-  .su-retry-btn,
-  .barcode-card .barcode-download-btn,
-  .barcode-card .cva-btn
-) {
-  color: var(--global-color-on-accent) !important;
-}
 .mode-button:not(.active),
 .quick-toggle-btn:not(.active) {
   color: var(--global-color-text-secondary) !important;
 }
-
-.palette-default {}
 
 .palette-emerald { --global-color-accent: #10b981; --global-color-accent-alpha: rgba(16, 185, 129, 0.1); --global-color-accent-rgb: 16, 185, 129; --global-color-on-accent: #000000; }
 .palette-sapphire { --global-color-accent: #3b82f6; --global-color-accent-alpha: rgba(59, 130, 246, 0.1); --global-color-accent-rgb: 59, 130, 246; --global-color-on-accent: #000000; }
@@ -703,14 +530,7 @@ html :is(.setting-eye-btn, .setting-agent-reveal-btn, .su-copy-btn, .setting-age
 .palette-forest { --global-color-accent: #166534; --global-color-accent-alpha: rgba(22, 101, 52, 0.1); --global-color-accent-rgb: 22, 101, 52; --global-color-on-accent: #ffffff; }
 .palette-wine { --global-color-accent: #991b1b; --global-color-accent-alpha: rgba(153, 27, 27, 0.1); --global-color-accent-rgb: 153, 27, 27; --global-color-on-accent: #ffffff; }
 
-.global-theme-transition {
-  transition:
-    background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-button, .btn, .mode-button, .next-button, .playback-btn, .genre-chip, .quick-toggle-btn {
+button, .mode-button, .next-button, .playback-btn, .genre-chip, .quick-toggle-btn {
   transition:
     background-color 0.1s ease,
     transform 0.1s ease,
@@ -722,7 +542,7 @@ body, .global-page {
   color: var(--global-color-text);
 }
 
-button, .btn, .mode-button, .next-button, .playback-btn, .genre-chip, .quick-toggle-btn {
+button, .mode-button, .next-button, .playback-btn, .genre-chip, .quick-toggle-btn {
   border-radius: var(--global-radius-control);
 }
 
@@ -730,7 +550,7 @@ button, .btn, .mode-button, .next-button, .playback-btn, .genre-chip, .quick-tog
   border-radius: var(--global-radius-control);
 }
 
-input, .barcode-input, .ytdl-input {
+input, .barcode-input {
   border-radius: var(--global-radius-small);
 }
 

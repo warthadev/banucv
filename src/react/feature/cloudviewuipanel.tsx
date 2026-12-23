@@ -9,7 +9,7 @@ import {
 import type { TelegramChat, ViewMode, SortField, SortDir, TelegramFileMetadata } from '@config/telegram';
 import type { CloudViewFile } from '@config/cloudviewtypes';
 import { getColor, getLabel, formatBytes } from '@config/telegram';
-import { MediaRender, type VideoMediaItem, type VideoMediaType } from '@system/mediarender';
+import { MediaVideo, type VideoMediaItem, type VideoMediaType } from '@system/mediavideo';
 import Loading from '@control/loading';
 import { ThumbnailImage, VideoResBadge, FileIcon } from './cloudviewuithumb';
 import { SelectionActionBar } from './cloudviewuitoolbar';
@@ -691,7 +691,6 @@ export const PlayerPanel: React.FC<{
   getStreamUrl
 }) => {
   const isFolder = selectedFile?._isFolder === true;
-  // MediaRender sekarang khusus untuk pemutaran video saja (gif tidak lagi ditangani di sini).
   const isMedia = !!selectedFile && !isFolder && selectedFile.media_type === 'video';
   const rawStreamUrl = selectedFile && !isFolder ? getStreamUrl(selectedChat?.id ?? 0, sourceType === 'telegram' ? toTelegramId(selectedFile.id) : selectedFile.id) : '';
 
@@ -796,7 +795,7 @@ export const PlayerPanel: React.FC<{
 
   return (
     <div className="cloudview-player-panel">
-      <MediaRender
+      <MediaVideo
         item={videoItem}
         autoPlay
         showControls

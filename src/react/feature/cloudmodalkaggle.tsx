@@ -1,3 +1,4 @@
+// src/react/feature/cloudmodalkaggle.tsx
 import React, { useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Key, User, AlertCircle, Eye, EyeOff, X } from "lucide-react";
@@ -177,4 +178,3 @@ export const CloudModalKaggle: React.FC<CloudModalKaggleProps> = ({
   );
 };
 
-export default CloudModalKaggle;

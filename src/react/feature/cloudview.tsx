@@ -17,8 +17,8 @@ import { useTelegramAuth } from '@hook/usetelegramauth';
 import { useHuggingFace } from '@hook/usehuggingface';
 import type { HFRepo } from '@config/huggingface';
 import { CloudViewPack } from './cloudviewuipack';
-import { MediaRenderModal } from '@system/mediarendermodal';
-import { downloadMediaWithName } from '@system/mediarendermodalutils';
+import { MediaVideoModal } from '@system/mediavideomodal';
+import { downloadMediaWithName } from '@system/mediavideomodalutils';
 import { CloudModalTele } from './cloudmodaltele';
 import CloudRoot from './cloudroot';
 import MediaImage, { type SlideItem } from '../system/mediaimage';
@@ -204,7 +204,6 @@ const CloudView: React.FC = () => {
   const lastHistorySnapshotRef = useRef<NavSnapshot | null>(null);
   const historyInitializedRef = useRef<boolean>(false);
   const historyDepthRef = useRef<number>(0);
-  // Mirror of the browser history entries created by this view (oldest -> current).
   const navStackRef = useRef<NavSnapshot[]>([]);
   const telegramHookRef = useRef<ReturnType<typeof useTelegram> | null>(null);
   const overlayOpenRef = useRef<boolean>(false);
@@ -931,9 +930,6 @@ const CloudView: React.FC = () => {
     }
   }, []);
 
-  // Go back to an earlier location. If that location is already in the history stack,
-  // rewind the browser history to it (so the hardware/browser Back button stays in sync
-  // with the in-app Back button and breadcrumb). Otherwise apply the state change directly.
   const goBackToLocation = useCallback((target: NavSnapshot, fallback: () => void) => {
     const same = (a: NavSnapshot, b: NavSnapshot) =>
       a.sourceId === b.sourceId && a.sourceType === b.sourceType && a.hfView === b.hfView &&
@@ -1221,7 +1217,6 @@ const CloudView: React.FC = () => {
     });
   };
 
-  // One logical level up: file -> folder, folder -> parent folder, repo root -> repositories.
   const handleGoBack = () => {
     if (hfSelectedFile) {
       handleBackToHfFiles();
@@ -1558,7 +1553,6 @@ const CloudView: React.FC = () => {
     if (selectedItems.length !== 1) return false;
     const item = selectedItems[0];
     if (item._isFolder) return false;
-    // "Watch in another app" dimatikan untuk file musik/audio - hanya video yang relevan.
     return item.media_type === 'video';
   }, [selectedItems]);
 
@@ -1633,8 +1627,6 @@ const CloudView: React.FC = () => {
     if (selectedItems.length !== 1) return;
     const item = selectedItems[0];
     if (item._isFolder) return;
-    // Tombol "Watch in another app" khusus video - musik/audio tidak lagi
-    // ditangani di sini (tombolnya juga sudah dinonaktifkan, lihat canWatchExternal).
     if (item.media_type !== 'video') return;
     if (!item._streamUrl) return;
     pauseGlobalPlaylist();
@@ -3141,7 +3133,7 @@ const CloudView: React.FC = () => {
           onOpenPublicRepo={handleOpenPublicRepo}
           isPublicView={isPublicView}
         />
-        <MediaRenderModal
+        <MediaVideoModal
           isOpen={watchExternalOpen}
           url={watchExternalFile?.url || ''}
           name={watchExternalFile?.name}

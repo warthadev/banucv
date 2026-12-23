@@ -1,5 +1,4 @@
-/* src/css/barcode.css - UPDATED: Added CSS classes for inline styles */
-
+/* src/css/barcode.css */
 .barcode-container {
   position: fixed;
   top: 0;
@@ -52,10 +51,6 @@
   align-items: center;
   border: 1px solid var(--global-color-border);
 }
-
-/* ============================================ */
-/* NEW CSS CLASSES FOR REFACTORED INLINE STYLES */
-/* ============================================ */
 
 .barcode-type-selector {
   display: flex;
@@ -145,8 +140,6 @@
 .barcode-download-icon {
   margin-right: 8px;
 }
-
-/* Responsive */
 @media (max-width: 480px) {
   .barcode-card {
     padding: 24px 18px;

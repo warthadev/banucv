@@ -1,11 +1,10 @@
-// Config pegas yang lu pake
-export const springConfig = { 
+// src/react/animation/login.ts
+const springConfig = { 
   type: "spring", 
   stiffness: 300, 
   damping: 20 
 } as const;
 
-// Variants untuk Card Utama
 export const cardVariants = {
   initial: { opacity: 0, y: 40, scale: 0.95 },
   animate: { 
@@ -19,7 +18,6 @@ export const cardVariants = {
   }
 } as const;
 
-// Variants untuk Header (Title & Text)
 export const textVariants = (delay: number) => ({
   initial: { opacity: 0 },
   animate: { 
@@ -28,7 +26,6 @@ export const textVariants = (delay: number) => ({
   }
 } as const);
 
-// Variants untuk Icon Box
 export const iconVariants = (delay: number) => ({
   initial: { y: 20, opacity: 0, scale: 0.5 },
   animate: { 

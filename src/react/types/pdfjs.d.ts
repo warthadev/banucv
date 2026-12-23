@@ -1,3 +1,4 @@
+// src/react/types/pdfjs.d.ts
 declare module "pdfjs-dist/build/pdf.mjs" {
   export interface PDFTextItem {
     str: string;

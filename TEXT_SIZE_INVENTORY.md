@@ -18,7 +18,7 @@ Nilai di bawah adalah ukuran yang dideklarasikan, bukan klaim bahwa semua nilai 
 - `nav.css` — `1.5rem`, `0.85rem`, `1.3rem`, `10px`
 - `quick.css` — `10px`, `13px`, `12px`, `9px`, `11px`, `8px`
 - `playerfloatmusic.css` — `14px`, `8px`
-- `mediarender.css` — `13px`, `10px`, `12px`, `18px`, `11px`, `14px`, `16px`, `15px`
+- `mediavideo.css` — `13px`, `10px`, `12px`, `18px`, `11px`, `14px`, `16px`, `15px`
 
 Navbar dan Quick tampil pada route selain Login (Dashboard hanya setelah status kunjungan mengizinkan UI global). Floating music/media controls hanya tampil pada sebagian route atau saat media aktif. Nilai mereka tetap dipisahkan di atas agar dapat ditambahkan saat meninjau computed UI.
 

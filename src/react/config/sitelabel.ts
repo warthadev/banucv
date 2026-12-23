@@ -1,6 +1,4 @@
 // src/react/config/sitelabel.ts
-// Turn a link into a short, lowercase site label for log tags, e.g. "youtube", "tiktok", "mega".
-
 const KNOWN_SITES: Array<[string, string]> = [
   ['youtube.com', 'youtube'], ['youtu.be', 'youtube'], ['youtube-nocookie.com', 'youtube'],
   ['tiktok.com', 'tiktok'],
@@ -49,7 +47,6 @@ export const getSiteLabel = (value: string | null | undefined): string => {
   return name || FALLBACK;
 };
 
-// Clean a site name sent by the server (yt-dlp extractor name); null when unusable.
 export const normalizeSiteLabel = (value: unknown): string | null => {
   if (typeof value !== 'string') return null;
   const name = value.toLowerCase().split(':')[0].replace(/[^a-z0-9-]/g, '').slice(0, 20);

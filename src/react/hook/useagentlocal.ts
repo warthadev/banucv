@@ -1,3 +1,4 @@
+// src/react/hook/useagentlocal.ts
 import { useCallback, useEffect, useRef, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { getAuth } from "@config/firebase";
@@ -5,7 +6,7 @@ import { AI_AGENT_API_BASE } from "@config/api";
 import { loadKaggleCredentials } from "@config/kagglecredentials";
 import { detectAgentLanguage, detectUserContext } from "@config/agentlanguage";
 
-export type AgentLocalStatus =
+type AgentLocalStatus =
   | "checking-credentials"
   | "needs-credentials"
   | "blocked"
@@ -63,16 +64,15 @@ export interface AgentLocalCheck {
   detail?: string | null;
 }
 
-export interface AgentLocalAttachment {
+interface AgentLocalAttachment {
   name: string;
   path: string;
   mimeType: string;
   size?: number;
-  dataUrl?: string; // small files sent inline by the worker (base64)
-  url?: string; // large files: direct https link (Hugging Face), downloaded by the browser without touching our server
+  dataUrl?: string;
+  url?: string;
 }
 
-// Direct links are only trusted when they point at Hugging Face, so a compromised worker cannot plant arbitrary links in the chat.
 const DOWNLOAD_HOSTS = ["huggingface.co", "hf.co"];
 const MIME_PATTERN = /^[\w.+-]+\/[\w.+-]+$/;
 
@@ -133,13 +133,10 @@ interface AgentLocalStatusResponse {
 
 const BOOT_POLL_MS = 4000;
 const READY_WATCH_MS = 20000;
-// Boot GPU + load model normalnya 1-3 menit (antrean GPU Kaggle bisa lebih lama). Lewat ini dianggap gagal, jangan muter selamanya.
 const BOOT_MAX_MS = 15 * 60 * 1000;
 
-// While a start is in flight the UI polls faster; a stopped worker is rechecked only on demand.
 const TICK_MS = 1000;
 
-// Fetch mentah dengan token Firebase (untuk SSE: body dibaca sebagai stream).
 const authedFetchRaw = async (path: string, init?: RequestInit) => {
   const firebaseAuth = await getAuth();
   let user = firebaseAuth.currentUser;
@@ -175,9 +172,7 @@ const authedFetch = async (path: string, init?: RequestInit) => {
   return data;
 };
 
-export const useAgentLocal = () => {
-  // Mulai dari "disconnected" TANPA pengecekan otomatis: status dicek manual
-  // saat user menekan Run On Kaggle (atau "Check Again" saat blocked).
+const useAgentLocal = () => {
   const [status, setStatus] = useState<AgentLocalStatus>("disconnected");
   const [modelId, setModelId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -186,13 +181,11 @@ export const useAgentLocal = () => {
   const [checks, setChecks] = useState<AgentLocalCheck[]>([]);
   const [kernelExists, setKernelExists] = useState<boolean | null>(null);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  // Worker TIDAK pernah dinyalakan otomatis (F5 / buka tab / kembali ke tab hanya MEMERIKSA status).
-  // Hanya klik tombol Run / Restart yang boleh menyentuh Kaggle.
   const pollRef = useRef<number | null>(null);
   const mountedRef = useRef(true);
   const bootStartedAtRef = useRef<number | null>(null);
   const statusRef = useRef<AgentLocalStatus>("disconnected");
-  const busyRef = useRef(false); // cegah klik ganda Run/Restart/Stop
+  const busyRef = useRef(false);
   const setStatusTracked = useCallback((next: AgentLocalStatus) => {
     statusRef.current = next;
     setStatus(next);
@@ -203,7 +196,6 @@ export const useAgentLocal = () => {
     return () => { mountedRef.current = false; };
   }, []);
 
-  // Live "elapsed" counter so a long Kaggle boot never looks frozen.
   useEffect(() => {
     if (status !== "connecting" && status !== "booting") return;
     const tick = () => {
@@ -244,7 +236,6 @@ export const useAgentLocal = () => {
         setStatusTracked("ready");
         setModelId(data.model_id);
         setError(null);
-        // Keep watching: if Kaggle sleeps or stops, the UI must notice and offer "Restart Kaggle".
         pollRef.current = window.setTimeout(() => { void refreshStatus(); }, READY_WATCH_MS);
         return;
       }
@@ -259,7 +250,6 @@ export const useAgentLocal = () => {
 
       if (data.status === "booting" && data.connected) {
         if (typeof data.boot_elapsed === "number") {
-          // Resume the counter after a page reload instead of restarting it from zero.
           bootStartedAtRef.current = Date.now() - data.boot_elapsed * 1000;
         } else if (bootStartedAtRef.current === null) {
           bootStartedAtRef.current = Date.now();
@@ -275,14 +265,12 @@ export const useAgentLocal = () => {
         return;
       }
 
-      // Not running. Check what is missing BEFORE offering to start, so a new user
-      // (no worker notebook yet, or no access to the model dataset) gets a clear answer.
       bootStartedAtRef.current = null;
       let preflight: AgentLocalPreflightResponse | null = null;
       try {
         preflight = (await authedFetch("/agent/local/preflight")) as AgentLocalPreflightResponse;
       } catch {
-        preflight = null; // The check is best-effort; starting still reports real errors.
+        preflight = null;
       }
       if (!mountedRef.current) return;
       if (preflight) {
@@ -301,7 +289,6 @@ export const useAgentLocal = () => {
         setStatusTracked("disconnected");
         setError(null);
       }
-      // Sengaja TIDAK menyalakan worker di sini: user yang menekan Run.
     } catch (err) {
       if (!mountedRef.current) return;
       bootStartedAtRef.current = null;
@@ -327,28 +314,19 @@ export const useAgentLocal = () => {
     }
   }, [refreshStatus]);
 
-  // Tidak ada pengecekan otomatis saat komponen terpasang (popover dibuka /
-  // tab Local dibuka). Pengecekan jalan saat: user menekan Run (manual),
-  // user menekan "Check Again" saat blocked, setelah kredensial disimpan,
-  // atau selama sesi worker sedang berjalan (booting/ready/stopping).
   useEffect(() => {
     return () => stopPolling();
   }, []);
 
-  // Kembali ke tab/aplikasi setelah lama ditinggal -> langsung cek ulang, jangan nunggu timer.
   useEffect(() => {
     const onVisible = () => {
       if (document.visibilityState !== "visible") return;
-      // Hanya sesi worker yang sudah user jalankan yang ikut dipantau
-      // otomatis; keadaan idle (offline/disconnected/blocked) tidak di-ping.
       if (["ready", "booting", "stopping", "connecting"].includes(statusRef.current)) void refreshStatus();
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [refreshStatus]);
 
-  // Run / Restart: satu jalur. Backend SELALU memeriksa dulu apakah worker sudah ada (di backend dan di Kaggle)
-  // dan memakainya lagi; worker baru hanya dibuat kalau memang tidak ada.
   const launch = useCallback(async (path: "/agent/local/connect" | "/agent/local/restart") => {
     if (busyRef.current) return;
     busyRef.current = true;
@@ -373,11 +351,6 @@ export const useAgentLocal = () => {
     }
   }, [refreshStatus, stopPolling, setStatusTracked]);
 
-  // Satu tombol Run untuk semua keadaan: worker sudah ready -> muat ulang model
-  // di worker yang sama (restart); belum ada / belum ready -> pakai lagi kalau
-  // ada, kalau tidak ada buat worker baru. Tidak ada lagi tombol Restart terpisah.
-  // Run = pengecekan manual pertama: kredensial Kaggle dicek di sini (bukan
-  // otomatis saat popover dibuka), baru worker dijalankan.
   const run = useCallback(() => {
     if (busyRef.current) return;
     void (async () => {
@@ -399,7 +372,6 @@ export const useAgentLocal = () => {
     })();
   }, [launch, setStatusTracked]);
 
-  // Stop: hentikan sesi worker di Kaggle (GPU dilepas). Bisa dipakai saat booting maupun saat sudah siap.
   const stop = useCallback(async () => {
     if (busyRef.current) return;
     busyRef.current = true;
@@ -413,8 +385,6 @@ export const useAgentLocal = () => {
       const data = await authedFetch("/agent/local/stop", { method: "POST", body: JSON.stringify({}) });
       if (!mountedRef.current) return;
       if (data?.status === "offline") {
-        // Kembali ke awal: tampilkan tombol Run lagi. Tidak ada refresh
-        // otomatis — user yang menekan Run kalau mau jalanin worker lagi.
         setStatusTracked("disconnected");
         setError(null);
         busyRef.current = false;
@@ -430,9 +400,6 @@ export const useAgentLocal = () => {
     }
   }, [refreshStatus, stopPolling, setStatusTracked]);
 
-  // Chat live stream: token mengalir lewat SSE selagi model menulis, bukan
-  // menunggu jawaban selesai. onToken(delta, segment) dipanggil per potongan;
-  // segmen baru = panggilan model baru (sapaan -> jawaban akhir).
   const sendLocalChatStream = useCallback(async (
     prompt: string,
     images: { mimeType: string; data: string }[],
@@ -495,14 +462,10 @@ export const useAgentLocal = () => {
     }
   }, [refreshStatus]);
 
-  // Batalkan jawaban yang sedang berjalan tanpa mematikan worker.
   const cancelLocalChat = useCallback(async () => {
     try {
       await authedFetch("/agent/local/cancel", { method: "POST", body: JSON.stringify({}) });
-    } catch {
-      // Permintaan cancel yang gagal tidak mengubah apa-apa; jawaban yang
-      // sedang berjalan tetap selesai sendiri.
-    }
+    } catch { void 0; }
   }, []);
 
   const uploadLocalFile = useCallback(async (file: File, name = file.name) => {
@@ -538,7 +501,6 @@ export const useAgentLocal = () => {
     }
   }, [refreshStatus]);
 
-  // Log langkah proses (berpikir / tool) yang sedang berjalan. `since` = seq terakhir yang sudah diterima.
   const pollProcess = useCallback(async (since: number) => {
     try {
       const data = await authedFetch(`/agent/local/activity?since=${Math.max(0, Math.floor(since))}`);

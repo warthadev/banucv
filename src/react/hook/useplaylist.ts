@@ -5,7 +5,6 @@ export type RepeatMode = 'off' | 'all' | 'one';
 
 const sequential = (n: number): number[] => Array.from({ length: n }, (_, i) => i);
 
-// Fisher-Yates, `first` selalu jadi urutan pertama.
 const shuffled = (n: number, first: number): number[] => {
   if (n <= 0) return [];
   const rest = sequential(n).filter((i) => i !== first);
@@ -22,7 +21,6 @@ export const usePlaylist = (length: number, startIndex = 0) => {
   const [repeat, setRepeat] = useState<RepeatMode>('off');
   const [order, setOrder] = useState<number[]>(() => sequential(length));
 
-  // reset() harus stabil (dipakai di efek buka/tutup), jadi shuffle dibaca lewat ref.
   const shuffleRef = useRef(shuffle);
   useEffect(() => {
     shuffleRef.current = shuffle;
@@ -31,7 +29,6 @@ export const usePlaylist = (length: number, startIndex = 0) => {
   const pos = order.indexOf(index);
   const hasPrev = pos > 0 || repeat === 'all';
   const hasNext = pos < order.length - 1 || repeat === 'all';
-  // Track berikutnya yang pasti (dipakai buat prefetch). null kalau belum pasti.
   const nextIndex = useMemo(
     () => (pos >= 0 && pos < order.length - 1 ? order[pos + 1] : null),
     [pos, order]

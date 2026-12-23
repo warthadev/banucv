@@ -1,10 +1,4 @@
-// Blok UI kaya untuk jawaban AI: struktur, alur, dan bentuk lain yang tidak
-// cukup dijelaskan dengan markdown biasa. AI mengirim blok ```ui berisi SATU
-// objek JSON; komponen di sini me-render-nya dengan paket yang sudah ada di
-// proyek (lucide-react untuk ikon, CSS proyek untuk gaya). Tidak ada eksekusi
-// kode atau HTML dari AI: hanya tipe yang terdaftar di bawah yang dirender,
-// semua teks ditampilkan sebagai teks biasa, dan JSON yang rusak/asing jatuh
-// kembali ke tampilan kode mentah supaya tidak ada yang hilang.
+// src/react/feature/agentuiblocks.tsx
 import React from "react";
 import {
   Info, CircleCheck, TriangleAlert, CircleAlert, Lightbulb, Rocket, Globe,
@@ -37,9 +31,6 @@ const ICONS: Record<string, LucideIcon> = {
 const iconFor = (name: unknown, fallback: LucideIcon): LucideIcon =>
   (typeof name === "string" && ICONS[name.toLowerCase()]) || fallback;
 
-// Teks di dalam blok UI adalah teks polos, bukan markdown: model kadang
-// menulis **tebal**, __garis bawah__, `kode`, atau [tautan](url) di dalam
-// JSON — tanpa strip ini bintang-bintangnya ikut tampil apa adanya.
 const stripUiMarkdown = (s: string): string =>
   s
     .replace(/\*\*([^*]+)\*\*/g, "$1")
@@ -67,11 +58,7 @@ const objArr = (v: unknown, max = MAX_ITEMS): Record<string, unknown>[] =>
 
 type UiData = { type: string; [key: string]: unknown };
 
-// Tipe blok UI yang dikenal. Dipakai sebagai safety net di aiagent.tsx:
-// JSON apa pun (pagar ```json, tanpa label, sebaris, bahkan tanpa pagar)
-// yang isinya salah satu tipe ini langsung di-render sebagai UiBlock,
-// bukan sebagai code block hitam.
-export const UI_TYPES = new Set([
+const UI_TYPES = new Set([
   "card", "steps", "flow", "timeline", "compare", "chart", "checklist", "stats",
 ]);
 
@@ -89,18 +76,10 @@ const tryParseUi = (text: string): UiData | null => {
   };
   const trimmed = text.trim();
   return tryOnce(trimmed)
-    // Model kadang menyisakan koma di akhir sebelum } atau ] — JSON strict
-    // gagal, tapi isinya tetap bisa dibaca setelah koma itu dibuang.
     ?? tryOnce(trimmed.replace(/,\s*([}\]])/g, "$1"))
-    // Model kadang menyelipkan newline mentah di dalam string, atau
-    // jawabannya kepotong sebelum kurungnya ketutup — tutup string dan
-    // kurungnya, lalu coba lagi.
     ?? tryOnce(closeUiJson(trimmed));
 };
 
-// Tutup JSON yang belum selesai: buang newline mentah (tidak boleh ada di
-// dalam string JSON), tutup string yang masih terbuka, lalu tutup kurung
-// dan kurung siku yang belum ketutup — dari yang paling dalam.
 const closeUiJson = (raw: string): string => {
   let text = raw.replace(/\r?\n/g, " ").trim().replace(/,\s*$/, "");
   const stack: string[] = [];
@@ -126,8 +105,6 @@ const closeUiJson = (raw: string): string => {
   return text;
 };
 
-// Posisi koma terakhir yang ada di luar string — pemisah elemen terakhir,
-// yang biasanya belum lengkap saat JSON masih mengalir.
 const lastCommaOutsideString = (text: string): number => {
   let last = -1;
   let inStr = false;
@@ -147,11 +124,6 @@ const lastCommaOutsideString = (text: string): number => {
   return last;
 };
 
-// Parse JSON Ui yang MASIH mengalir (streaming): ambil awalan valid terpanjang
-// dengan memotong elemen terakhir yang belum lengkap, lalu tutup kurungnya.
-// Dipakai supaya blok Ui langsung jadi komponen selagi token masuk, bukan
-// menunggu pagar penutup — dan supaya JSON final yang kepotong tetap tampil
-// dengan item-item yang sudah lengkap, bukan jatuh ke code block hitam.
 export const parsePartialUi = (
   raw: string,
 ): { json: string; data: UiData } | null => {
@@ -177,10 +149,6 @@ const parseUi = (raw: string): UiData | null => {
 export const isUiJson = (raw: string): boolean =>
   !!raw && raw.trim().length <= MAX_RAW && tryParseUi(raw) !== null;
 
-// Cari SATU objek JSON Ui di dalam teks bebas (mis. model mengirim JSON
-// tanpa pagar sama sekali). Scan diseimbangkan dengan kurung kurawal dan
-// menghormati string ber-escape, supaya { di dalam teks biasa tidak salah
-// potong. Kembalikan posisi + JSON-nya, atau null kalau tidak ada.
 export const extractUiJson = (
   text: string,
 ): { json: string; start: number; end: number } | null => {
@@ -384,8 +352,6 @@ const UiStats = ({ data }: { data: UiData }) => {
   );
 };
 
-// Satu blok ```ui = satu objek JSON. Tipe yang tidak dikenal atau JSON yang
-// rusak tidak pernah merusak chat: tampil sebagai kode mentah.
 export const UiBlock: React.FC<{ raw: string }> = ({ raw }) => {
   const data = parseUi(raw);
   if (!data) {

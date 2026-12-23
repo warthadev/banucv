@@ -1,4 +1,4 @@
-// Main Card Animation
+// src/react/animation/barcode.ts
 export const cardVariants = {
   initial: { opacity: 0, scale: 0.9 },
   animate: { 
@@ -12,7 +12,6 @@ export const cardVariants = {
   }
 };
 
-// Input Switch Animation (AnimatePresence)
 export const inputVariants = {
   initial: { opacity: 0, x: -10 },
   animate: { 
@@ -27,7 +26,6 @@ export const inputVariants = {
   }
 };
 
-// Button Interaction
 export const btnTapVariants = {
   scale: 0.96
 };

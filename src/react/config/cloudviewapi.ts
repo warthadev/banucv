@@ -2,7 +2,7 @@
 import { getActiveBase } from '@config/api';
 import type { HFApiResult } from '@config/cloudviewtypes';
 
-export const hfPost = async (endpoint: string, body: unknown): Promise<HFApiResult> => {
+const hfPost = async (endpoint: string, body: unknown): Promise<HFApiResult> => {
   try {
     const API_BASE = getActiveBase();
     const res = await fetch(`${API_BASE}${endpoint}`, {

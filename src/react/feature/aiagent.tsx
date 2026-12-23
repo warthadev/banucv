@@ -37,9 +37,6 @@ const PROCESS_STEPS_KEEP = 60;
 type ProcessStep = AgentProcessStep;
 type ProcessStepPatch = Partial<ProcessStep> & { id: string };
 
-// Blok proses: pesan berjalan (berpikir / tool) yang terpisah dari jawaban akhir dan bisa dibuka-tutup.
-// Perintah bash datang sebagai detail "(free -h…)": kupas kurungnya supaya
-// tampil sebagai baris terminal `$ free -h`, bukan teks kecil abu-abu.
 const terminalCommand = (detail?: string): string => {
   if (!detail) return "";
   let cmd = detail.trim();
@@ -53,9 +50,6 @@ const ProcessBlock: React.FC<{ steps: ProcessStep[]; live: boolean; open: boolea
   const running = steps.filter((step) => step.status === "running");
   const failed = steps.filter((step) => step.status === "error").length;
   const toolCount = steps.filter((step) => step.kind === "tool").length;
-  // Timer per langkah yang sedang jalan: dicatat saat langkah pertama kali
-  // terlihat "running", supaya user melihat "Running on Kaggle · 42s" dan
-  // tahu prosesnya hidup — bukan diam. Berhenti saat live selesai.
   const startedAtRef = useRef(new Map<string, number>());
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -176,12 +170,8 @@ interface Message {
   sources?: { title: string; url: string }[];
   searchImages?: string[];
   attachments?: { name: string; path: string; mimeType: string; size?: number; dataUrl?: string; url?: string }[];
-  // Pesan proses (berpikir / tool) yang terpisah dari jawaban akhir.
   process?: ProcessStep[];
   processLive?: boolean;
-  // Bubble jawaban yang masih streaming (teks mengalir). Dipakai untuk
-  // class "streaming" — bukan id — supaya finalize tidak perlu ganti id
-  // dan bubble tidak hilang lalu muncul lagi sebagai pesan lain.
   streaming?: boolean;
 }
 
@@ -203,7 +193,6 @@ interface UploadedImage {
   kagglePath?: string;
 }
 
-// Ikon file berdasarkan ekstensi, untuk kartu file terkirim.
 const fileIconForName = (name: string) => {
   const ext = name.split(".").pop()?.toLowerCase() ?? "";
   if (["xls", "xlsx", "csv", "ods"].includes(ext)) return FileSpreadsheet;
@@ -223,8 +212,6 @@ const formatFileSize = (size?: number): string | null => {
   return `${(size / (1024 * 1024)).toFixed(1)} MB`;
 };
 
-// Kartu file terkirim: tile ikon + nama + ukuran/tipe, dan tombol download
-// kalau ada tautan (lampiran dari AI).
 function FileCard({ name, size, href, external }: { name: string; size?: number; href?: string; external?: boolean }) {
   const Icon = fileIconForName(name);
   const ext = name.includes(".") ? (name.split(".").pop() || "").toUpperCase() : "";
@@ -376,9 +363,6 @@ const AIAgentPopover: React.FC<AIAgentPopoverProps> = ({
   </motion.div>
 );
 
-// Render inline markdown (bold, italic, inline code, links) inside table cells.
-// ReactMarkdown wraps everything in a <p>, which breaks <td>/<th> layout, so
-// table cells use this small, self-contained inline parser instead.
 const renderInlineMarkdown = (text: string): React.ReactNode[] => {
   const nodes: React.ReactNode[] = [];
   const pattern = /(\*\*([^*]+)\*\*|__([^_]+)__|`([^`]+)`|\*([^*]+)\*|_([^_]+)_|\[([^\]]+)\]\(([^)]+)\))/g;
@@ -566,11 +550,7 @@ const MarkdownComponents: Components = {
     void node;
     const match = /language-(\w+)/.exec(className || "");
     const code = String(children).replace(/\n$/, "");
-    // Blok kode yang isinya cuma "undefined"/"null" (sampah model Local) jangan
-    // dirender sama sekali — berlaku untuk blok, bukan `kode` inline.
     if (match && ["undefined", "null", "none", ""].includes(code.trim().toLowerCase())) return null;
-    // Safety net kedua: blok kode yang lolos dari splitMarkdown (mis. pagar
-    // tidak tertutup saat streaming) tapi isinya JSON Ui tetap jadi UiBlock.
     if (isUiJson(code)) return <UiBlock raw={code} />;
     return className && match ? <CodeBlock language={match[1]} code={code} /> : <code className={className} {...props}>{children}</code>;
   },
@@ -595,11 +575,6 @@ const MarkdownComponents: Components = {
 
 const cleanMarkdown = (text: string) => text.split("\u0000").join("").replace(/\r\n/g, "\n").trim();
 
-// Rapikan spasi setelah tanda baca kalau model menempel kata berikutnya
-// ("Halo.Disini" -> "Halo. Disini") — kejadian saat model lanjut menjawab
-// setelah putaran berpikir/tool. Hanya disisipkan bila huruf sebelum tanda
-// baca huruf kecil dan kata sesudahnya diawali huruf besar + huruf kecil,
-// jadi angka desimal (3.14), ekstensi (report.DOCX), dan tautan tak tersentuh.
 const fixSentenceSpacing = (text: string) =>
   text.replace(/([a-z])([.!?])(?=[A-Z][a-z])/g, "$1$2 ");
 
@@ -610,7 +585,6 @@ const formatElapsed = (totalSeconds: number) => {
 };
 
 const LocalBootProgress = ({ steps, connecting }: { steps: AgentLocalStep[]; connecting: boolean }) => {
-  // Before the first status response arrives, show the first step as in progress.
   const visible: AgentLocalStep[] = steps.length
     ? steps
     : [{ id: "push", label: "Sending the worker to Kaggle", state: connecting ? "active" : "pending" }];
@@ -645,9 +619,6 @@ const LocalChecklist = ({ checks }: { checks: AgentLocalCheck[] }) => (
   </ul>
 );
 
-// Satu-satunya tombol perintah AI Local: Run (mulai worker baru kalau belum
-// ada, muat ulang model kalau worker sudah ready) dan Stop. Ditulis sekali
-// di sini supaya tidak ada JSX tombol yang ganda di tiap status.
 const LocalRunButton = ({ label, onRun }: { label: string; onRun: () => void }) => (
   <button type="button" className="aiagent-model-option aiagent-local-connect-btn" onClick={() => void onRun()}>
     {label}
@@ -870,14 +841,8 @@ const splitTextAndTables = (text: string) => {
   return parts;
 };
 
-// Teks di luar pagar kode: pisahkan JSON Ui telanjang (model kadang
-// mengirim {"type":"compare",...} tanpa pagar sama sekali) jadi bagiannya
-// sendiri, sisanya tetap dipecah jadi teks/tabel seperti biasa.
 const splitTextParts = (text: string) => {
   const parts: { type: 'text' | 'code' | 'table'; content: string; language?: string }[] = [];
-  // Sisa format tool-call model Local (</parameter> </function> </tool_call>)
-  // yang lolos ke teks jawaban — buang, supaya tidak jadi bubble sendiri.
-  // Ini juga membersihkan chat lama yang tersimpan sebelum worker dibersihkan.
   let rest = text.replace(/<\/?(?:tool_call|function|parameter)(?:\s[^>]*|=[^>]*)?>/gi, "");
   while (rest) {
     const found = extractUiJson(rest);
@@ -894,8 +859,6 @@ const splitTextParts = (text: string) => {
 
 const splitMarkdown = (content: string) => {
   const parts: { type: 'text' | 'code' | 'table'; content: string; language?: string; partial?: boolean }[] = [];
-  // Pagar boleh sebaris isinya: ```ui {"type":...}``` dulu gagal karena
-  // regex lama mewajibkan newline persis setelah label bahasa.
   const codeBlockRegex = /```(\w+)?[ \t]*\r?\n?([\s\S]*?)```/g;
   let lastIndex = 0;
   let match;
@@ -915,10 +878,6 @@ const splitMarkdown = (content: string) => {
 
   if (lastIndex < content.length) {
     const textContent = content.substring(lastIndex);
-    // Pagar yang belum ketutup (jawaban masih mengalir): jangan lempar ke
-    // ReactMarkdown — dia render pagar terbuka sebagai code block hitam.
-    // Perlakukan isinya sebagai blok kode partial, supaya blok Ui langsung
-    // jadi komponen selagi token masuk.
     const openFence = /```(\w+)?[ \t]*\r?\n?([\s\S]*)$/.exec(textContent);
     if (openFence) {
       const before = textContent.substring(0, openFence.index);
@@ -931,9 +890,6 @@ const splitMarkdown = (content: string) => {
     }
   }
 
-  // Buang sampah render: blok kode yang isinya cuma "undefined"/"null"
-  // (model Local selipkan ini di tiap jawaban) dan bagian teks kosong sisa
-  // pembersihan tag — keduanya sebelumnya jadi blok hitam / bubble kosong.
   return parts.filter((p) => {
     const c = p.content.trim();
     if (p.type === 'code') return !["undefined", "null", "none", ""].includes(c.toLowerCase());
@@ -954,7 +910,6 @@ const AIAgent: React.FC = () => {
         return parsed.map((msg) => ({
           ...msg,
           timestamp: new Date(msg.timestamp),
-          // Proses yang dulu belum selesai saat halaman ditutup jangan tampil berputar selamanya.
           ...(msg.process ? { processLive: false, process: msg.process.map((step) => step.status === "running" ? { ...step, status: "done" as const } : step) } : {}),
         }));
       }
@@ -1032,9 +987,6 @@ const AIAgent: React.FC = () => {
   const canSendCurrentSource = modelSource === "cloud"
     ? canSendAgentModel(isConfigured, isLocalAgentModel(selectedModel)) && Boolean(selectedModel) && modelOptions.includes(selectedModel) && requestModelOptions.length > 0
     : isLocalSourceReady;
-  // Tidak ada pengecekan otomatis saat tab Local dibuka: status dicek manual
-  // saat user menekan Run On Kaggle (atau "Check Again" pada keadaan blocked).
-  // Sesi worker yang sudah jalan tetap dipantau lewat timer di useAgentLocal.
   const [isKaggleModalOpen, setIsKaggleModalOpen] = useState(false);
   const [isSavingKaggleCredentials, setIsSavingKaggleCredentials] = useState(false);
   const handleSaveKaggleCredentials = async (username: string, apiToken: string) => {
@@ -1070,8 +1022,6 @@ const AIAgent: React.FC = () => {
   const [, setRetryingMessageId] = useState<string | null>(null);
   const [userDisplayName, setUserDisplayName] = useState<string>("User");
   const [userLocation, setUserLocation] = useState<string>("Unknown");
-  // Posisi popover bisa "top" (dropdown ke bawah) atau "bottom" (popup ke atas),
-  // sesuai bentuk AIAgentPopoverPosition — bukan hanya bottom.
   const [uploadDropdownPos, setUploadDropdownPos] = useState<{ top?: number; bottom?: number; left: number; maxHeight: number }>({ bottom: 0, left: 0, maxHeight: 0 });
   const [modelPickerPos, setModelPickerPos] = useState<{ top?: number; bottom?: number; left: number; maxHeight: number }>({ bottom: 0, left: 0, maxHeight: 0 });
   const [textareaOverflow, setTextareaOverflow] = useState<"hidden" | "auto">("hidden");
@@ -1097,8 +1047,6 @@ const AIAgent: React.FC = () => {
 
   useEffect(() => { messagesRef.current = messages; }, [messages]);
 
-  // Kalau chat dihapus di tab lain, tab ini ikut bersih — supaya riwayat lama
-  // yang masih tersimpan di state tab ini tidak keikut kekirim ke AI lagi.
   useEffect(() => {
     if (!currentUserUid) return;
     const key = getAgentMessagesStorageKey(currentUserUid);
@@ -1114,21 +1062,10 @@ const AIAgent: React.FC = () => {
   }, [currentUserUid]);
 
   const processIdRef = useRef<string | null>(null);
-  // Id pesan streaming milik request yang sedang berjalan (unik per request),
-  // supaya finalize bisa memperbarui bubble yang sama tanpa ganti id.
   const streamIdRef = useRef<string | null>(null);
-  // Apakah update stream sudah pernah dijadwalkan di giliran ini (artinya
-  // pesan streaming pasti ada begitu update tertunda dijalankan).
   const streamCreatedRef = useRef(false);
-  // AbortController untuk request cloud yang sedang streaming, supaya tombol
-  // Berhenti di blok Proses bisa menghentikan cloud sama seperti lokal.
   const cloudAbortRef = useRef<AbortController | null>(null);
-  // Berhenti ditekan di blok Proses: giliran ini dibuang tanpa pesan
-  // "Dibatalkan oleh user." dan tanpa pesan Proses (cloud + lokal).
   const cancelRequestedRef = useRef(false);
-  // Batching update stream: banyak token per detik digabung jadi satu render
-  // per frame (requestAnimationFrame) supaya teks dan bubble muncul mulus,
-  // bukan berkedip tiap token. Dipakai streaming cloud dan lokal.
   const streamRafRef = useRef<number | null>(null);
   const streamPendingRef = useRef<(() => void) | null>(null);
   const scheduleStreamUpdate = (apply: () => void) => {
@@ -1142,11 +1079,6 @@ const AIAgent: React.FC = () => {
       });
     }
   };
-  // Jalankan update stream yang masih tertunda sekarang juga (batalkan rAF),
-  // supaya pesan streaming sudah ada sebelum finalize. Tanpa ini, jawaban
-  // yang datang dalam satu chunk (token + final sekaligus) bisa jadi double:
-  // finalize menambahkan jawaban final, lalu rAF yang tertunda menambahkan
-  // pesan streaming kedua dengan isi yang sama.
   const flushStreamUpdate = () => {
     if (streamRafRef.current !== null) {
       cancelAnimationFrame(streamRafRef.current);
@@ -1156,17 +1088,7 @@ const AIAgent: React.FC = () => {
     streamPendingRef.current = null;
     fn?.();
   };
-  // Reveal pesan stream (typewriter): teks yang diterima tidak langsung
-  // ditampilkan utuh — ditampilkan bertahap supaya alur stream kelihatan,
-  // walau seluruh jawaban datang dalam satu chunk (jawaban pendek sering
-  // tiba sekaligus, lalu rAF batching menampilkannya dalam satu frame,
-  // sehingga terlihat muncul langsung tanpa stream). Setiap frame, teks
-  // yang ditampilkan maju mendekati teks yang diterima (sisa dibagi 24),
-  // jadi tampilan mengejar teks yang diterima dalam ~400ms dan tidak pernah
-  // tertinggal jauh. Dipakai streaming cloud dan lokal.
   const streamRevealRef = useRef({ received: "", shown: 0, raf: null as number | null, model: "", requestedModel: "" });
-  // Terapkan isi (teks yang sudah direveal) ke pesan streaming milik request
-  // yang sedang berjalan — buat pesannya kalau belum ada, perbarui kalau ada.
   const applyStreamContent = (content: string, model: string, requestedModel: string) => {
     const sid = streamIdRef.current;
     if (!sid) return;
@@ -1190,11 +1112,6 @@ const AIAgent: React.FC = () => {
       });
     });
   };
-  // Satu langkah reveal: majukan teks yang ditampilkan, lalu jadwalkan
-  // langkah berikutnya selama masih ada teks yang belum ditampilkan.
-  // Langkah = total teks yang diterima / 24, jadi tampilan selesai dalam
-  // ~24 frame (~400ms) berapa pun panjang teksnya — tanpa ekor yang
-  // merangkak satu karakter per frame.
   const revealStep = () => {
     const reveal = streamRevealRef.current;
     reveal.raf = null;
@@ -1206,8 +1123,6 @@ const AIAgent: React.FC = () => {
       reveal.raf = requestAnimationFrame(revealStep);
     }
   };
-  // Terima teks baru (seluruh teks yang sudah diterima sejauh ini) dan
-  // jalankan reveal kalau belum berjalan.
   const kickReveal = (received: string, model: string, requestedModel: string) => {
     const reveal = streamRevealRef.current;
     reveal.received = received;
@@ -1217,8 +1132,6 @@ const AIAgent: React.FC = () => {
       reveal.raf = requestAnimationFrame(revealStep);
     }
   };
-  // Hentikan reveal (dipakai saat finalize, batal, atau error) supaya tidak
-  // ada update stream yang jalan setelah giliran selesai.
   const cancelReveal = () => {
     const reveal = streamRevealRef.current;
     if (reveal.raf !== null) {
@@ -1230,7 +1143,6 @@ const AIAgent: React.FC = () => {
   };
   const [processOpen, setProcessOpen] = useState<Record<string, boolean>>({});
 
-  // Tambah / perbarui langkah pada pesan proses milik request yang sedang berjalan (dibuat saat langkah pertama datang).
   const mergeProcessSteps = (incoming: ProcessStepPatch[]) => {
     const pid = processIdRef.current;
     if (!pid || incoming.length === 0) return;
@@ -1255,7 +1167,6 @@ const AIAgent: React.FC = () => {
     });
   };
 
-  // Request selesai: hentikan animasi, rapikan langkah yang masih "running", pangkas output agar riwayat tetap kecil.
   const finishProcess = (outcome: "done" | "error") => {
     const pid = processIdRef.current;
     processIdRef.current = null;
@@ -1405,8 +1316,6 @@ const AIAgent: React.FC = () => {
     if (!speechSynthRef.current) return;
     if (isSpeaking && currentSpeakingId === messageId) { speechSynthRef.current.cancel(); setIsSpeaking(false); setCurrentSpeakingId(null); return; }
     if (isSpeaking) speechSynthRef.current.cancel();
-    // The narrator follows the language of the text: Indonesian output gets an Indonesian voice and accent,
-    // English output gets an English one. Detect on the text without code so code never skews the result.
     const lang = detectLanguage(stripMarkdownForSpeech(text, ""));
     const cleanText = stripMarkdownForSpeech(text, lang === "id" ? "blok kode" : "code block");
     const utterance = new SpeechSynthesisUtterance(cleanText);
@@ -1596,7 +1505,6 @@ const AIAgent: React.FC = () => {
     setUploadedImages(prev => prev.filter((_, i) => i !== index));
     setUploadNotice(null);
   };
-  // Hasil crop bebas menggantikan gambar yang di-staging (file asli tidak diubah).
   const handleCropDone = (result: CroppedImage) => {
     if (!cropTarget) return;
     const { index, name } = cropTarget;
@@ -1651,8 +1559,6 @@ const AIAgent: React.FC = () => {
       searchImages: [] as string[],
     });
     const isAbortError = (err: unknown) => err instanceof DOMException && err.name === "AbortError";
-    // Langkah info "Token dipakai: …" di blok Proses — rincian input/output/total
-    // seperti baris Usage di bawah pesan (tampil tiap giliran, bukan cuma saat pakai tool).
     const mergeTokenStep = (usage: Message["usage"]) => {
       if (!usage || (usage.inputTokens === undefined && usage.outputTokens === undefined && usage.totalTokens === undefined)) return;
       const locale = detectAgentLanguage() === "id" ? "id-ID" : "en-US";
@@ -1678,8 +1584,6 @@ const AIAgent: React.FC = () => {
     }
     const prompt = textContext || (images.length ? "Describe these images" : "");
     const route = resolveAgentModelRoute(modelName, AI_AGENT_API_BASE);
-    // Blok Proses langsung muncul seperti di lokal: langkah "Memahami
-    // permintaan…" jalan sampai jawaban (atau tool pertama) mulai mengalir.
     mergeProcessSteps([{ id: "c0", kind: "thinking", title: cloudStrings.understanding, status: "running" }]);
     let response: Response;
     try {
@@ -1704,8 +1608,6 @@ const AIAgent: React.FC = () => {
       throw err;
     }
     if (response.status === 404 || response.status === 503) {
-      // 404: backend lama belum punya /agent/chat/stream.
-      // 503: AGENT_RUNTIME_URL/Kaggle belum/tidak tersambung -> tetap jalan sebagai chat biasa (tanpa tool agent) lewat /agent/chat.
       let fallback: Response;
       try {
         fallback = await fetch(`${route.apiBase}/agent/chat`, {
@@ -1877,11 +1779,9 @@ const AIAgent: React.FC = () => {
     const prompt = textContext || (images.length ? "Describe these images" : "");
     const visionImages = images.filter((image) => image.data.length > 0 && image.data.length <= 9_000_000);
     setStreamActivity("Memahami permintaan…");
-    // Pesan proses langsung muncul, lalu diisi langkah asli dari worker (berpikir / tool) lewat polling.
     mergeProcessSteps([{ id: "c0", kind: "thinking", title: getAgentProcessStrings(detectAgentLanguage()).understanding, status: "running" }]);
     let sinceSeq = 0;
     let syncing = false;
-    // Sapaan pembuka dari worker: tampil sekali sebagai pesan chat, sebelum blok Proses.
     let openingShown = false;
     const showOpening = (opening: string) => {
       if (openingShown) return;
@@ -1914,8 +1814,6 @@ const AIAgent: React.FC = () => {
     let content: string;
     let localAttachments: Message["attachments"] = undefined;
     let localSearchImages: string[] | undefined;
-    // Teks jawaban mengalir live (SSE): segmen baru (sapaan -> jawaban akhir)
-    // mengganti isi bubble streaming; event final menggantinya dengan jawaban lengkap.
     let streamText = "";
     let streamSegment = -1;
     const applyStreamText = () => {
@@ -1963,8 +1861,6 @@ const AIAgent: React.FC = () => {
     streamCreatedRef.current = false;
     cancelReveal();
     if (!isRetry) cancelRequestedRef.current = false;
-    // Giliran yang diberhentikan: buang pesan streaming + pesan Proses,
-    // jangan tampilkan jawaban "Dibatalkan oleh user." sama sekali.
     const discardCancelledTurn = () => {
       const pid = processIdRef.current;
       const sid = streamIdRef.current;
@@ -1986,13 +1882,9 @@ const AIAgent: React.FC = () => {
       setMessages(prev => [...prev, userMsg]);
     }
 
-    // Blok Proses langsung muncul begitu pesan dikirim (sebelum auth/stream),
-    // jadi indikator ketik berisi nama model tidak sempat tampil.
     mergeProcessSteps([{ id: "c0", kind: "thinking", title: getAgentProcessStrings(detectAgentLanguage()).understanding, status: "running" }]);
 
     try {
-      // Riwayat bersama (cloud + lokal) — sumber kebenaran yang sama dengan
-      // yang dipakai cloud, supaya worker lokal paham pembahasan di luar gilirannya.
       const sharedHistory = buildModelScopedHistory(messagesRef.current.filter(m => !m.error && !m.process && !(isRetry && m.role === "user" && m.content === messageText)), selectedModel);
       const response = modelSource === "local"
         ? await callLocalAI(messageText, images, files, requestOwnerUid, requestId, sharedHistory)
@@ -2013,10 +1905,6 @@ const AIAgent: React.FC = () => {
         return;
       }
       const finalizeMessage = (msg: Message): Message => ({ ...msg, content: response.text, model: response.model, requestedModel: response.requestedModel, usage: response.usage, sources: response.sources && response.sources.length > 0 ? response.sources : undefined, searchImages: response.searchImages && response.searchImages.length > 0 ? response.searchImages : undefined, attachments: response.attachments && response.attachments.length > 0 ? response.attachments : undefined });
-      // Finalize di tempat: bubble streaming yang sama diperbarui (id tetap,
-      // streaming: false) supaya bubble tidak hilang lalu muncul lagi sebagai
-      // pesan lain. Id pesan streaming unik per request, jadi tidak bentrok
-      // dengan giliran berikutnya.
       cancelReveal();
       flushStreamUpdate();
       const finalizedId = streamCreatedRef.current && streamIdRef.current
@@ -2141,21 +2029,11 @@ const AIAgent: React.FC = () => {
     if (!requestOwnerUid || requestOwnerUid !== currentUserUid || messagesOwnerUid !== requestOwnerUid || isLoading || !canSendCurrentSource) return;
     const targetIndex = messages.findIndex(m => m.id === messageId);
     if (targetIndex <= 0) return;
-    // Cari pesan user yang memulai giliran ini — lewati semua pesan di
-    // giliran yang sama (blok Proses, sapaan pembuka lokal) sampai ketemu
-    // pesan user. Cara lama cuma melewati blok Proses, jadi Reload pada
-    // jawaban lokal yang punya sapaan pembuka tidak menemukan pesan user
-    // dan diam-diam tidak jalan.
     let userIndex = targetIndex - 1;
     while (userIndex > 0 && messages[userIndex].role !== "user") userIndex -= 1;
     const userMsg = messages[userIndex];
     if (userMsg.role !== "user") return;
     setRetryingMessageId(messageId);
-    // Rewind: hapus SEMUA pesan setelah pesan user ini (blok Proses + jawaban
-    // turn ini, plus semua giliran yang lebih baru — termasuk pesan user
-    // sesudahnya) supaya percakapan kembali ke giliran ini. Pesan user tetap
-    // ada; jawaban baru dikirim ulang oleh sendMessage di bawah. Penyimpanan
-    // lokal ikut kepotong karena saveMessages menulis ulang seluruh array.
     const userMsgId = userMsg.id;
     setMessages(prev => {
       const ui = prev.findIndex(m => m.id === userMsgId);
@@ -2213,8 +2091,6 @@ const AIAgent: React.FC = () => {
     cancelRequestedRef.current = true;
     cancelReveal();
     if (cloudAbortRef.current) cloudAbortRef.current.abort();
-    // Cloud turns can be waiting on a Kaggle tool too; signal the worker as
-    // well as aborting the browser stream so the active subprocess is killed.
     void agentLocal.cancelLocalChat().catch((error) => console.warn("Could not signal AI Local cancellation:", error));
     const pid = processIdRef.current;
     const sid = streamIdRef.current;
@@ -2228,8 +2104,6 @@ const AIAgent: React.FC = () => {
 
   const clearChat = () => {
     cancelActiveTurn();
-    // Hapus total: bersihkan juga ref yang dipakai saat mengirim, supaya
-    // giliran berikutnya tidak bisa lagi membawa riwayat lama ke AI.
     messagesRef.current = [];
     setMessages([]);
     if (currentUserUid) {
@@ -2289,7 +2163,6 @@ const AIAgent: React.FC = () => {
 
   const totalUploads = uploadedImages.length + uploadedFiles.length;
 
-  // Top bar "now playing": nama model + status sumber saat ini.
   const playerModelName = modelSource === "local"
     ? (agentLocal.modelId || selectedModel || "AI Local")
     : (selectedModel || "AI Agent");
@@ -2633,26 +2506,14 @@ const AIAgent: React.FC = () => {
                         <>
                           {(() => {
                             const parts = splitMarkdown(msg.content);
-                            // Indeks bagian teks terakhir — caret streaming
-                            // ditempel di akhir bagian itu (bukan di setiap
-                            // bagian), supaya kursor mengetik terlihat di
-                            // ujung teks yang sedang mengalir.
                             const lastTextIndex = parts.reduce((acc, p, i) => (p.type !== 'code' && p.type !== 'table' ? i : acc), -1);
                             return (
                               <>
                                 {parts.map((part, index) => {
                                   if (part.type === 'code') {
-                                    // Blok ```ui berisi JSON struktur -> render sebagai komponen
-                                    // React (kartu, alur, grafik, dsb), bukan sebagai kode.
-                                    // Safety net: bahasa pagar apa pun (json, kosong, sebaris)
-                                    // yang isinya JSON Ui valid ikut jadi UiBlock — model
-                                    // Local tidak selalu menulis label `ui` dengan benar.
                                     if ((part.language || '').toLowerCase() === 'ui' || isUiJson(part.content)) {
                                       return <UiBlock key={index} raw={part.content} />;
                                     }
-                                    // Pagar yang masih mengalir: parse awalan valid terpanjang
-                                    // supaya blok Ui langsung jadi komponen selagi token masuk,
-                                    // bukan menunggu pagar penutup sebagai code block hitam.
                                     if (part.partial && msg.streaming === true) {
                                       const partialUi = parsePartialUi(part.content);
                                       if (partialUi) {
@@ -2674,11 +2535,6 @@ const AIAgent: React.FC = () => {
                                   } else if (part.type === 'table') {
                                     return <TableBlock key={index} content={part.content} />;
                                   } else {
-                                    // Caret streaming ditempel di ujung teks
-                                    // sebagai karakter (bukan span terpisah
-                                    // sesudah blok markdown) supaya selalu
-                                    // ada di baris terakhir teks, bukan
-                                    // turun ke baris sendiri di bawah bubble.
                                     const caret = msg.streaming === true && index === lastTextIndex ? "\u258D" : "";
                                     return (
                                       <div key={index} className="aiagent-message-bubble">

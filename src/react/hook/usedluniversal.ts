@@ -211,7 +211,6 @@ export const useDlUniversal = ({
   const kaggleSessionIdRef = useRef<string | null>(readStoredSessionId());
 
   const siteRef = useRef<string>('universal');
-  // Site name learned from the server/worker (yt-dlp extractor), remembered per URL.
   const detectedSiteRef = useRef<{ url: string; label: string } | null>(null);
   const activeUrlRef = useRef<string>('');
 
@@ -590,7 +589,6 @@ export const useDlUniversal = ({
       const API_BASE = getActiveBase();
       const sid = kaggleSessionIdRef.current;
       if (!sid) {
-        // No live session (cleared/never stored): start a fresh one with the selected formats.
         onLog(`[${siteRef.current}]\nSession not found, creating a new one with your selection...`, 'system');
         await startRemoteWithSelection(url, formats);
         return;
@@ -605,7 +603,6 @@ export const useDlUniversal = ({
         }),
       });
       if (r.status === 410) {
-        // Backend lost the session (restart/redeploy/expired). Recover automatically.
         clearRemoteSession();
         onLog(`[${siteRef.current}]\nSession expired on server. Creating a new session with your selection...`, 'system');
         await startRemoteWithSelection(url, formats);

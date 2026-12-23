@@ -1,7 +1,4 @@
-// AI Local runs on the Kaggle GPU worker. There is no placeholder model
-// name anymore: the worker reports the model by its real GGUF filename
-// (e.g. "model-Q4_K_M.gguf"), and the local chat path falls back to the
-// "ai-local" sentinel. Both are the local model.
+// src/react/config/agentrouting.ts
 export const isLocalAgentModel = (model: string): boolean => {
   const normalized = model.trim().toLowerCase();
   if (!normalized) return false;
@@ -27,7 +24,6 @@ export const isRetryableAgentAvailabilityError = (error: unknown): boolean => {
     /Agent runtime temporarily unavailable \(503\)/i.test(message);
 };
 
-/** All chat traffic goes through the authenticated backend. */
 export const resolveAgentModelRoute = (
   model: string,
   cloudApiBase: string,

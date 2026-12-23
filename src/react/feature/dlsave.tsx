@@ -7,14 +7,14 @@ import { doc, getDoc } from 'firebase/firestore';
 import { getActiveBase } from '@config/api';
 import { HF_API_BASE } from '@config/huggingface';
 
-export interface HFAccount {
+interface HFAccount {
   id: string;
   label: string;
   username: string;
   token: string;
 }
 
-export interface HFRepoOption {
+interface HFRepoOption {
   id: string;
   label: string;
   type: 'dataset' | 'model' | 'space';

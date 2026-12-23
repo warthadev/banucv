@@ -1,4 +1,5 @@
-export interface AgentModelCapabilities {
+// src/react/config/agentmodels.ts
+interface AgentModelCapabilities {
   reasoning?: boolean;
   thinkingCanDisable?: boolean;
   vision?: boolean;
@@ -89,5 +90,3 @@ export const extractAgentModels = (payload: unknown): AgentModel[] => {
   return models;
 };
 
-export const extractAgentModelIds = (payload: unknown): string[] =>
-  extractAgentModels(payload).map((model) => model.id);

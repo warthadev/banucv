@@ -1,5 +1,5 @@
 // src/react/config/telegram.ts
-import { formatBytes, formatDuration, formatRelativeDate } from './utils';
+import { formatBytes } from './utils';
 export type { SortField, SortDir } from './cloudviewhelper';
 
 export interface TelegramChat {
@@ -58,7 +58,7 @@ export const STORAGE_KEYS = {
   SORT_DIR: 'tg_sort_dir',
 };
 
-export const typeColor: Record<string, string> = {
+const typeColor: Record<string, string> = {
   video: '#e74c3c',
   audio: '#2ecc71',
   image: '#3498db',
@@ -75,7 +75,7 @@ export const typeColor: Record<string, string> = {
 
 export const getColor = (t: string): string => typeColor[t] || '#95a5a6';
 
-export const typeLabel: Record<string, string> = {
+const typeLabel: Record<string, string> = {
   video: 'Video',
   audio: 'Audio',
   image: 'Image',
@@ -92,4 +92,4 @@ export const typeLabel: Record<string, string> = {
 
 export const getLabel = (t: string): string => typeLabel[t] || 'File';
 
-export { formatBytes, formatDuration, formatRelativeDate };
+export { formatBytes,   };

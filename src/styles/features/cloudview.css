@@ -5828,3 +5828,16 @@
     font-size: 18px !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-panel-toolbar {
+    display: none;
+  }
+
+  .cloudview-mobile-count {
+    order: 99;
+    font-size: 12px;
+    text-align: center;
+    padding: 4px 8px;
+  }
+}

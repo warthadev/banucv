@@ -7,6 +7,7 @@ import {
 } from "react-icons/fi";
 import { GithubIcon, GoogleIcon, YahooIcon } from "@ui/icon";
 import { heroVariants, gridVariants, cardVariants, socialIconVariants } from "@animations/home";
+import { Link } from "react-router-dom";
 
 
 interface FeatureCardProps {
@@ -19,7 +20,6 @@ interface FeatureCardProps {
 const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description, children }) => (
   <motion.div 
     variants={cardVariants}
-    whileHover={{ y: -5, transition: { duration: 0.18 } }}
     className="home-card global-card global-card--padded"
   >
     <div className="card-header">
@@ -35,14 +35,14 @@ const Home: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   const features = [
-    { icon: <FiSmartphone size={24} />, title: "Mobile First", description: "Optimized for high performance mobile hardware with a minimalist software footprint" },
-    { icon: <FiZap size={24} />, title: "Supported High Speed", description: "Experience lightning fast Hot Module Replacement for near instant development cycles" },
-    { icon: <FiCode size={24} />, title: "Clean Architecture", description: "Modular code structure using centralized routing and advanced directory mapping" },
-    { icon: <FiMaximize size={24} />, title: "Fully Responsive", description: "Seamless layout transitions engineered for Desktop Tablet and Android displays" },
-    { icon: <FiUser size={24} />, title: "User Friendly", description: "Expertly crafted for a seamless experience a website built entirely through AI assistance" },
-    { icon: <FiMoon size={24} />, title: "Adaptive Theming", description: "Auto detects system preferences to switch between elegant Dark and Light modes" },
-    { icon: <FiShield size={24} />, title: "Advanced Security", description: "Robust data protection featuring secure dashboard routes and token based validation" },
-    { icon: <FiCpu size={24} />, title: "Low Overhead", description: "Sustainably engineered to maximize performance while minimizing CPU and RAM usage" }
+    { icon: <FiSmartphone size={20} />, title: "Mobile First", description: "Optimized for high performance mobile hardware with a minimalist software footprint" },
+    { icon: <FiZap size={20} />, title: "Supported High Speed", description: "Experience lightning fast Hot Module Replacement for near instant development cycles" },
+    { icon: <FiCode size={20} />, title: "Clean Architecture", description: "Modular code structure using centralized routing and advanced directory mapping" },
+    { icon: <FiMaximize size={20} />, title: "Fully Responsive", description: "Seamless layout transitions engineered for Desktop Tablet and Android displays" },
+    { icon: <FiUser size={20} />, title: "User Friendly", description: "Expertly crafted for a seamless experience a website built entirely through AI assistance" },
+    { icon: <FiMoon size={20} />, title: "Adaptive Theming", description: "Auto detects system preferences to switch between elegant Dark and Light modes" },
+    { icon: <FiShield size={20} />, title: "Advanced Security", description: "Robust data protection featuring secure dashboard routes and token based validation" },
+    { icon: <FiCpu size={20} />, title: "Low Overhead", description: "Sustainably engineered to maximize performance while minimizing CPU and RAM usage" }
   ];
 
   return (
@@ -54,14 +54,24 @@ const Home: React.FC = () => {
           animate="animate"
           style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
         >
+          <span className="home-eyebrow">WARTHADEV</span>
           <h1 className="home-title">Development Environment</h1>
           <p className="home-subtitle">
-  Your gateway to my development world. Built for seamless experience and ease of use.
-  Sign in to unlock the full experience with more projects constantly in the works.
-</p>
+            Your gateway to my development world. Built for a seamless experience and ease of use.
+            Sign in to unlock the full experience, with more projects constantly in the works.
+          </p>
+          <div className="home-actions">
+            <Link className="home-cta home-cta--primary" to="/login">Sign in</Link>
+            <Link className="home-cta" to="/cloudview">Cloud Manager</Link>
+          </div>
         </motion.div>
 
-        <motion.div 
+        <div className="home-section-head">
+          <h2>Built for everyday work</h2>
+          <p>Fast on mobile, clear on desktop, and simple enough for anyone to use.</p>
+        </div>
+
+        <motion.div
           className="home-grid global-responsive-grid"
           variants={gridVariants}
           initial="hidden"
@@ -77,7 +87,7 @@ const Home: React.FC = () => {
           ))}
 
           <FeatureCard 
-            icon={<FiLink size={24} />} 
+            icon={<FiLink size={20} />} 
             title="Quick Connect"
             description="Securely authenticate through official identity providers in a single tap"
           >

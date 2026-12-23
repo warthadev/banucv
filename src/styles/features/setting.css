@@ -1580,3 +1580,10 @@
     display: none;
   }
 }
+
+.settings-page-container .header-title,
+.settings-page-container .header-title span {
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
+}

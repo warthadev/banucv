@@ -78,7 +78,7 @@ const AppContent: React.FC = () => {
     resumeBackgroundMusic();
   }, [resumeBackgroundMusic]);
 
-  const isDashboard = location.pathname === "/dashboard" || location.pathname === "/ai-check";
+  const isDashboard = location.pathname === "/dashboard" || location.pathname === "/ai-check" || location.pathname === "/cloudview";
   const isLoginPage = location.pathname === "/login";
   const isSettingPage = location.pathname === "/setting";
 
@@ -94,7 +94,7 @@ const AppContent: React.FC = () => {
   }, [isSettingPage, playlistOpen, isPlaying, closePlaylist]);
   
   const hideGlobalUI = isLoginPage || (isDashboard && !hasVisited);
-  const hideFloatingMusic = isSettingPage || location.pathname === "/" || location.pathname === "/dashboard" || location.pathname === "/ai-check";
+  const hideFloatingMusic = isSettingPage || location.pathname === "/" || location.pathname === "/dashboard" || location.pathname === "/ai-check" || location.pathname === "/cloudview";
 
   return (
     <ThemeProvider>

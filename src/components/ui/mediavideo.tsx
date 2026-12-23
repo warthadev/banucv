@@ -236,6 +236,22 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     };
   }, [item.url, item.name, item.type, token, needsAuthFetch, isHfSource, srcTick]);
 
+  useEffect(() => {
+    const name = (item.name || item.url).toLowerCase();
+    if (!name.includes('.mkv') || !mediaSrc || !videoRef.current) return;
+    let engine: { destroy: () => void } | null = null;
+    let cancelled = false;
+    void import('playsvideo').then(({ PlaysVideoEngine }) => {
+      if (cancelled || !videoRef.current) return;
+      engine = new PlaysVideoEngine(videoRef.current);
+      (engine as unknown as { loadUrl: (url: string) => void }).loadUrl(mediaSrc);
+    }).catch(() => setCodecIssue(true));
+    return () => {
+      cancelled = true;
+      engine?.destroy();
+    };
+  }, [item.name, item.url, mediaSrc]);
+
   const itemUrlRef = useRef(item.url);
   useEffect(() => {
     itemUrlRef.current = item.url;
@@ -670,7 +686,8 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   const sanitizedName = sanitizeText(item.name);
   const sanitizedCaption = sanitizeText(item.caption);
-  const videoUrl = mediaSrc;
+  const isMkv = (item.name || item.url).toLowerCase().includes('.mkv');
+  const videoUrl = isMkv ? '' : mediaSrc;
 
   return (
     <div ref={containerRef} className={`mediavideo-container ${className} ${isFullscreen ? 'is-fullscreen' : ''}`}>

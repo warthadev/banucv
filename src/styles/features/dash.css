@@ -1576,3 +1576,13 @@
 .dash-tool-row {
   border: none;
 }
+
+.dash-tools-toolbar {
+  justify-content: stretch;
+}
+
+.dash-tools-search {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}

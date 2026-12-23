@@ -283,14 +283,14 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             <span className="cloudview-mobile-count">
               {mobileView === 'chats' ? (sourceType === 'telegram' ? `${dialogs.length} chats` : `${hfRepos.length} repos`) : `${sortedFiles.length} items${totalSize > 0 ? ` · ${formatBytes(totalSize)}` : ''}`}
             </span>
-            <button className="cloudview-toolbar-btn" onClick={handleBackToRoot} title="Home" style={{ order: 1, padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Home size={24} /><span>Home</span></button>
+            <button className="cloudview-toolbar-btn" onClick={handleBackToRoot} title="Home" style={{ order: 1 }}><Home size={24} /><span>Home</span></button>
             {sourceType === 'hf_dataset' && !isPublicView && !isInsideRepo ? (
-              <button className="cloudview-toolbar-btn" onClick={onAddRepo} title="Add repository" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Plus size={24} /><span>Add repository</span></button>
+              <button className="cloudview-toolbar-btn" onClick={onAddRepo} title="Add repository" style={{ order: 7 }}><Plus size={24} /><span>Add repository</span></button>
             ) : sourceType === 'telegram' ? (
-              <button className="cloudview-toolbar-btn" onClick={fetchDialogs} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><RefreshCw size={24} /><span>Refresh</span></button>
+              <button className="cloudview-toolbar-btn" onClick={fetchDialogs} style={{ order: 7 }}><RefreshCw size={24} /><span>Refresh</span></button>
             ) : null}
-            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ order: 2, padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Search size={24} /><span>Search</span></button>}
-            {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ order: 6, padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><LogOut size={24} /><span>Logout</span></button>}
+            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ order: 2 }}><Search size={24} /><span>Search</span></button>}
+            {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ order: 6 }}><LogOut size={24} /><span>Logout</span></button>}
             </div>}
           </div>
         </header>

@@ -1413,3 +1413,15 @@
   text-align: left;
   cursor: pointer;
 }
+
+.settings-page-container .settings-all-content,
+.settings-page-container .stack-item,
+.settings-page-container .setting-agent-card {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.settings-page-container button {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

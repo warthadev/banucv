@@ -6224,3 +6224,9 @@
 .cloudview-grid-card {
   border: 1px solid var(--global-color-border) !important;
 }
+
+.cloudview-poster-info,
+.cloudview-thumb-info,
+.cloudview-grid-card-body {
+  background: linear-gradient(180deg, transparent 0%, var(--global-color-surface) 45%, var(--global-color-background) 100%) !important;
+}

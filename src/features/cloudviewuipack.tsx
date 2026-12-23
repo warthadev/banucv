@@ -156,6 +156,17 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
   const [hfSearchOpen, setHfSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const close = () => setMobileMenuOpen(false);
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('touchmove', close, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('touchmove', close);
+    };
+  }, [mobileMenuOpen]);
+
   const scrollAllToTop = useCallback(() => {
     window.scrollTo(0, 0);
     document.scrollingElement?.scrollTo(0, 0);

@@ -3323,10 +3323,12 @@
   height: min(320px, 45dvh);
   max-height: min(320px, 45dvh);
   padding: 6px;
+  border-radius: 10px;
 }
 
 .cloudview-modal--transfer .cloudview-transfer-select-item {
   padding: 6px 10px;
+  border-radius: 6px;
 }
 
 .cloudview-modal--transfer .cloudview-modal-desc,

@@ -129,11 +129,16 @@
   color: var(--global-color-text);
 }
 
+.downloader-save-menu {
+  border-radius: 10px;
+}
+
 .downloader-hf-inline .cloudview-transfer-select-menu {
   height: min(240px, 45dvh);
   max-height: min(240px, 45dvh);
   overflow-y: auto !important;
   padding: 4px;
+  border-radius: 10px;
 }
 
 .downloader-hf-inline .cloudview-transfer-select-item {
@@ -141,6 +146,7 @@
   min-height: 28px;
   box-sizing: border-box;
   line-height: 1.4;
+  border-radius: 10px;
 }
 
 .downloader-hf-inline-empty {

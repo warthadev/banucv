@@ -13,7 +13,7 @@ import { CHAT_ACCENT, sanitizeText, SIDEBAR_MIN_WIDTH, SIDEBAR_MAX_WIDTH, LONG_P
 
 export const Breadcrumb: React.FC<{
   chat: TelegramChat | null;
-  file: TelegramFile | null;
+  file: Pick<TelegramFile, 'name' | 'media_type'> | null;
   onRoot: () => void;
   onChat: () => void;
   onChats: () => void;

@@ -206,7 +206,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
   const renderBreadcrumb = useCallback((isMobileView: boolean = false) => (
     <Breadcrumb
       key={sourceType === 'hf_dataset' ? `breadcrumb-${currentPath}-${mobileView}` : 'breadcrumb-telegram'}
-      chat={selectedChat} file={sourceType === 'telegram' && selectedFile && typeof selectedFile.id === 'number' ? { ...selectedFile, id: selectedFile.id } : null} onRoot={handleRootClick} onChat={handleBackToFiles} onChats={handleBackToChats}
+      chat={selectedChat} file={selectedFile} onRoot={handleRootClick} onChat={handleBackToFiles} onChats={handleBackToChats}
       onClosePreview={onClosePreview} onBackToRepos={onBackToRepos} onBackToRepoRoot={onBackToRepoRoot} sourceName={sourceName}
       showBackButton={showBackButton} sourceType={sourceType} repoName={sourceType === 'hf_dataset' ? hfRepoName : undefined}
       currentPath={sourceType === 'hf_dataset' ? currentPath : ''} onNavigateToPath={onNavigateToPath} isMobile={isMobileView} onGoBack={onGoBack}

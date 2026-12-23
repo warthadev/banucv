@@ -1812,3 +1812,13 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+
+.dash-tools-toolbar {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.dash-tools-count,
+.dash-tools-count span {
+  font-size: 14px;
+}

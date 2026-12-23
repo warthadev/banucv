@@ -534,3 +534,19 @@
 .home-cta {
   border-radius: 16px;
 }
+
+.home-section-head h2 {
+  font-size: clamp(30px, 5vw, 44px);
+}
+
+.home-section-head p,
+.home-card-desc {
+  font-size: var(--global-text-large);
+  line-height: 1.7;
+  color: var(--global-color-text-secondary);
+}
+
+.home-cta,
+.home-provider-icon {
+  border-radius: 16px;
+}

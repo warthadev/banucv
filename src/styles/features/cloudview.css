@@ -5525,3 +5525,7 @@
   border: none;
   box-shadow: none;
 }
+
+.cva-phone-input-wrapper {
+  overflow: visible;
+}

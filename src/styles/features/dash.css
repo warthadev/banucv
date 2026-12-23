@@ -1844,3 +1844,7 @@
 .dash-tools-count {
   margin-bottom: 20px;
 }
+
+.dash-tools-search {
+  gap: 14px;
+}

@@ -1751,3 +1751,12 @@
   text-transform: uppercase;
   color: var(--global-color-text-secondary);
 }
+
+.dash-tools-toolbar {
+  padding-bottom: 12px;
+  margin-bottom: 0;
+}
+
+.dash-tools-filters {
+  margin-top: 0;
+}

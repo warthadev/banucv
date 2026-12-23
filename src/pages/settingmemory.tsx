@@ -202,9 +202,9 @@ const SettingMemory: React.FC<SettingMemoryProps> = ({ onLoadingChange = ignoreL
             ) : (
               <div>
                 {memories.map((entry) => (
-                  <div className="su-list-item" key={entry.id}>
-                    <span>{entry.text}</span>
-                    <span className="setting-agent-note">{entry.source === "ai" ? "Saved by AI" : "Saved by you"}</span>
+                  <div className="su-list-item memory-item" key={entry.id}>
+                    <span className="memory-text">{entry.text}</span>
+                    <span className="setting-agent-note memory-source">{entry.source === "ai" ? "Saved by AI" : "Saved by you"}</span>
                     <button
                       className="global-icon-button"
                       type="button"

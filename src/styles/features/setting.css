@@ -1239,3 +1239,33 @@
   box-sizing: border-box;
   resize: vertical;
 }
+
+.memory-item {
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+
+.memory-text {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--global-text-medium);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.memory-source {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: var(--global-text-small);
+}
+
+.memory-item .global-icon-button {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}

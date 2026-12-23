@@ -1677,3 +1677,9 @@
     padding-right: 60px;
   }
 }
+
+@media (max-width: 600px) {
+  .dash-tools-menu {
+    top: -8px;
+  }
+}

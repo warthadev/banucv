@@ -99,7 +99,7 @@ const AppContent: React.FC = () => {
     <ThemeProvider>
       <ScrollToTop />
 
-      {!hideGlobalUI && <Navbar />}
+      {!hideGlobalUI && location.pathname !== "/" && <Navbar />}
       {!hideGlobalUI && <Quick />}
       
       {!hideGlobalUI && !hideFloatingMusic && !playlistOpen && <PlayerFloatMusic />}

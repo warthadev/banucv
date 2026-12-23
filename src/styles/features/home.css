@@ -504,3 +504,11 @@
 .home-card::before {
   content: none;
 }
+
+.home-stats {
+  border-block: 1px solid var(--global-border-color);
+}
+
+.home-stats > div + div {
+  border-left: 1px solid var(--global-border-color);
+}

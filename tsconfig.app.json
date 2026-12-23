@@ -24,15 +24,15 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "@react/*": ["src/react/*"],
-      "@system/*": ["src/react/system/*"],
-      "@hook/*": ["src/react/hook/*"],
-      "@config/*": ["src/react/config/*"],
-      "@default/*": ["src/react/default/*"],
-      "@redux/*": ["src/react/redux/*"],
-      "@control/*": ["src/react/control/*"],
-      "@feature/*": ["src/react/feature/*"],
-      "@animation/*": ["src/react/animation/*"]
+      "@app/*": ["src/app/*"],
+      "@pages/*": ["src/pages/*"],
+      "@features/*": ["src/features/*"],
+      "@ui/*": ["src/components/ui/*"],
+      "@hooks/*": ["src/hooks/*"],
+      "@store/*": ["src/store/*"],
+      "@lib/*": ["src/lib/*"],
+      "@styles/*": ["src/styles/*"],
+      "@animations/*": ["src/animations/*"]
     }
   },
   "include": ["src"]

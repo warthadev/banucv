@@ -5468,3 +5468,41 @@
   max-height: 140px;
   overflow-y: auto;
 }
+
+.cva-modal,
+.cloudroot-modal {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 24px;
+}
+
+.cva-title,
+.cloudroot-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cva-desc,
+.cloudroot-option-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--global-color-text-secondary);
+}
+
+.cva-tab,
+.cva-btn,
+.cloudroot-modal-cancel {
+  height: 48px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 16px;
+}
+
+.cva-modal input,
+.cloudroot-modal input {
+  height: 48px;
+  min-height: 48px;
+  font-size: 14px;
+  border-radius: 16px;
+}

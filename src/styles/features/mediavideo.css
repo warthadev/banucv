@@ -572,3 +572,8 @@ body:has(.mediavideo-container.is-fullscreen) {
 .mediavideo-meta {
   border: none !important;
 }
+
+.mediavideo-container *,
+.mediavideo-meta * {
+  border-bottom: none !important;
+}

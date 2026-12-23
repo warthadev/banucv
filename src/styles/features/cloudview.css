@@ -6168,3 +6168,10 @@
     display: none;
   }
 }
+
+.cloudview-mobile-content,
+.cloudview-panel,
+.cloudview-detail-panel,
+.cloudview-detail-pane {
+  border: none !important;
+}

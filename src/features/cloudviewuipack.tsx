@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Hash, Users, Home, Plus, Search, RefreshCw, LogOut,
-  AlertCircle, Check, PanelLeftOpen, PanelLeftClose, Info, ChevronRight, Menu, X, ArrowLeft
+  AlertCircle, Check, PanelLeftOpen, PanelLeftClose, Info, ChevronRight, Menu, X, ChevronLeft
 } from 'lucide-react';
 import Loading from '@ui/loading';
 import { HFSearchModal } from '@ui/hfsearchmodal';
@@ -273,7 +273,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             <div style={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 0, overflow: 'hidden' }}>{renderBreadcrumb(true)}</div>
           </div>
           <div className="cloudview-mobile-header-right" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, position: 'relative' }}>
-            <button className="cloudview-toolbar-btn" type="button" aria-label="Back" onClick={handleBackToRoot}><ArrowLeft size={24} /></button>
+            <button className="cloudview-toolbar-btn" type="button" aria-label="Back" onClick={handleBackToRoot}><ChevronLeft size={24} /></button>
             <button className="cloudview-toolbar-btn" type="button" aria-label="Menu" onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}</button>
             {mobileMenuOpen && <div className="cloudview-mobile-menu">
             <span className="cloudview-mobile-count" style={{ fontSize: 'var(--global-text-small)', color: 'var(--global-color-text-muted)', whiteSpace: 'nowrap' }}>

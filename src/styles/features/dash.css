@@ -1056,3 +1056,11 @@
 .dash-tool-category {
   color: var(--global-color-text-secondary);
 }
+
+.dash-tools-subtitle {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--global-text-large);
+  line-height: 1.7;
+  color: var(--global-color-text-secondary);
+  max-width: 580px;
+}

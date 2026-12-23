@@ -563,3 +563,7 @@ body:has(.mediavideo-container.is-fullscreen) {
     max-height: 85vh;
   }
 }
+
+.mediavideo-meta {
+  border-bottom: none !important;
+}

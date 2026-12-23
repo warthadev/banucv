@@ -38,8 +38,12 @@ const AICheck: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [copied, setCopied] = useState(false);
   const [isFetching, setIsFetching] = useState(false);
+  const [query, setQuery] = useState("");
 
-  const currentModels = models;
+  const currentModels = models.filter((model) => {
+    const q = query.trim().toLowerCase();
+    return !q || `${model.name} ${model.description || ""}`.toLowerCase().includes(q);
+  });
 
   const fetchModels = async () => {
     setStatus("loading");
@@ -102,7 +106,17 @@ const AICheck: React.FC = () => {
                 className={`aic-fetch-btn ${status === "loading" || isFetching ? "loading" : ""}`}
                 whileTap={{ scale: 0.98 }}
               >
-                <AnimatePresence mode="wait">
+                {models.length > 0 && (
+            <>
+              <label className="aic-search">
+                <span>Search models</span>
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by model name" />
+              </label>
+              <p className="aic-count">Showing {currentModels.length} of {models.length} models</p>
+            </>
+          )}
+
+          <AnimatePresence mode="wait">
                   {status === "loading" || isFetching ? (
                     <motion.div
                       key="loading"
@@ -148,6 +162,16 @@ const AICheck: React.FC = () => {
               )}
             </div>
           </div>
+
+          {models.length > 0 && (
+            <>
+              <label className="aic-search">
+                <span>Search models</span>
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by model name" />
+              </label>
+              <p className="aic-count">Showing {currentModels.length} of {models.length} models</p>
+            </>
+          )}
 
           <AnimatePresence mode="wait">
             {status === "error" && (

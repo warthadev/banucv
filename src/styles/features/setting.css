@@ -1554,3 +1554,13 @@
   font-size: 18px;
   font-weight: 700;
 }
+
+.settings-page-container .genre-chip,
+.settings-page-container .setting-agent-model-list button,
+.settings-page-container .su-device-card button {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 16px;
+}

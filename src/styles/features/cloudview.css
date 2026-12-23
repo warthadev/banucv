@@ -5951,3 +5951,9 @@
     border-radius: 16px;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-menu {
+    background: var(--global-color-surface);
+  }
+}

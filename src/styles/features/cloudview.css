@@ -6165,3 +6165,17 @@
     margin: 0 !important;
   }
 }
+
+@media (min-width: 601px) {
+  .cloudview-titlebar .cloudview-toolbar-btn {
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--global-color-surface) !important;
+    border: 1px solid var(--global-color-text-secondary) !important;
+    border-radius: 16px !important;
+  }
+}

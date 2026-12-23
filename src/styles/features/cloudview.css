@@ -5776,3 +5776,11 @@
     line-height: 1.05;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-header {
+    height: auto !important;
+    padding-top: clamp(36px, 6vw, 64px) !important;
+    padding-bottom: 18px !important;
+  }
+}

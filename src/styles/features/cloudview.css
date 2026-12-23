@@ -5758,3 +5758,9 @@
     font-size: 12px;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-bc-sep {
+    display: none;
+  }
+}

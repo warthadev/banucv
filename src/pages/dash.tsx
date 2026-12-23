@@ -25,6 +25,7 @@ const Dash: React.FC<{ mode?: "tools" | "support" }> = ({ mode = "tools" }) => {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    if (mode !== "support") return;
     const root = document.documentElement;
 
     root.classList.remove(...ALL_THEME_MODES);
@@ -57,7 +58,7 @@ const Dash: React.FC<{ mode?: "tools" | "support" }> = ({ mode = "tools" }) => {
         metaThemeColor.setAttribute("content", "#ffffff");
       }
     };
-  }, [themeMode]);
+  }, [themeMode, mode]);
 
   return (
     <div className="home-container home-container--dash global-page">

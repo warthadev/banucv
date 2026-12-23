@@ -1376,3 +1376,61 @@
     width: 100%;
   }
 }
+
+.dash-tools-search-field {
+  position: relative;
+  display: block;
+}
+
+.dash-tools-search-field input {
+  width: 100%;
+  padding-right: 44px;
+  box-sizing: border-box;
+}
+
+.dash-tools-search-field button {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: var(--global-color-text-secondary);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.dash-tools-count {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--global-color-text-secondary);
+}
+
+.dash-tools-empty {
+  padding: 48px 0;
+  text-align: center;
+}
+
+.dash-tools-empty strong {
+  font-size: 20px;
+  color: var(--global-color-text);
+}
+
+.dash-tools-empty p {
+  margin: 8px 0 20px;
+  color: var(--global-color-text-secondary);
+}
+
+.dash-tools-empty button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--global-color-text);
+  color: var(--global-color-background);
+  font-weight: 700;
+  cursor: pointer;
+}

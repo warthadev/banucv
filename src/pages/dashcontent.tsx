@@ -606,7 +606,10 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
           </div>
           <label className="dash-tools-search">
             <span>Search tools</span>
-            <input value={toolQuery} onChange={(event) => setToolQuery(event.target.value)} placeholder="Search by name or category" />
+            <span className="dash-tools-search-field">
+              <input value={toolQuery} onChange={(event) => setToolQuery(event.target.value)} placeholder="Search by name or category" />
+              {toolQuery && <button type="button" aria-label="Clear search" onClick={() => setToolQuery("")}>×</button>}
+            </span>
           </label>
         </div>
         <div className="dash-tools-filters">
@@ -614,7 +617,15 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
             <button key={category} type="button" className={toolCategory === category ? "is-active" : ""} onClick={() => setToolCategory(category)}>{category}</button>
           ))}
         </div>
+        <p className="dash-tools-count">Showing {visibleTools.length} of {projectItems.length} tools</p>
         <div className="dash-tools-list">
+          {visibleTools.length === 0 && (
+            <div className="dash-tools-empty">
+              <strong>No tools found</strong>
+              <p>Try a different search or category.</p>
+              <button type="button" onClick={() => { setToolQuery(""); setToolCategory("All"); }}>Reset filters</button>
+            </div>
+          )}
           {visibleTools.map((item) => {
             const Icon = item.icon;
             return (

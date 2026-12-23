@@ -1481,3 +1481,9 @@
     align-items: start;
   }
 }
+
+@media (max-width: 600px) {
+  .settings-page-container .content-wrapper {
+    padding-inline: 16px;
+  }
+}

@@ -479,7 +479,6 @@
   padding: 16px !important;
   margin: 0 !important;
   border: none !important;
-  border-radius: 0 !important;
   outline: none !important;
 }
 
@@ -891,7 +890,6 @@
   box-sizing: border-box;
   background: var(--global-color-accent-alpha);
   border: 1px solid var(--global-color-border);
-  border-radius: 0;
   padding: 10px 12px;
   font-size: var(--global-text-medium);
   font-weight: 500;
@@ -909,7 +907,6 @@
   justify-content: center;
   background: var(--global-color-accent);
   color: var(--global-color-on-accent);
-  border-radius: 0;
 }
 .file-chip-text {
   flex: 1 1 auto;
@@ -1141,7 +1138,6 @@
   width: 100%;
   padding: 6px 2px;
   border: 0;
-  border-radius: 0;
   background: transparent;
   color: var(--global-color-text);
   font-size: var(--global-text-large);
@@ -2083,7 +2079,7 @@
 .aiagent-message.user .aiagent-message-bubble .file-chip-action { color: var(--global-color-on-accent); opacity: 0.75; }
 .aiagent-message.bot .aiagent-message-bubble .file-chip { background: transparent; border: none; }
 .aiagent-message.bot .aiagent-message-bubble .file-chip-icon { background: transparent; color: var(--global-color-text); }
-.file-chip { max-width: 100%; overflow-wrap: anywhere; border-radius: 0; }
+.file-chip { max-width: 100%; overflow-wrap: anywhere; }
 .aiagent-image-remove svg,
 .aiagent-image-crop svg,
 .aiagent-file-preview button svg {

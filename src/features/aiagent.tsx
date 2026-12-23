@@ -515,8 +515,7 @@ const CodeBlock = ({ language, code }: { language: string; code: string }) => {
           margin: 0,
           border: 'none',
           outline: 'none',
-          borderRadius: 0,
-        }}
+          }}
         codeTagProps={{
           style: {
             border: 'none',

@@ -1444,7 +1444,6 @@
   column-gap: 24px;
   padding: 20px 4px;
   border-bottom: 1px solid var(--global-color-border);
-  border-radius: 0;
 }
 
 .dash-tool-icon {

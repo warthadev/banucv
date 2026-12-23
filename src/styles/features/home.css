@@ -64,7 +64,6 @@
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--global-color-border);
-  border-radius: 0;
   box-shadow: none;
   counter-increment: home-card;
   transition: background var(--global-motion-medium) var(--global-ease), padding-left var(--global-motion-medium) var(--global-ease);
@@ -354,7 +353,6 @@
   width: auto;
   height: auto;
   border: none;
-  border-radius: 0;
   background: transparent;
 }
 

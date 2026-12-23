@@ -599,11 +599,6 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
           </motion.p>
         </header>
         <div className="dash-tools-toolbar">
-          <div className="dash-tools-stats">
-            <div><strong>{projectItems.length}</strong><span>Tools</span></div>
-            <div><strong>{toolCategories.length - 1}</strong><span>Categories</span></div>
-            <div><strong><span className="dash-tools-live-dot" />Live</strong><span>Status</span></div>
-          </div>
           <label className="dash-tools-search">
             <span>Search tools</span>
             <span className="dash-tools-search-field">

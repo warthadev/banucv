@@ -5850,3 +5850,21 @@
     display: none !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-menu {
+    align-items: flex-end;
+  }
+
+  .cloudview-mobile-menu .cloudview-toolbar-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--global-color-text-secondary) !important;
+    border-radius: 16px !important;
+    background: var(--global-color-surface);
+  }
+}

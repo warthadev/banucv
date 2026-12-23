@@ -1,4 +1,5 @@
 // src/hooks/usedltorrent.ts
+import { formatBytes } from '@lib/utils';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getActiveBase } from '@lib/api';
 import { getKaggleAuthHeaders } from '@lib/kagglecredentials';
@@ -108,15 +109,6 @@ const extractMagnetInfoHash = (magnet: string): string => {
   const m = magnet.match(/urn:btih:([A-Za-z0-9]+)/i);
   if (!m) return '';
   return m[1].toLowerCase();
-};
-
-const formatBytes = (bytes: number): string => {
-  if (!bytes || bytes <= 0) return '0 B';
-  const sizes = ['B', 'KiB', 'MiB', 'GiB', 'TiB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(1024));
-  const value = bytes / Math.pow(1024, i);
-  const fixed = i <= 1 ? value.toFixed(0) : value.toFixed(1);
-  return `${fixed} ${sizes[i]}`;
 };
 
 const buildProgressEntry = (
@@ -487,7 +479,7 @@ export const useDlTorrent = ({
           const totalElapsed = typeof json.total_elapsed_seconds === 'number' ? json.total_elapsed_seconds : 0;
 
           const totalLine = totalBytes > 0
-            ? `Total: ${formatBytes(totalBytes)} · avg ${formatBytes(avgSpeed)}/s · ${totalElapsed.toFixed(1)}s`
+            ? `Total: ${formatBytes(totalBytes, '0 B')} · avg ${formatBytes(avgSpeed, '0 B')}/s · ${totalElapsed.toFixed(1)}s`
             : '';
 
           const summary = `All done: ${completedFiles} saved, ${failedFiles} failed`;

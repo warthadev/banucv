@@ -10,6 +10,10 @@
   --global-icon-large: 20px;
   --global-icon-xlarge: 24px;
   --global-icon-display: 32px;
+  --global-motion-fast: 120ms;
+  --global-motion-medium: 180ms;
+  --global-motion-slow: 280ms;
+  --global-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (max-width: 600px) {
@@ -574,10 +578,9 @@ html :is(.setting-eye-btn, .setting-agent-reveal-btn, .su-copy-btn, .setting-age
 .palette-wine { --global-color-accent: #991b1b; --global-color-accent-alpha: rgba(153, 27, 27, 0.1); --global-color-accent-rgb: 153, 27, 27; --global-color-on-accent: #ffffff; }
 
 button, .mode-button, .next-button, .playback-btn, .genre-chip, .quick-toggle-btn {
-  transition:
-    background-color 0.1s ease,
-    transform 0.1s ease,
-    color 0.1s ease;
+  transition: background-color var(--global-motion-fast) var(--global-ease),
+    transform var(--global-motion-fast) var(--global-ease),
+    color var(--global-motion-fast) var(--global-ease);
 }
 
 body, .global-page {

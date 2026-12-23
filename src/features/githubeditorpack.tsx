@@ -1,4 +1,5 @@
 // src/features/githubeditorpack.tsx
+import { sanitizeText } from '@lib/utils';
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Variants } from "framer-motion";
@@ -34,27 +35,20 @@ const listVariants: Variants = {
 
 const itemVariants: Variants = {
   hidden: { opacity: 0, x: -8 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.16, ease: "easeOut" } },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.18, ease: [0.4, 0, 0.2, 1] } },
   exit: { opacity: 0, x: -8, transition: { duration: 0.12 } },
 };
 
 const toggleButtonVariants: Variants = {
   initial: { opacity: 0, x: -6 },
-  animate: { opacity: 1, x: 0, transition: { duration: 0.15 } },
-  exit: { opacity: 0, x: -6, transition: { duration: 0.15 } },
+  animate: { opacity: 1, x: 0, transition: { duration: 0.18 } },
+  exit: { opacity: 0, x: -6, transition: { duration: 0.18 } },
 };
 
 const emptyStateVariants: Variants = {
   initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.14 } },
-  exit: { opacity: 0, transition: { duration: 0.14 } },
-};
-
-const sanitizeText = (text: string | undefined | null): string => {
-  if (!text) return '';
-  const element = document.createElement('div');
-  element.textContent = text;
-  return element.textContent || '';
+  animate: { opacity: 1, transition: { duration: 0.12 } },
+  exit: { opacity: 0, transition: { duration: 0.12 } },
 };
 
 interface GithubRepo {
@@ -231,7 +225,7 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
             }
             transition={
               !isMobile && !isResizing
-                ? { duration: 0.22, ease: [0.4, 0, 0.2, 1] }
+                ? { duration: 0.18, ease: [0.4, 0, 0.2, 1] }
                 : { duration: 0 }
             }
             style={isMobile ? { height: `70%` } : {}}
@@ -561,7 +555,7 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.14 }}
+                transition={{ duration: 0.12 }}
                 value={editingFile.content}
                 onChange={(e) => onEditingFileChange(e.target.value)}
                 spellCheck={false}

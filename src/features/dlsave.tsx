@@ -1,4 +1,6 @@
 // src/features/dlsave.tsx
+import { buildFolderTree } from '@lib/foldertree';
+import type { FolderTreeNode } from '@lib/foldertree';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, ChevronRight, Folder, Check, Loader2, Search, X } from 'lucide-react';
@@ -29,13 +31,6 @@ export interface DlSaveSelection {
   token: string;
 }
 
-interface FolderTreeNode {
-  name: string;
-  path: string;
-  level: number;
-  children: FolderTreeNode[];
-}
-
 const autoHeightMotion = {
   initial: { opacity: 0, height: 0 },
   animate: { opacity: 1, height: 'auto' },
@@ -43,51 +38,11 @@ const autoHeightMotion = {
 };
 
 const autoHeightTransition = {
-  height: { duration: 0.24, ease: [0.4, 0, 0.2, 1] as const },
-  opacity: { duration: 0.18, ease: 'easeOut' as const },
+  height: { duration: 0.28, ease: [0.4, 0, 0.2, 1] as const },
+  opacity: { duration: 0.18, ease: [0.4, 0, 0.2, 1] as const },
 };
 
 const smoothEase = [0.4, 0, 0.2, 1] as const;
-
-const buildFolderTree = (flatPaths: string[]): FolderTreeNode[] => {
-  const root: FolderTreeNode = { name: '', path: '', level: -1, children: [] };
-  const nodeMap = new Map<string, FolderTreeNode>();
-  nodeMap.set('', root);
-
-  const sortedPaths = [...flatPaths].sort((a, b) => a.localeCompare(b));
-
-  for (const rawPath of sortedPaths) {
-    const clean = rawPath.replace(/^\/+/, '').trim();
-    if (!clean) continue;
-    const segments = clean.split('/').filter(Boolean);
-    let currentPath = '';
-    for (let i = 0; i < segments.length; i++) {
-      const segment = segments[i];
-      const parentPath = currentPath;
-      currentPath = currentPath ? `${currentPath}/${segment}` : segment;
-
-      if (!nodeMap.has(currentPath)) {
-        const newNode: FolderTreeNode = {
-          name: segment,
-          path: currentPath,
-          level: i,
-          children: [],
-        };
-        nodeMap.set(currentPath, newNode);
-        const parentNode = nodeMap.get(parentPath);
-        if (parentNode) parentNode.children.push(newNode);
-      }
-    }
-  }
-
-  const sortRecursive = (nodes: FolderTreeNode[]) => {
-    nodes.sort((a, b) => a.name.localeCompare(b.name));
-    for (const node of nodes) sortRecursive(node.children);
-  };
-  sortRecursive(root.children);
-
-  return root.children;
-};
 
 interface FolderTreeItemProps {
   node: FolderTreeNode;
@@ -147,8 +102,8 @@ const FolderTreeItem: React.FC<FolderTreeItemProps> = ({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{
-              height: { duration: 0.22, ease: smoothEase },
-              opacity: { duration: 0.18, ease: 'easeOut' },
+              height: { duration: 0.18, ease: smoothEase },
+              opacity: { duration: 0.18, ease: [0.4, 0, 0.2, 1] },
             }}
             style={{ overflow: 'hidden' }}
           >
@@ -474,7 +429,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2, ease: smoothEase }}
+                    transition={{ duration: 0.18, ease: smoothEase }}
                     style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
                   >
                     <div className="downloader-hf-inline-field">

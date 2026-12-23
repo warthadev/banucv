@@ -1,4 +1,5 @@
 // src/components/ui/mediaimage.tsx
+import { sanitizeText, formatBytes } from '@lib/utils';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Pause, Play, Timer, Maximize, Info, Download, LoaderCircle } from 'lucide-react';
@@ -36,20 +37,6 @@ interface MediaImageProps {
   initialIndex?: number;
   onClose: () => void;
 }
-
-const sanitizeText = (text: string | undefined | null): string => {
-  if (!text) return '';
-  const element = document.createElement('div');
-  element.textContent = text;
-  return element.textContent || '';
-};
-
-const formatBytes = (bytes?: number): string => {
-  if (!Number.isFinite(bytes) || !bytes || bytes <= 0) return '—';
-  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  const unit = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-  return `${(bytes / (1024 ** unit)).toFixed(unit === 0 ? 0 : 2)} ${units[unit]}`;
-};
 
 const formatDate = (timestamp?: number): string => {
   if (!timestamp) return '—';
@@ -391,7 +378,7 @@ const MediaImage: React.FC<MediaImageProps> = ({
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.18 }}
         >
           <div
             className={`cloudslideshow-media ${isCover ? 'cover' : ''}`}
@@ -420,7 +407,7 @@ const MediaImage: React.FC<MediaImageProps> = ({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                  transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                   style={{
                     scale: isCover ? 1.05 : 1,
                     transition: 'scale 0.4s ease-in-out, opacity 0.5s ease-in-out'
@@ -519,7 +506,7 @@ const MediaImage: React.FC<MediaImageProps> = ({
                       initial={{ opacity: 0, y: 10, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                      transition={{ duration: 0.15 }}
+                      transition={{ duration: 0.18 }}
                     >
                       {SPEED_OPTIONS.map((opt) => (
                         <button
@@ -572,7 +559,7 @@ const MediaImage: React.FC<MediaImageProps> = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
+                transition={{ duration: 0.18 }}
                 onClick={() => setShowProperties(false)}
               >
                 <motion.div
@@ -580,7 +567,7 @@ const MediaImage: React.FC<MediaImageProps> = ({
                   initial={{ scale: 0.98 }}
                   animate={{ scale: 1 }}
                   exit={{ scale: 0.98 }}
-                  transition={{ duration: 0.16 }}
+                  transition={{ duration: 0.18 }}
                   drag
                   dragMomentum={false}
                   dragElastic={0.05}
@@ -599,7 +586,7 @@ const MediaImage: React.FC<MediaImageProps> = ({
                   <div className="cloudslideshow-properties-list">
                     <div><span>Name</span><strong>{sanitizeText(currentItem.name) || '—'}</strong></div>
                     <div><span>Type</span><strong>{sanitizeText(currentItem.mimeType) || 'Image'}</strong></div>
-                    <div><span>Size</span><strong>{formatBytes(currentItem.size)}</strong></div>
+                    <div><span>Size</span><strong>{formatBytes(currentItem.size, '—')}</strong></div>
                     <div><span>Resolution</span><strong>{currentItem.width && currentItem.height ? `${currentItem.width} × ${currentItem.height}` : '—'}</strong></div>
                     <div><span>Date</span><strong>{formatDate(currentItem.date)}</strong></div>
                     {currentItem.caption && <div className="cloudslideshow-caption-row"><span>Caption</span><strong>{sanitizeText(currentItem.caption)}</strong></div>}

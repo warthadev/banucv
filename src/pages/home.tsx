@@ -19,7 +19,7 @@ interface FeatureCardProps {
 const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description, children }) => (
   <motion.div 
     variants={cardVariants}
-    whileHover={{ y: -5, transition: { duration: 0.2 } }}
+    whileHover={{ y: -5, transition: { duration: 0.18 } }}
     className="home-card global-card global-card--padded"
   >
     <div className="card-header">

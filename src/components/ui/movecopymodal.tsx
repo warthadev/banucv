@@ -1,4 +1,7 @@
 // src/components/ui/movecopymodal.tsx
+import { buildFolderTree } from '@lib/foldertree';
+import type { FolderTreeNode } from '@lib/foldertree';
+import { sanitizeText, formatBytes } from '@lib/utils';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -9,34 +12,11 @@ import { HuggingFaceIcon } from '@ui/icon';
 
 export const SAME_ACCOUNT_ID = '__same_account__';
 
-const sanitizeText = (text: string | undefined | null): string => {
-  if (!text) return '';
-  const element = document.createElement('div');
-  element.textContent = text;
-  return element.textContent || '';
-};
-
-const formatBytes = (bytes?: number | null): string => {
-  if (!bytes || bytes <= 0) return '';
-  const sizes = ['B', 'KB', 'MB', 'GB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(1024));
-  const value = bytes / Math.pow(1024, i);
-  const fixed = i <= 1 ? value.toFixed(0) : value.toFixed(1);
-  return `${fixed} ${sizes[i]}`;
-};
-
 export interface MoveCopyTarget {
   name?: string;
   _isFolder?: boolean;
   size?: number;
   _folderSize?: number;
-}
-
-interface FolderTreeNode {
-  name: string;
-  path: string;
-  level: number;
-  children: FolderTreeNode[];
 }
 
 const normalizePath = (p: string): string => (p || '').replace(/^\/+|\/+$/g, '');
@@ -51,46 +31,6 @@ const isPathDisabled = (path: string, disabledPaths: string[]): boolean => {
     if (clean.startsWith(dc + '/')) return true;
   }
   return false;
-};
-
-const buildFolderTree = (flatPaths: string[]): FolderTreeNode[] => {
-  const root: FolderTreeNode = { name: '', path: '', level: -1, children: [] };
-  const nodeMap = new Map<string, FolderTreeNode>();
-  nodeMap.set('', root);
-
-  const sortedPaths = [...flatPaths].sort((a, b) => a.localeCompare(b));
-
-  for (const rawPath of sortedPaths) {
-    const clean = rawPath.replace(/^\/+/, '').trim();
-    if (!clean) continue;
-    const segments = clean.split('/').filter(Boolean);
-    let currentPath = '';
-    for (let i = 0; i < segments.length; i++) {
-      const segment = segments[i];
-      const parentPath = currentPath;
-      currentPath = currentPath ? `${currentPath}/${segment}` : segment;
-
-      if (!nodeMap.has(currentPath)) {
-        const newNode: FolderTreeNode = {
-          name: segment,
-          path: currentPath,
-          level: i,
-          children: [],
-        };
-        nodeMap.set(currentPath, newNode);
-        const parentNode = nodeMap.get(parentPath);
-        if (parentNode) parentNode.children.push(newNode);
-      }
-    }
-  }
-
-  const sortRecursive = (nodes: FolderTreeNode[]) => {
-    nodes.sort((a, b) => a.name.localeCompare(b.name));
-    for (const node of nodes) sortRecursive(node.children);
-  };
-  sortRecursive(root.children);
-
-  return root.children;
 };
 
 const ChevronRight: React.FC<{ size?: number }> = ({ size = 14 }) => (
@@ -166,8 +106,8 @@ const FolderTreeItem: React.FC<{
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{
-              height: { duration: 0.22, ease: [0.4, 0, 0.2, 1] },
-              opacity: { duration: 0.18, ease: 'easeOut' },
+              height: { duration: 0.18, ease: [0.4, 0, 0.2, 1] },
+              opacity: { duration: 0.18, ease: [0.4, 0, 0.2, 1] },
             }}
             style={{ overflow: 'hidden' }}
           >
@@ -454,7 +394,7 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
+            transition={{ duration: 0.18 }}
             onClick={onClose}
           >
             <motion.div
@@ -462,7 +402,7 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ duration: 0.17 }}
+              transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
               layout
             >
@@ -512,7 +452,7 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
                           initial={{ opacity: 0, y: -4 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
-                          transition={{ duration: 0.15 }}
+                          transition={{ duration: 0.18 }}
                         >
                           {showSameAccount && (
                             <button
@@ -560,8 +500,8 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
                     }}
                     exit={{ opacity: 0, height: 0, overflow: 'hidden' }}
                     transition={{
-                      height: { duration: 0.22, ease: [0.4, 0, 0.2, 1] },
-                      opacity: { duration: 0.18, ease: 'easeOut' },
+                      height: { duration: 0.18, ease: [0.4, 0, 0.2, 1] },
+                      opacity: { duration: 0.18, ease: [0.4, 0, 0.2, 1] },
                     }}
                   >
                     <label className="cloudview-movecopy-label">Destination Repository</label>
@@ -600,7 +540,7 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
                               initial={{ opacity: 0, y: -4 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -4 }}
-                              transition={{ duration: 0.15 }}
+                              transition={{ duration: 0.18 }}
                             >
                               {currentRepos.map(repo => (
                                 <button
@@ -633,8 +573,8 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
                     transition={{
-                      height: { duration: 0.22, ease: [0.4, 0, 0.2, 1] },
-                      opacity: { duration: 0.18, ease: 'easeOut' },
+                      height: { duration: 0.18, ease: [0.4, 0, 0.2, 1] },
+                      opacity: { duration: 0.18, ease: [0.4, 0, 0.2, 1] },
                     }}
                     style={{ overflow: 'hidden' }}
                   >
@@ -778,7 +718,7 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
+            transition={{ duration: 0.18 }}
             onClick={() => setConfirmOpen(false)}
           >
             <motion.div
@@ -786,7 +726,7 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ duration: 0.17 }}
+              transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="cloudview-modal-danger-icon">

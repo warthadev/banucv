@@ -13,8 +13,8 @@ export const modalVariants: Variants = {
     scale: 1,
     y: 0,
     transition: {
-      duration: 0.17,
-      ease: "easeOut",
+      duration: 0.18,
+      ease: [0.4, 0, 0.2, 1],
     },
   },
   exit: {
@@ -22,7 +22,7 @@ export const modalVariants: Variants = {
     scale: 0.96,
     y: 10,
     transition: {
-      duration: 0.13,
+      duration: 0.12,
     },
   },
 };
@@ -34,11 +34,11 @@ export const overlayVariants: Variants = {
   },
   animate: {
     opacity: 1,
-    transition: { duration: 0.14 },
+    transition: { duration: 0.12 },
   },
   exit: {
     opacity: 0,
-    transition: { duration: 0.14 },
+    transition: { duration: 0.12 },
   },
 };
 

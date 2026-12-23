@@ -1,8 +1,15 @@
 // src/lib/utils.ts
-export const formatBytes = (bytes?: number | null): string => {
-  if (!bytes || bytes <= 0) return '';
-  const sizes = ['B', 'KB', 'MB', 'GB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(1024));
+export const sanitizeText = (text: string | undefined | null): string => {
+  if (!text) return '';
+  const element = document.createElement('div');
+  element.textContent = text;
+  return element.textContent || '';
+};
+
+export const formatBytes = (bytes?: number | null, fallback = ''): string => {
+  if (!bytes || !Number.isFinite(bytes) || bytes <= 0) return fallback;
+  const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), sizes.length - 1);
   const value = bytes / Math.pow(1024, i);
   const fixed = i <= 1 ? value.toFixed(0) : value.toFixed(1);
   return `${fixed} ${sizes[i]}`;

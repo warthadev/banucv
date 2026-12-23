@@ -86,9 +86,9 @@ const Navbar: React.FC = () => {
               onKeyDown={(e) => e.key === 'Enter' && toggleMenu()}
               aria-label="Menu"
             >
-              <motion.span variants={hamburgerVariants.line1} transition={{ duration: 0.2 }} />
-              <motion.span variants={hamburgerVariants.line2} transition={{ duration: 0.05 }} />
-              <motion.span variants={hamburgerVariants.line3} transition={{ duration: 0.2 }} />
+              <motion.span variants={hamburgerVariants.line1} transition={{ duration: 0.18 }} />
+              <motion.span variants={hamburgerVariants.line2} transition={{ duration: 0.12 }} />
+              <motion.span variants={hamburgerVariants.line3} transition={{ duration: 0.18 }} />
             </motion.div>
           )}
         </nav>
@@ -111,7 +111,7 @@ const Navbar: React.FC = () => {
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+              transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
               className="mobile-menu-dropdown global-popover"
               role="menu"
             >

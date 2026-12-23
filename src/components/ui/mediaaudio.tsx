@@ -245,7 +245,7 @@ const QueueRow: React.FC<QueueRowProps> = React.memo(({ track, number, active, p
               initial={{ opacity: 0, filter: 'blur(8px)', scale: 1.1 }}
               animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
               exit={{ opacity: 0, filter: 'blur(8px)' }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.28 }}
             />
           ) : (
             <motion.div
@@ -253,7 +253,7 @@ const QueueRow: React.FC<QueueRowProps> = React.memo(({ track, number, active, p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.28 }}
               style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
               <Music size={16} strokeWidth={1.75} />
@@ -605,7 +605,7 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
         initial={{ opacity: 0, y: 80 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 80 }}
-        transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
+        transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
       >
         {minimized && (
           <div style={{ pointerEvents: 'auto' }}>
@@ -642,7 +642,7 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
           initial={{ opacity: 0, y: 80, scale: 0.98 }}
           animate={minimized ? { opacity: 0, y: 80, scale: 0.98 } : { opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 80, scale: 0.98 }}
-          transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
+          transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
         >
           <div className="cloudplaylist-header">
             <span className="cloudplaylist-title">Playlist</span>
@@ -687,7 +687,7 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
                   <motion.div
                     key="spinner"
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: 0.18 }}
                     style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'absolute', inset: 0 }}
                   >
                     <div className="cloudplaylist-spinner" />
@@ -698,14 +698,14 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
                     initial={{ opacity: 0, filter: 'blur(16px)', scale: 1.05 }}
                     animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
                     exit={{ opacity: 0, filter: 'blur(16px)' }}
-                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                    transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }}
                   />
                 ) : (
                   <motion.div
                     key="placeholder"
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.28 }}
                     style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'absolute', inset: 0 }}
                   >
                     <Music size={64} strokeWidth={1.5} />
@@ -809,7 +809,7 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+                transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
               >
                 <div className="cloudplaylist-queue-inner">
                   <div className="cloudplaylist-queue-head">

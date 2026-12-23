@@ -103,7 +103,7 @@ export const SelectionActionBar: React.FC<SelectionActionBarProps> = ({
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.15 }}
+        transition={{ duration: 0.18 }}
       >
         <button
           className="cloudview-selection-bar-cancel"
@@ -221,7 +221,7 @@ export const RepoSelectionActionBar: React.FC<RepoSelectionActionBarProps> = ({
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.15 }}
+        transition={{ duration: 0.18 }}
       >
         <button
           className="cloudview-selection-bar-cancel"

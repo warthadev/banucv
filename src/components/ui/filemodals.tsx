@@ -1,15 +1,9 @@
 // src/components/ui/filemodals.tsx
+import { sanitizeText } from '@lib/utils';
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Loader2, AlertCircle } from 'lucide-react';
 import type { MoveCopyTarget } from '@ui/movecopymodal';
-
-const sanitizeText = (text: string | undefined | null): string => {
-  if (!text) return '';
-  const element = document.createElement('div');
-  element.textContent = text;
-  return element.textContent || '';
-};
 
 export interface FileRenameModalProps {
   open: boolean;
@@ -35,7 +29,7 @@ export const FileRenameModal: React.FC<FileRenameModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
         >
           <motion.div
@@ -43,7 +37,7 @@ export const FileRenameModal: React.FC<FileRenameModalProps> = ({
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.17 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="cloudview-modal-title">
@@ -102,7 +96,7 @@ export const FileDeleteModal: React.FC<FileDeleteModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
         >
           <motion.div
@@ -110,7 +104,7 @@ export const FileDeleteModal: React.FC<FileDeleteModalProps> = ({
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.17 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="cloudview-modal-danger-icon">
@@ -159,7 +153,7 @@ export const CreateFolderModal: React.FC<CreateFolderModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
         >
           <motion.div
@@ -167,7 +161,7 @@ export const CreateFolderModal: React.FC<CreateFolderModalProps> = ({
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.17 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="cloudview-modal-title">Create folder</h3>

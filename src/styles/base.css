@@ -41,7 +41,7 @@ body {
 a {
   text-decoration: none;
   color: inherit;
-  transition: all 0.2s ease-in-out;
+  transition: all var(--global-motion-medium) var(--global-ease);
 }
 
 a:hover {
@@ -89,7 +89,7 @@ input, select, textarea {
   to { transform: rotate(360deg); }
 }
 .animate-spin {
-  animation: spin 0.7s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
 :focus-visible {

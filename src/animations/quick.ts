@@ -8,8 +8,8 @@ export const quickMenuVariants: Variants = {
     y: 0, 
     scale: 1,
     transition: { 
-      duration: 0.2, 
-      ease: "easeOut" 
+      duration: 0.18, 
+      ease: [0.4, 0, 0.2, 1] 
     }
   },
   exit: { 
@@ -17,8 +17,8 @@ export const quickMenuVariants: Variants = {
     y: 10, 
     scale: 0.95,
     transition: { 
-      duration: 0.15, 
-      ease: "easeIn" 
+      duration: 0.18, 
+      ease: [0.4, 0, 0.2, 1] 
     }
   }
 };
@@ -33,7 +33,7 @@ export const quickToggleVariants: Variants = {
   tap: { 
     scale: 0.95,
     transition: { 
-      duration: 0.05
+      duration: 0.12
     }
   },
   open: { 
@@ -41,8 +41,8 @@ export const quickToggleVariants: Variants = {
     backgroundColor: "var(--global-color-accent)",
     color: "#ffffff",
     transition: { 
-      duration: 0.15,
-      ease: "easeInOut"
+      duration: 0.18,
+      ease: [0.4, 0, 0.2, 1]
     }
   }
 };
@@ -54,16 +54,16 @@ export const quickItemVariants: Variants = {
     x: 0,
     transition: {
       delay: custom * 0.01,
-      duration: 0.1,
-      ease: "easeOut"
+      duration: 0.12,
+      ease: [0.4, 0, 0.2, 1]
     }
   }),
   exit: {
     opacity: 0,
     x: 5,
     transition: {
-      duration: 0.08,
-      ease: "easeIn"
+      duration: 0.12,
+      ease: [0.4, 0, 0.2, 1]
     }
   }
 };
@@ -73,10 +73,10 @@ export const quickOverlayVariants: Variants = {
   initial: { opacity: 0 },
   animate: { 
     opacity: 1,
-    transition: { duration: 0.1 }
+    transition: { duration: 0.12 }
   },
   exit: { 
     opacity: 0,
-    transition: { duration: 0.1 }
+    transition: { duration: 0.12 }
   }
 };

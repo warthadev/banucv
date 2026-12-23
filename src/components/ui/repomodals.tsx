@@ -23,7 +23,7 @@ export const RenameRepoModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
         >
           <motion.div
@@ -31,7 +31,7 @@ export const RenameRepoModal: React.FC<{
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.17 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="cloudview-modal-title">Rename repository</h3>
@@ -87,7 +87,7 @@ export const DeleteRepoModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
         >
           <motion.div
@@ -95,7 +95,7 @@ export const DeleteRepoModal: React.FC<{
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.17 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="cloudview-modal-danger-icon">
@@ -173,7 +173,7 @@ const AddRepoModalContent: React.FC<AddRepoModalProps> = ({ open, onConfirm, onC
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: 0.18 }}
           onClick={loading ? undefined : onClose}
         >
           <motion.div
@@ -181,7 +181,7 @@ const AddRepoModalContent: React.FC<AddRepoModalProps> = ({ open, onConfirm, onC
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.17 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="cloudview-modal-title">Add repository</h3>
@@ -228,7 +228,7 @@ const AddRepoModalContent: React.FC<AddRepoModalProps> = ({ open, onConfirm, onC
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.15 }}
+                      transition={{ duration: 0.18 }}
                     >
                       {(['dataset', 'model', 'space'] as const).map(t => (
                         <button
@@ -265,7 +265,7 @@ const AddRepoModalContent: React.FC<AddRepoModalProps> = ({ open, onConfirm, onC
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.15 }}
+                      transition={{ duration: 0.18 }}
                     >
                       <button
                         type="button"
@@ -324,7 +324,7 @@ export const SquashRepoModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: 0.18 }}
           onClick={loading ? undefined : onClose}
         >
           <motion.div
@@ -332,7 +332,7 @@ export const SquashRepoModal: React.FC<{
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.17 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="cloudview-modal-danger-icon">
@@ -383,7 +383,7 @@ export const VisibilityRepoModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
         >
           <motion.div
@@ -391,7 +391,7 @@ export const VisibilityRepoModal: React.FC<{
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.17 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="cloudview-modal-title">Change visibility</h3>

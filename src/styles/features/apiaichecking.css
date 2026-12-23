@@ -34,7 +34,7 @@
   overflow: hidden;
   font-weight: 600;
   font-size: var(--global-text-medium);
-  transition: background-color 0.2s ease;
+  transition: background-color var(--global-motion-medium) var(--global-ease);
 }
 
 .aic-fetch-btn.loading {
@@ -59,7 +59,7 @@
   cursor: pointer;
   font-weight: 600;
   font-size: var(--global-text-medium);
-  transition: all 0.2s ease;
+  transition: all var(--global-motion-medium) var(--global-ease);
 }
 
 .aic-copy-btn:hover {
@@ -99,12 +99,9 @@
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .animate-spin {
-  animation: aic-spin 0.7s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
-@keyframes aic-spin {
-  to { transform: rotate(360deg); }
-}
 @media (max-width: 640px) {
   .aic-controls {
     max-width: 100%;

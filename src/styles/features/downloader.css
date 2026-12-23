@@ -103,7 +103,7 @@
   padding: 8px 10px;
   border-radius: var(--global-radius-medium);
   min-height: 36px;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color var(--global-motion-medium) var(--global-ease), background var(--global-motion-medium) var(--global-ease);
 }
 
 .downloader-hf-inline .cloudview-movecopy-select-trigger span {
@@ -206,7 +206,7 @@
   outline: none;
   box-sizing: border-box;
   line-height: 1.4;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--global-motion-medium) var(--global-ease);
 }
 
 .downloader-folder-search-input:focus {
@@ -251,7 +251,7 @@
   gap: 4px;
   padding: 5px 8px 5px 4px;
   border-radius: var(--global-radius-medium);
-  transition: background 0.12s ease, color 0.12s ease;
+  transition: background var(--global-motion-fast) var(--global-ease), color var(--global-motion-fast) var(--global-ease);
   min-height: 28px;
   box-sizing: border-box;
   color: var(--global-color-text);
@@ -280,7 +280,7 @@
   color: var(--global-color-text);
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 0.15s ease, background 0.12s ease;
+  transition: transform var(--global-motion-medium) var(--global-ease), background var(--global-motion-fast) var(--global-ease);
 }
 
 .downloader-folder-tree-toggle svg {
@@ -579,10 +579,6 @@
   flex-wrap: wrap;
 }
 
-@keyframes spin {
-  0%   { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
 
 .downloader-spinner {
   width: 13px;
@@ -591,7 +587,7 @@
   border-top: 2px solid #fff;
   border-radius: 50%;;
   display: inline-block;
-  animation: spin 0.7s linear infinite;
+  animation: spin 0.8s linear infinite;
   flex-shrink: 0;
 }
 
@@ -628,7 +624,7 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.12s ease, color 0.12s ease;
+  transition: background var(--global-motion-fast) var(--global-ease), color var(--global-motion-fast) var(--global-ease);
   text-align: left;
   width: 100%;
 }
@@ -683,7 +679,7 @@
   border-radius: 50%;;
   border: 2px solid var(--global-color-text);
   background: transparent;
-  transition: all 0.15s ease;
+  transition: all var(--global-motion-medium) var(--global-ease);
   flex-shrink: 0;
   box-sizing: border-box;
 }

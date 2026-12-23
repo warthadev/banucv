@@ -1,4 +1,5 @@
 // src/features/aiagent.tsx
+import { formatBytes } from "@lib/utils";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -205,17 +206,10 @@ const fileIconForName = (name: string) => {
   return FileText;
 };
 
-const formatFileSize = (size?: number): string | null => {
-  if (size === undefined || size === null) return null;
-  if (size < 1024) return `${size} B`;
-  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
-  return `${(size / (1024 * 1024)).toFixed(1)} MB`;
-};
-
 function FileCard({ name, size, href, external }: { name: string; size?: number; href?: string; external?: boolean }) {
   const Icon = fileIconForName(name);
   const ext = name.includes(".") ? (name.split(".").pop() || "").toUpperCase() : "";
-  const meta = [formatFileSize(size), ext || null].filter(Boolean).join(" · ");
+  const meta = [formatBytes(size), ext || null].filter(Boolean).join(" · ");
   const inner = (
     <>
       <span className="file-chip-icon"><Icon size={16} /></span>
@@ -354,7 +348,7 @@ const AIAgentPopover: React.FC<AIAgentPopoverProps> = ({
     initial={{ opacity: 0, y: 6, scale: 0.98 }}
     animate={{ opacity: 1, y: 0, scale: 1 }}
     exit={{ opacity: 0, y: 6, scale: 0.98 }}
-    transition={{ duration: 0.16, ease: "easeOut" }}
+    transition={{ duration: 0.18, ease: [0.4, 0, 0.2, 1] }}
     role={role}
     aria-modal={ariaModal}
     aria-labelledby={ariaLabelledBy}

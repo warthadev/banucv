@@ -317,7 +317,7 @@
   font-size: var(--global-text-medium);
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity var(--global-motion-medium) var(--global-ease), transform var(--global-motion-medium) var(--global-ease);
   margin-top: auto;
   align-self: flex-end;
   text-align: center;

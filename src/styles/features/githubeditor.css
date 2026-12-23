@@ -39,7 +39,7 @@
   box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
   z-index: 1000;
   transform: translateY(100%);
-  transition: transform 0.25s cubic-bezier(0.0, 0.1, 0.3, 1.0);
+  transition: transform var(--global-motion-slow) var(--global-ease);
   will-change: transform;
 }
 
@@ -83,7 +83,7 @@
   display: flex;
   padding: 8px;
   border-radius: var(--global-radius-medium);
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color var(--global-motion-medium) var(--global-ease), background var(--global-motion-medium) var(--global-ease);
 }
 
 .github-toggle-btn svg {
@@ -109,7 +109,7 @@
   cursor: pointer;
   border-radius: var(--global-radius-medium);
   display: flex;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color var(--global-motion-medium) var(--global-ease), background var(--global-motion-medium) var(--global-ease);
 }
 
 .github-back-btn svg {
@@ -165,7 +165,7 @@
   justify-content: center;
   padding: 8px;
   border-radius: var(--global-radius-medium);
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color var(--global-motion-medium) var(--global-ease), background var(--global-motion-medium) var(--global-ease);
   transform: none !important;
 }
 
@@ -202,7 +202,7 @@
   padding: 12px 14px;
   border-radius: var(--global-radius-medium);
   cursor: pointer;
-  transition: background 0.13s ease;
+  transition: background var(--global-motion-fast) var(--global-ease);
   position: relative;
 }
 
@@ -252,7 +252,7 @@
   gap: 6px;
   flex-shrink: 0;
   opacity: 0;
-  transition: opacity 0.13s ease;
+  transition: opacity var(--global-motion-fast) var(--global-ease);
 }
 
 @media (min-width: 768px) {
@@ -276,7 +276,7 @@
   justify-content: center;
   padding: 8px;
   border-radius: var(--global-radius-small);
-  transition: color 0.13s ease, background 0.13s ease;
+  transition: color var(--global-motion-fast) var(--global-ease), background var(--global-motion-fast) var(--global-ease);
   color: var(--global-color-text-secondary) !important;
   transform: none !important;
 }
@@ -339,7 +339,7 @@
   justify-content: center;
   padding: 8px;
   border-radius: var(--global-radius-medium);
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color var(--global-motion-medium) var(--global-ease), background var(--global-motion-medium) var(--global-ease);
   transform: none !important;
 }
 
@@ -379,7 +379,7 @@
   border-top-color: var(--global-color-accent);
   border-radius: 50%;;
   display: inline-block;
-  animation: spin 0.7s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
 .status-error {
@@ -401,9 +401,6 @@
   100% { opacity: 1;   transform: scale(1); }
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
 
 .github-editor-main {
   flex: 1;
@@ -468,7 +465,7 @@
   display: flex;
   padding: 8px;
   border-radius: var(--global-radius-medium);
-  transition: color 0.13s ease, background 0.13s ease;
+  transition: color var(--global-motion-fast) var(--global-ease), background var(--global-motion-fast) var(--global-ease);
   transform: none !important;
 }
 
@@ -510,7 +507,7 @@
   gap: 6px;
   font-weight: 600;
   font-size: var(--global-text-medium);
-  transition: opacity 0.13s ease;
+  transition: opacity var(--global-motion-fast) var(--global-ease);
   transform: none !important;
 }
 
@@ -555,7 +552,7 @@
 
 .github-textarea.blur {
   filter: blur(8px);
-  transition: filter 0.22s ease;
+  transition: filter var(--global-motion-medium) var(--global-ease);
 }
 
 .github-empty-state {
@@ -610,7 +607,7 @@
   cursor: pointer;
   font-size: var(--global-text-medium);
   font-weight: 600;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background var(--global-motion-fast) var(--global-ease), border-color var(--global-motion-fast) var(--global-ease);
   transform: none !important;
 }
 
@@ -705,7 +702,7 @@
   color: var(--global-color-text);
   font-size: var(--global-text-medium);
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--global-motion-medium) var(--global-ease);
   box-sizing: border-box;
 }
 
@@ -725,7 +722,7 @@
   font-family: var(--font-family-mono);
   resize: vertical;
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--global-motion-medium) var(--global-ease);
   box-sizing: border-box;
 }
 
@@ -753,7 +750,7 @@
   cursor: pointer;
   font-size: var(--global-text-medium);
   font-weight: 600;
-  transition: background 0.14s, border-color 0.14s, color 0.14s;
+  transition: background var(--global-motion-fast), border-color var(--global-motion-fast), color var(--global-motion-fast);
   transform: none !important;
 }
 
@@ -808,7 +805,7 @@
   font-size: var(--global-text-medium);
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
+  transition: background var(--global-motion-medium), opacity var(--global-motion-medium);
   text-align: center;
   white-space: nowrap;
   box-sizing: border-box;
@@ -921,7 +918,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.14s;
+  transition: color var(--global-motion-fast);
   line-height: 1;
 }
 

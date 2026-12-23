@@ -88,7 +88,7 @@
   align-items: center;
   justify-content: center;
   background: var(--global-color-accent-alpha);
-  transition: all 0.3s ease;
+  transition: all var(--global-motion-slow) var(--global-ease);
 }
 
 .music-spin-layer.spinning {
@@ -141,7 +141,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform var(--global-motion-medium) var(--global-ease);
   flex-shrink: 0;
 }
 

@@ -25,7 +25,7 @@ const MOBILE_FADE = {
   initial: { opacity: 0, scale: 0.985 },
   animate: { opacity: 1, scale: 1 },
   exit: { opacity: 0, scale: 0.985 },
-  transition: { duration: 0.16 },
+  transition: { duration: 0.18 },
 };
 
 export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
@@ -304,7 +304,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
                 {sourceType === 'telegram' ? (
                   <ul className="cloudview-chats-list">
                     {dialogs.map((chat) => (
-                      <motion.li key={chat.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>
+                      <motion.li key={chat.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}>
                         <div
                           role="button"
                           tabIndex={0}
@@ -335,7 +335,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
                     {hfRepos.map((repo) => {
                       const isSelected = selectedRepoIds.has(repo.full_name);
                       return (
-                        <motion.li key={repo.full_name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }} style={{ listStyle: 'none' }}>
+                        <motion.li key={repo.full_name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }} style={{ listStyle: 'none' }}>
                           <RepoRow repo={repo} isActive={hfSelectedRepo === repo.full_name && !repoSelectionMode} isSelected={isSelected} selectionMode={repoSelectionMode} onRepoClick={onRepoClick} onEnterRepoSelection={onEnterRepoSelection} onToggleRepoSelection={onToggleRepoSelection} />
                         </motion.li>
                       );
@@ -404,7 +404,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
         </main>
         <AnimatePresence>
           {showDetail && selectedFile && (
-            <motion.aside className="cloudview-detail-pane" initial={{ width: 0, opacity: 0 }} animate={{ width: isTablet ? 220 : 260, opacity: 1 }} exit={{ width: 0, opacity: 0 }} transition={{ duration: 0.2 }} style={{ borderLeft: '1px solid var(--global-color-border)', background: 'var(--global-color-background)', overflow: 'hidden', flexShrink: 0 }}>
+            <motion.aside className="cloudview-detail-pane" initial={{ width: 0, opacity: 0 }} animate={{ width: isTablet ? 220 : 260, opacity: 1 }} exit={{ width: 0, opacity: 0 }} transition={{ duration: 0.18 }} style={{ borderLeft: '1px solid var(--global-color-border)', background: 'var(--global-color-background)', overflow: 'hidden', flexShrink: 0 }}>
               <DetailPanel file={selectedFile} metadata={fileMetadata} />
             </motion.aside>
           )}

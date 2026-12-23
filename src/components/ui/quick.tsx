@@ -466,7 +466,7 @@ const Quick: React.FC = () => {
           top: 'auto',
           right: '5%',
           bottom: bottomPosition,
-          transition: { duration: 0.3, ease: [0.4, 0, 0.2, 1] },
+          transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] },
         }}
         style={{
           position: 'fixed',

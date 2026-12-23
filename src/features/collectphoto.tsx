@@ -1,4 +1,5 @@
 // src/features/collectphoto.tsx
+import { sanitizeText } from '@lib/utils';
 import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { db, auth } from "@lib/firebase";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
@@ -38,13 +39,6 @@ interface UserData {
   firstSelfie?: SelfieData;
   latestSelfie?: SelfieData;
 }
-
-const sanitizeText = (text: string | undefined | null): string => {
-  if (!text) return '';
-  const element = document.createElement('div');
-  element.textContent = text;
-  return element.textContent || '';
-};
 
 const CollectPhoto: React.FC = () => {
   const [users, setUsers] = useState<UserData[]>([]);

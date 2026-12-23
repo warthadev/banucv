@@ -1,4 +1,4 @@
-// src/components/ui/globalsize.ts
+// src/lib/global.ts
 export const TEXT_SIZE = {
   small: 'var(--global-text-small)',
   medium: 'var(--global-text-medium)',
@@ -23,3 +23,14 @@ export const RADIUS = {
   pill: 'var(--global-radius-pill)',
   circle: 'var(--global-radius-circle)',
 } as const;
+
+export const MOTION = {
+  fast: 0.12,
+  medium: 0.18,
+  slow: 0.28,
+  ease: [0.4, 0, 0.2, 1] as const,
+} as const;
+
+export { sanitizeText, formatBytes, formatDuration } from '@lib/utils';
+export { buildFolderTree } from '@lib/foldertree';
+export type { FolderTreeNode } from '@lib/foldertree';

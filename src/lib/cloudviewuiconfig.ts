@@ -85,12 +85,7 @@ export const releaseThumbSlot = () => {
   if (next) next();
 };
 
-export const sanitizeText = (text: string | undefined | null): string => {
-  if (!text) return '';
-  const element = document.createElement('div');
-  element.textContent = text;
-  return element.textContent || '';
-};
+export { sanitizeText } from '@lib/utils';
 
 export const getBaseName = (name: string): string => {
   if (!name) return '';

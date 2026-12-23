@@ -151,7 +151,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
           initial={{ opacity: 0, x: 80, scale: 0.95 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           exit={{ opacity: 0, x: 80, scale: 0.95 }}
-          transition={{ duration: 0.4, ease: 'easeOut' }}
+          transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
         >
           <div
             ref={boundsRef as React.RefObject<HTMLDivElement>}
@@ -211,7 +211,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
           initial={{ opacity: 0, x: 48 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 48 }}
-          transition={{ duration: 0.3, ease: 'easeOut' }}
+          transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
           style={{
             ...(playlist?.cover ? { backgroundImage: `url(${playlist.cover})` } : {}),
             ...(restoreY !== null ? { top: restoreY + 'px', bottom: 'auto' } : {}),

@@ -1,4 +1,5 @@
 // src/components/ui/hfsearchmodal.tsx
+import { sanitizeText } from '@lib/utils';
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, Loader2, User, Folder, Lock, ChevronRight, AlertCircle } from "lucide-react";
@@ -25,13 +26,6 @@ const REPO_TYPE_ORDER: Record<string, number> = {
   dataset: 0,
   model: 1,
   space: 2,
-};
-
-const sanitizeText = (text: string | undefined | null): string => {
-  if (!text) return "";
-  const el = document.createElement("div");
-  el.textContent = text;
-  return el.textContent || "";
 };
 
 const buildAvatarUrl = (name: string, avatar?: string): string => {

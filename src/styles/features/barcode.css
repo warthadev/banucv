@@ -76,7 +76,7 @@
   justify-content: center;
   gap: 6px;
   border-radius: var(--global-radius-small);;
-  transition: all 0.2s ease;
+  transition: all var(--global-motion-medium) var(--global-ease);
 }
 
 .barcode-type-btn.active {
@@ -125,7 +125,7 @@
   justify-content: center;
   gap: 8px;
   border-radius: var(--global-radius-control);;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--global-motion-medium) var(--global-ease);
 }
 
 .barcode-download-btn:disabled {

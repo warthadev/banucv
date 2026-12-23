@@ -1,4 +1,5 @@
 // src/components/ui/mediavideo.tsx
+import { sanitizeText } from '@lib/utils';
 /* eslint-disable react-refresh/only-export-components */
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { Play, Pause, Volume2, VolumeX, Maximize2, Download, ExternalLink, AlertTriangle } from 'lucide-react';
@@ -61,13 +62,6 @@ interface MediaVideoProps {
 }
 
 type MediaErrorKind = 'codec' | 'network' | 'unknown';
-
-const sanitizeText = (text: string | undefined | null): string => {
-  if (!text) return '';
-  const element = document.createElement('div');
-  element.textContent = text;
-  return element.textContent || '';
-};
 
 const MIME_BY_EXT: Record<string, string> = {
   mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm',

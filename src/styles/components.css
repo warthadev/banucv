@@ -138,7 +138,7 @@
   cursor: col-resize;
   background: transparent;
   z-index: 20;
-  transition: background 0.15s ease;
+  transition: background var(--global-motion-medium) var(--global-ease);
   touch-action: none;
 }
 
@@ -160,7 +160,7 @@
   background: var(--global-color-border);
   border-radius: var(--global-radius-small);
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--global-motion-medium) var(--global-ease);
 }
 
 .global-sidebar-resizer:hover::before,

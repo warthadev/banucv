@@ -452,7 +452,7 @@ const itemVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: [0.19, 1, 0.22, 1] },
+    transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] },
   },
 };
 
@@ -461,7 +461,7 @@ const titleVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.19, 1, 0.22, 1] },
+    transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] },
   },
 };
 
@@ -470,7 +470,7 @@ const subtitleVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, delay: 0.15, ease: [0.19, 1, 0.22, 1] },
+    transition: { duration: 0.28, delay: 0.15, ease: [0.4, 0, 0.2, 1] },
   },
 };
 

@@ -20,7 +20,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  animation: slideUpQuick 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideUpQuick var(--global-motion-slow) var(--global-ease);
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
   backface-visibility: hidden;
@@ -84,7 +84,7 @@
   border-radius: var(--global-radius-large);
   color: var(--global-color-text);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--global-motion-medium) var(--global-ease);
   flex-shrink: 0;
 }
 
@@ -140,7 +140,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--global-motion-slow) var(--global-ease);
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
   flex-shrink: 0;

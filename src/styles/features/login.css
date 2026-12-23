@@ -67,7 +67,7 @@
   align-items: center;
   justify-content: center;
   color: var(--global-color-text);
-  transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  transition: color var(--global-motion-medium), border-color var(--global-motion-medium), box-shadow var(--global-motion-medium);
 }
 
 .login-icon-box:hover {

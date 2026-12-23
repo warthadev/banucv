@@ -6256,3 +6256,12 @@
 .cloudview-grid-card-body {
   background: transparent !important;
 }
+
+.cloudview-thumb-info,
+.cloudview-poster-info {
+  margin-top: -28px !important;
+  padding-top: 36px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  background: linear-gradient(180deg, transparent 0%, var(--global-color-surface) 42%) !important;
+}

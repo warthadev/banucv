@@ -652,3 +652,45 @@
   font-size: clamp(44px, 7vw, 76px);
   line-height: 0.95;
 }
+
+@media (min-width: 1024px) {
+  .home-container--dash:not(.home-container--support) .home-hero {
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: clamp(40px, 6vw, 96px);
+  }
+
+  .dash-content-list {
+    max-width: none;
+    margin: 0;
+  }
+
+  .dash-projects .home-section-head {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1023px) {
+  .home-container--dash:not(.home-container--support) .home-hero {
+    width: 100%;
+    padding-inline: 32px;
+  }
+
+  .dash-content-list {
+    max-width: none;
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-container--dash:not(.home-container--support) .home-hero {
+    width: 100%;
+    padding-inline: 20px;
+  }
+
+  .dash-content-list {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}

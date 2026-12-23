@@ -6345,3 +6345,11 @@
     margin: 0 !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar,
+  .cloudview-selection-bar-actions {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+}

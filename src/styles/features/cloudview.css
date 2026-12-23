@@ -5548,3 +5548,14 @@
 .cva-phone-input {
   background: transparent !important;
 }
+
+.cva-modal input,
+.cva-modal textarea,
+.cva-modal select,
+.cva-modal button,
+.cloudroot-modal input,
+.cloudroot-modal textarea,
+.cloudroot-modal select,
+.cloudroot-modal button {
+  border-radius: 16px !important;
+}

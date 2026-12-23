@@ -77,7 +77,7 @@ const Home: React.FC = () => {
         </div>
 
         <motion.div
-          className="home-grid global-responsive-grid"
+          className="home-grid"
           variants={gridVariants}
           initial="hidden"
           animate="visible"

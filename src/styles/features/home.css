@@ -428,3 +428,15 @@
     margin-bottom: 0;
   }
 }
+
+.home-hero {
+  width: min(100%, 1060px);
+}
+
+.home-title {
+  font-size: clamp(44px, 7vw, 76px);
+}
+
+.home-stats {
+  max-width: none;
+}

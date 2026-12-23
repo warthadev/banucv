@@ -1774,3 +1774,7 @@
 .dash-tools-filters button {
   border-radius: 16px;
 }
+
+.dash-tools-filters {
+  margin-bottom: 28px;
+}

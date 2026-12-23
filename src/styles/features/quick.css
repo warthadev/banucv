@@ -350,3 +350,7 @@
 .quick-toggle-btn {
   border-radius: 16px;
 }
+
+.quick-toggle-btn {
+  border: 1px solid var(--global-color-text-secondary);
+}

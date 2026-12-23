@@ -1564,3 +1564,13 @@
   font-weight: 600;
   border-radius: 16px;
 }
+
+.settings-all-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-page-container .content-wrapper {
+  width: min(100%, 720px);
+  padding-inline: 16px;
+}

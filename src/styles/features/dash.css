@@ -1000,3 +1000,7 @@
     text-align: center;
   }
 }
+
+.dash-tools-title {
+  font-size: clamp(28px, 4vw, 36px);
+}

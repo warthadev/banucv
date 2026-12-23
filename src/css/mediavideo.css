@@ -76,6 +76,20 @@
   transform: scale(1.05);
 }
 
+.mediavideo-download-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--global-color-border);
+  border-top-color: var(--global-color-accent);
+  animation: mediavideo-download-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes mediavideo-download-spin {
+  to { transform: rotate(360deg); }
+}
+
 .mediavideo-video-controls .mediavideo-control-btn,
 .mediavideo-top-overlay .mediavideo-control-btn {
   color: #ffffff;

@@ -673,7 +673,7 @@ export const PlayerPanel: React.FC<{
   sourceType?: 'telegram' | 'hf_dataset';
   hfToken?: string;
   fileMetadata?: TelegramFileMetadata | null;
-  onDownload: (chatId: number, msgId: number, filename: string) => void;
+  onDownload: (chatId: number, msgId: number, filename: string) => void | Promise<void>;
   onFileGone: (fileId: number) => void;
   onImageError: (fileId: number) => void;
   onMediaLoaded: (fileId: number) => void;

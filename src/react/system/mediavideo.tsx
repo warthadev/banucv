@@ -54,7 +54,7 @@ interface MediaVideoProps {
   showControls?: boolean;
   showMeta?: boolean;
   showDownload?: boolean;
-  onDownload?: (item: VideoMediaItem) => void;
+  onDownload?: (item: VideoMediaItem) => void | Promise<void>;
   onError?: (error: Error) => void;
   className?: string;
   token?: string;
@@ -160,6 +160,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
   const [videoErrorKind, setVideoErrorKind] = useState<MediaErrorKind | null>(null);
 
   const [extOpen, setExtOpen] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     retriedRef.current = false;
@@ -490,17 +491,20 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   const handleDownloadBtn = useCallback(async (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (onDownload) {
-      onDownload(item);
-      return;
-    }
-
+    if (downloading) return;
+    setDownloading(true);
     try {
-      await downloadMediaWithName(item, token);
+      if (onDownload) {
+        await onDownload(item);
+      } else {
+        await downloadMediaWithName(item, token);
+      }
     } catch (err) {
       console.error('Download failed:', err);
+    } finally {
+      setDownloading(false);
     }
-  }, [item, onDownload, token]);
+  }, [item, onDownload, token, downloading]);
 
   const handleTimeUpdate = useCallback(() => {
     if (isDragging) return;
@@ -703,7 +707,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
           <div className={`mediavideo-top-overlay ${controlsVisible ? 'visible' : ''}`}>
             <div className="mediavideo-top-right">
               <button className="mediavideo-control-btn mediavideo-btn-transparent" onClick={openExternalMenu} title="Watch in another app" aria-label="Watch in another app"><ExternalLink size={20} /></button>
-              {showDownload && <button className="mediavideo-control-btn mediavideo-btn-transparent" onClick={handleDownloadBtn} title="Download" aria-label="Download"><Download size={20} /></button>}
+              {showDownload && <button className="mediavideo-control-btn mediavideo-btn-transparent" onClick={handleDownloadBtn} title="Download" aria-label="Download" disabled={downloading} style={{ opacity: downloading ? 0.5 : 1 }}>{downloading ? <div className="mediavideo-download-spinner" /> : <Download size={20} />}</button>}
             </div>
           </div>
         )}
@@ -718,7 +722,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
               </p>
               <div className="mediavideo-codec-actions">
                 {showDownload && (
-                  <button onClick={handleDownloadBtn}><Download size={16} /> Download</button>
+                  <button onClick={handleDownloadBtn} disabled={downloading} style={{ opacity: downloading ? 0.5 : 1 }}>{downloading ? <div className="mediavideo-download-spinner" /> : <Download size={16} />} {downloading ? 'Downloading...' : 'Download'}</button>
                 )}
                 <button onClick={openExternalMenu}><ExternalLink size={16} /> Watch in another app</button>
               </div>

@@ -6265,3 +6265,8 @@
   z-index: 2 !important;
   background: linear-gradient(180deg, transparent 0%, var(--global-color-surface) 42%) !important;
 }
+
+.cloudview-thumb-info,
+.cloudview-poster-info {
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--global-color-surface) 55%, transparent) 55%, var(--global-color-surface) 100%) !important;
+}

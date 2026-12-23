@@ -1,5 +1,5 @@
 // src/pages/dashcontent.tsx
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
@@ -477,6 +477,15 @@ const subtitleVariants: Variants = {
 
 const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools" }) => {
   const navigate = useNavigate();
+  const [toolQuery, setToolQuery] = useState("");
+  const [toolCategory, setToolCategory] = useState("All");
+  const toolCategories = useMemo(() => ["All", ...Array.from(new Set(projectItems.map((item) => item.category)))], []);
+  const visibleTools = useMemo(() => projectItems.filter((item) => {
+    const matchesCategory = toolCategory === "All" || item.category === toolCategory;
+    const q = toolQuery.trim().toLowerCase();
+    const matchesQuery = !q || `${item.name} ${item.category} ${item.description}`.toLowerCase().includes(q);
+    return matchesCategory && matchesQuery;
+  }), [toolCategory, toolQuery]);
 
   const animationState = ready ? "visible" : "hidden";
 
@@ -589,8 +598,24 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
             clarity.
           </motion.p>
         </header>
+        <div className="dash-tools-toolbar">
+          <div className="dash-tools-stats">
+            <div><strong>{projectItems.length}</strong><span>Tools</span></div>
+            <div><strong>{toolCategories.length - 1}</strong><span>Categories</span></div>
+            <div><strong><span className="dash-tools-live-dot" />Live</strong><span>Status</span></div>
+          </div>
+          <label className="dash-tools-search">
+            <span>Search tools</span>
+            <input value={toolQuery} onChange={(event) => setToolQuery(event.target.value)} placeholder="Search by name or category" />
+          </label>
+        </div>
+        <div className="dash-tools-filters">
+          {toolCategories.map((category) => (
+            <button key={category} type="button" className={toolCategory === category ? "is-active" : ""} onClick={() => setToolCategory(category)}>{category}</button>
+          ))}
+        </div>
         <div className="dash-tools-list">
-          {projectItems.map((item) => {
+          {visibleTools.map((item) => {
             const Icon = item.icon;
             return (
               <motion.section

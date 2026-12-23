@@ -1259,3 +1259,120 @@
   font-size: 14px;
   font-weight: 700;
 }
+
+.dash-tools-toolbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  border-block: 1px solid var(--global-color-border);
+  margin-bottom: 22px;
+}
+
+.dash-tools-stats {
+  display: flex;
+  gap: 40px;
+}
+
+.dash-tools-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dash-tools-stats strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--global-color-text);
+}
+
+.dash-tools-stats span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-color-text-secondary);
+}
+
+.dash-tools-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.dash-tools-search {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: min(320px, 100%);
+}
+
+.dash-tools-search span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-color-text-secondary);
+}
+
+.dash-tools-search input {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--global-color-border);
+  border-radius: 10px;
+  background: var(--global-color-surface);
+  color: var(--global-color-text);
+  font-size: 14px;
+  outline: none;
+}
+
+.dash-tools-search input:focus {
+  border-color: var(--global-color-text-secondary);
+}
+
+.dash-tools-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dash-tools-filters button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--global-color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--global-color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dash-tools-filters button.is-active {
+  background: var(--global-color-text);
+  border-color: var(--global-color-text);
+  color: var(--global-color-background);
+}
+
+@media (max-width: 700px) {
+  .dash-tools-toolbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .dash-tools-stats {
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .dash-tools-search {
+    min-width: 0;
+    width: 100%;
+  }
+}

@@ -1516,3 +1516,11 @@
 .settings-menu-list {
   background-color: var(--global-color-background-alpha) !important;
 }
+
+.volume-slider::-webkit-slider-thumb {
+  opacity: 0;
+}
+
+.volume-slider::-moz-range-thumb {
+  opacity: 0;
+}

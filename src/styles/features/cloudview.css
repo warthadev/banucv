@@ -5313,3 +5313,7 @@
     padding-top: clamp(36px, 6vw, 64px);
   }
 }
+
+.cloudroot-bar {
+  border-bottom: none;
+}

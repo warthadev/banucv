@@ -6024,3 +6024,24 @@
     padding-top: 0;
   }
 }
+
+@media (min-width: 601px) {
+  .cloudview-container .lucide {
+    width: auto;
+    height: auto;
+  }
+
+  .cloudview-frow-icon,
+  .cloudview-detail-icon-wrap,
+  .cloudroot-card-icon,
+  .cloudroot-option-icon {
+    width: auto;
+    height: auto;
+    border-radius: var(--global-radius-medium);
+  }
+
+  .cloudview-titlebar button,
+  .cloudview-toolbar-btn {
+    border: none;
+  }
+}

@@ -5974,3 +5974,24 @@
     box-shadow: var(--global-shadow-popover);
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-panel-toolbar {
+    display: block !important;
+    height: 0;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cloudview-search-wrap,
+  .cloudview-panel-count,
+  .cloudview-panel-size,
+  .cloudview-toolbar-actions > .cloudview-toolbar-btn {
+    display: none !important;
+  }
+
+  .cloudview-toolbar-actions {
+    display: block !important;
+  }
+}

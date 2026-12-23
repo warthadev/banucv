@@ -342,3 +342,9 @@
     display: none;
   }
 }
+
+@media (max-width: 600px) {
+  .nav-header {
+    display: none;
+  }
+}

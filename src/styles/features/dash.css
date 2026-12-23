@@ -647,3 +647,8 @@
 .dash-projects .home-section-head h2 {
   font-size: clamp(30px, 5vw, 44px);
 }
+
+.dash-projects .home-section-head h2 {
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: 0.95;
+}

@@ -1921,3 +1921,14 @@
 .dash-tools-menu nav {
   background-color: var(--global-color-background-alpha) !important;
 }
+
+.home-container--support .home-hero {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home-container--support .dash-ecosystem,
+.home-container--support .dash-content {
+  margin-inline: auto;
+}

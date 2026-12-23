@@ -6218,3 +6218,9 @@
     color: var(--global-color-text-secondary) !important;
   }
 }
+
+.cloudview-file-poster-card,
+.cloudview-file-thumb-card,
+.cloudview-grid-card {
+  border: 1px solid var(--global-color-border) !important;
+}

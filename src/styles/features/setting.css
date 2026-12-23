@@ -1269,3 +1269,87 @@
   background: transparent;
   box-shadow: none;
 }
+
+.settings-page-container,
+.settings-page-container * {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.settings-page-container .content-wrapper {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding-inline: 20px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+  .settings-page-container .content-wrapper {
+    padding-inline: 40px;
+  }
+}
+
+.settings-page-container .header-title {
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: left;
+}
+
+.settings-page-container .header-subtitle {
+  font-size: var(--global-text-large);
+  line-height: 1.7;
+  color: var(--global-color-text-secondary);
+  text-align: left;
+}
+
+.settings-page-container .stack-item,
+.settings-page-container .setting-agent-card,
+.settings-page-container .su-device-card,
+.settings-page-container .memory-item {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.dark .settings-page-container .stack-item,
+.dark .settings-page-container .setting-agent-card,
+.dark .settings-page-container .su-device-card,
+.dark .settings-page-container .memory-item {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.settings-page-container input,
+.settings-page-container textarea,
+.settings-page-container select,
+.settings-page-container .genre-chip,
+.settings-page-container .settings-section-save-btn,
+.settings-page-container .setting-agent-primary,
+.settings-page-container .back-button-right {
+  border-radius: 16px;
+}
+
+.settings-page-container input,
+.settings-page-container select {
+  min-height: 48px;
+}
+
+.settings-page-container .settings-section-save-btn,
+.settings-page-container .setting-agent-primary {
+  min-height: 48px;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.settings-page-container .section-label,
+.settings-page-container .setting-agent-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--global-color-text-secondary);
+}

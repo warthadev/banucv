@@ -431,12 +431,12 @@ export const FilesPanel: React.FC<{
                           <ThumbnailImage url={file._coverThumbUrl} alt={sanitizedName} type={file._coverType === 'video' ? 'video' : 'image'} iconType="folder" token={hfToken} fileSize={file._coverSize || 0} fileName={file._coverName || ''} fallbackUrl={file._coverStreamUrl} />
                         </>
                       ) : (
-                        <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={isMobile ? 24 : 32} /></div>
+                        <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={32} /></div>
                       )
                     ) : thumbUrl && thumbUrl.length > 0 && canShowThumb ? (
                       <ThumbnailImage url={thumbUrl} alt={sanitizedName} type={file.media_type} token={sourceType === 'hf_dataset' ? hfToken : undefined} fileSize={file.size || 0} fileName={file.name || ''} fallbackUrl={sourceType === 'hf_dataset' ? file._streamUrl : undefined} />
                     ) : (
-                      <div className="cloudview-thumb-fallback" style={{ background: fileColor + '18', color: fileColor }}><FileIcon type={file.media_type} size={isMobile ? 24 : 32} /></div>
+                      <div className="cloudview-thumb-fallback" style={{ background: fileColor + '18', color: fileColor }}><FileIcon type={file.media_type} size={32} /></div>
                     )}
             </div>
             {selectionEnabled && selectionMode && <div className="cloudview-thumb-checkbox">{renderSelectionCheckbox(file, 20)}</div>}
@@ -533,12 +533,12 @@ export const FilesPanel: React.FC<{
                           <ThumbnailImage url={file._coverThumbUrl} alt={sanitizedName} type={file._coverType === 'video' ? 'video' : 'image'} iconType="folder" token={hfToken} fileSize={file._coverSize || 0} fileName={file._coverName || ''} fallbackUrl={file._coverStreamUrl} />
                         </>
                       ) : (
-                        <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={isMobile ? 24 : 32} /></div>
+                        <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={32} /></div>
                       )
                     ) : thumbUrl && thumbUrl.length > 0 && canShowThumb ? (
                       <ThumbnailImage url={thumbUrl} alt={sanitizedName} type={file.media_type} token={sourceType === 'hf_dataset' ? hfToken : undefined} fileSize={file.size || 0} fileName={file.name || ''} fallbackUrl={sourceType === 'hf_dataset' ? file._streamUrl : undefined} />
                     ) : (
-                      <div className="cloudview-thumb-fallback" style={{ background: fileColor + '18', color: fileColor }}><FileIcon type={file.media_type} size={isMobile ? 24 : 32} /></div>
+                      <div className="cloudview-thumb-fallback" style={{ background: fileColor + '18', color: fileColor }}><FileIcon type={file.media_type} size={32} /></div>
                     )}
                   </div>
                   <div className="cloudview-thumb-info">
@@ -646,12 +646,12 @@ export const FilesPanel: React.FC<{
                           <ThumbnailImage url={file._coverThumbUrl} alt={sanitizedName} type={file._coverType === 'video' ? 'video' : 'image'} iconType="folder" token={hfToken} fileSize={file._coverSize || 0} fileName={file._coverName || ''} fallbackUrl={file._coverStreamUrl} />
                         </>
                       ) : (
-                        <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={isMobile ? 24 : 32} /></div>
+                        <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={32} /></div>
                       )
                     ) : thumbUrl && thumbUrl.length > 0 && canShowThumb ? (
                       <ThumbnailImage url={thumbUrl} alt={sanitizedName} type={file.media_type} token={sourceType === 'hf_dataset' ? hfToken : undefined} fileSize={file.size || 0} fileName={file.name || ''} fallbackUrl={sourceType === 'hf_dataset' ? file._streamUrl : undefined} />
                     ) : (
-                      <div className="cloudview-thumb-fallback" style={{ background: fileColor + '18', color: fileColor }}><FileIcon type={file.media_type} size={isMobile ? 24 : 32} /></div>
+                      <div className="cloudview-thumb-fallback" style={{ background: fileColor + '18', color: fileColor }}><FileIcon type={file.media_type} size={32} /></div>
                     )}
                   </div>
                   <div className="cloudview-thumb-info">

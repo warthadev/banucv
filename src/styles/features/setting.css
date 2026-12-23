@@ -1200,3 +1200,33 @@
 .settings-page-container .settings-save-feedback.is-error svg {
   color: var(--global-color-error);
 }
+
+.settings-token-input-wrapper .setting-agent-reveal-btn,
+.settings-token-input-wrapper .settings-token-copy-button {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--global-radius-medium);
+  background: transparent;
+  box-shadow: none;
+}
+
+.settings-token-input-wrapper .setting-agent-reveal-btn {
+  right: 48px;
+}
+
+.settings-token-input-wrapper .settings-token-copy-button {
+  right: 8px;
+}
+
+.settings-token-input-wrapper .setting-agent-input.setting-sensitive-input {
+  padding-right: 92px;
+}
+
+.settings-page-container .setting-agent-primary {
+  min-height: 44px;
+  padding: 0 16px;
+}

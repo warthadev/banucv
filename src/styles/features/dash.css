@@ -883,3 +883,120 @@
 .dash-tools-title {
   font-size: clamp(44px, 7vw, 76px);
 }
+
+.dash-tools-head {
+  max-width: 720px;
+  margin-bottom: 40px;
+}
+
+.dash-tools-title {
+  font-size: clamp(36px, 5vw, 52px);
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.dash-tools-subtitle {
+  font-size: 16px;
+}
+
+.dash-tools-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dash-tool-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 24px;
+  background: var(--global-color-surface);
+  border: 1px solid var(--global-color-border);
+  border-radius: 16px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dash-tool-row:hover {
+  border-color: var(--global-color-text-secondary);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+}
+
+.dash-tool-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.dash-tool-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--global-color-background);
+  border: 1px solid var(--global-color-border);
+}
+
+.dash-tool-name {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.dash-tool-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  flex: 1;
+}
+
+.dash-tool-category {
+  margin: 10px 0 12px;
+  padding: 0;
+  border: none;
+}
+
+.dash-tool-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.dash-tool-open {
+  margin-top: 22px;
+  padding: 11px 22px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+@media (min-width: 601px) and (max-width: 1023px) {
+  .dash-tools-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dash-tools-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dash-tool-row {
+    padding: 20px;
+  }
+
+  .dash-tool-name {
+    font-size: 21px;
+  }
+
+  .dash-tool-open {
+    width: 100%;
+    text-align: center;
+  }
+}

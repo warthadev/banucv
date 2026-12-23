@@ -573,12 +573,12 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
 
       {mode === "tools" && (
       <motion.section
-        className="dash-projects global-section global-section--spaced"
+        className="dash-tools"
         variants={itemVariants}
       >
-        <header className="dash-projects-header">
+        <header className="dash-tools-head">
           <motion.h2
-            className="dash-projects-title"
+            className="dash-tools-title"
             variants={titleVariants}
           >
             My Project
@@ -592,30 +592,30 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
             clarity.
           </motion.p>
         </header>
-        <div className="home-grid">
+        <div className="dash-tools-list">
           {projectItems.map((item) => {
             const Icon = item.icon;
             return (
               <motion.section
                 key={item.name}
                 variants={itemVariants}
-                className="home-card"
+                className="dash-tool-row"
               >
-                <div className="card-header">
-                  <div className="card-icon-wrapper"><Icon size={20} strokeWidth={1.75} /></div>
-                  <h3 className="home-card-title">{item.name}</h3>
+                <div className="dash-tool-head">
+                  <div className="dash-tool-icon"><Icon size={26} strokeWidth={1.75} /></div>
+                  <h3 className="dash-tool-name">{item.name}</h3>
                 </div>
                 <div className="dash-tool-body">
 
-                  <span className="dash-content-category">
+                  <span className="dash-tool-category">
                     {item.category}
                   </span>
 
-                  <p className="home-card-text">{item.description}</p>
+                  <p className="dash-tool-desc">{item.description}</p>
 
                   <button
                     type="button"
-                    className="home-cta dash-tool-open"
+                    className="dash-tool-open"
                     onClick={() => navigate(item.path)}
                     aria-label={`Open ${item.name}`}
                   >

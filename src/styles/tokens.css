@@ -56,10 +56,10 @@
   --global-color-shadow: rgba(0, 0, 0, 0.08);
   --global-color-on-accent: #ffffff;
 
-  --global-radius-small: 6px;
+  --global-radius-small: 10px;
   --global-radius-medium: 10px;
-  --global-radius-large: 16px;
-  --global-radius-xlarge: 20px;
+  --global-radius-large: 10px;
+  --global-radius-xlarge: 10px;
   --global-radius-pill: 999px;
   --global-radius-control: var(--global-radius-medium);
   --global-radius-card: var(--global-radius-xlarge);

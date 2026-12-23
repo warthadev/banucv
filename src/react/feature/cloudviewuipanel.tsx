@@ -673,7 +673,7 @@ export const PlayerPanel: React.FC<{
   sourceType?: 'telegram' | 'hf_dataset';
   hfToken?: string;
   fileMetadata?: TelegramFileMetadata | null;
-  onDownload: (chatId: number, msgId: number, filename: string) => void | Promise<void>;
+  onDownload: (chatId: number, msgId: number | string, filename: string) => void | Promise<void>;
   onFileGone: (fileId: number) => void;
   onImageError: (fileId: number) => void;
   onMediaLoaded: (fileId: number) => void;
@@ -692,7 +692,8 @@ export const PlayerPanel: React.FC<{
 }) => {
   const isFolder = selectedFile?._isFolder === true;
   const isMedia = !!selectedFile && !isFolder && selectedFile.media_type === 'video';
-  const rawStreamUrl = selectedFile && !isFolder ? getStreamUrl(selectedChat?.id ?? 0, sourceType === 'telegram' ? toTelegramId(selectedFile.id) : selectedFile.id) : '';
+  const downloadId = selectedFile ? (sourceType === 'telegram' ? toTelegramId(selectedFile.id) : selectedFile.id) : 0;
+  const rawStreamUrl = selectedFile && !isFolder ? getStreamUrl(selectedChat?.id ?? 0, downloadId) : '';
 
   if (!selectedFile || (sourceType === 'telegram' && !selectedChat)) return <div className="cloudview-state-box"><Play size={48} className="cloudview-state-icon" /><p>Select a file</p></div>;
 
@@ -721,7 +722,7 @@ export const PlayerPanel: React.FC<{
           </div>
           <p>No stream URL available</p>
           <span>{getLabel(selectedFile.media_type)}</span>
-          <button className="cloudview-player-download" onClick={() => onDownload(selectedChat?.id ?? 0, toTelegramId(selectedFile.id), selectedFile.name)}>
+          <button className="cloudview-player-download" onClick={() => onDownload(selectedChat?.id ?? 0, downloadId, selectedFile.name)}>
             <Download size={16} /> Download
           </button>
         </div>
@@ -786,7 +787,7 @@ export const PlayerPanel: React.FC<{
             Subtitles: {fileMetadata.subtitleTracks.map(t => sanitizeText(t.language)).join(', ')}
           </span>
         )}
-        <button className="cloudview-player-download" onClick={() => onDownload(selectedChat?.id ?? 0, toTelegramId(selectedFile.id), selectedFile.name)}>
+        <button className="cloudview-player-download" onClick={() => onDownload(selectedChat?.id ?? 0, downloadId, selectedFile.name)}>
           <Download size={16} /> Download
         </button>
       </div>
@@ -802,7 +803,7 @@ export const PlayerPanel: React.FC<{
         showMeta
         showDownload
         token={sourceType === 'hf_dataset' ? hfToken : undefined}
-        onDownload={() => onDownload(selectedChat?.id ?? 0, toTelegramId(selectedFile.id), selectedFile.name)}
+        onDownload={() => onDownload(selectedChat?.id ?? 0, downloadId, selectedFile.name)}
         onError={handleMediaError}
       />
     </div>

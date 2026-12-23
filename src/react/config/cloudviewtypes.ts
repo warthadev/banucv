@@ -105,7 +105,7 @@ export interface CloudViewPackProps {
   handleImageError: (fileId: number) => void;
   handleMediaLoaded: (fileId: number) => void;
   getStreamUrl: (chatId: number | string, msgId: number | string) => string;
-  handleDownload: (chatId: number, msgId: number, filename: string) => void | Promise<void>;
+  handleDownload: (chatId: number, msgId: number | string, filename: string) => void | Promise<void>;
   hfToken?: string;
   toggleSort: (field: SortField) => void;
   cycleViewMode: () => void;

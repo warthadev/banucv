@@ -2681,6 +2681,7 @@ const CloudView: React.FC = () => {
       <>
         <CloudViewPack
         {...telegramHook}
+        handleDownload={(chatId, msgId, filename) => telegramHook.handleDownload(chatId, typeof msgId === 'number' ? msgId : Number(msgId), filename)}
         handleFileClick={(file) => { if (typeof file.id === 'number') telegramHook.handleFileClick({ ...file, id: file.id }); }}
         clearSession={handleClearSingleSession}
         tgSession={activeSourceSession}

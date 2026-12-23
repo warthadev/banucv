@@ -20,7 +20,7 @@ interface FeatureCardProps {
 const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description, children }) => (
   <motion.div 
     variants={cardVariants}
-    className="home-card global-card global-card--padded"
+    className="home-card"
   >
     <div className="card-header">
       <div className="card-icon-wrapper">{icon}</div>

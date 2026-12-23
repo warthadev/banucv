@@ -1491,3 +1491,8 @@
 .settings-page-container {
   padding-inline: 0;
 }
+
+.settings-menu-list {
+  background: var(--global-color-background);
+  opacity: 1;
+}

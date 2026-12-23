@@ -6418,3 +6418,10 @@
     border-bottom: none !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar,
+  .cloudview-selection-bar-actions {
+    gap: 8px !important;
+  }
+}

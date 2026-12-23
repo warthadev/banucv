@@ -5688,3 +5688,10 @@
   width: 24px;
   height: 24px;
 }
+
+.cloudview-mobile-header button,
+.cloudview-titlebar button,
+.cloudview-toolbar-btn {
+  border: 1px solid var(--global-color-text-secondary) !important;
+  background: var(--global-color-surface);
+}

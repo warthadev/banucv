@@ -1235,3 +1235,19 @@
     text-align: center;
   }
 }
+
+.dash-tool-row:hover {
+  background: transparent;
+}
+
+.dash-tool-icon {
+  background: var(--global-color-surface);
+  border-color: var(--global-color-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .dash-tool-desc,
+  .dash-tool-open {
+    grid-column: 2;
+  }
+}

@@ -1770,3 +1770,7 @@
 .dash-tool-row {
   border-radius: 10px;
 }
+
+.dash-tools-filters button {
+  border-radius: 16px;
+}

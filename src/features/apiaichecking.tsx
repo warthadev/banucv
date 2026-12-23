@@ -116,6 +116,13 @@ const AICheck: React.FC = () => {
             </>
           )}
 
+          {models.length === 0 && status !== "error" && (
+            <div className="aic-empty">
+              <strong>No models loaded yet</strong>
+              <p>Fetch the catalog to see every free model available to this account, then search and copy the list.</p>
+            </div>
+          )}
+
           <AnimatePresence mode="wait">
                   {status === "loading" || isFetching ? (
                     <motion.div
@@ -171,6 +178,13 @@ const AICheck: React.FC = () => {
               </label>
               <p className="aic-count">Showing {currentModels.length} of {models.length} models</p>
             </>
+          )}
+
+          {models.length === 0 && status !== "error" && (
+            <div className="aic-empty">
+              <strong>No models loaded yet</strong>
+              <p>Fetch the catalog to see every free model available to this account, then search and copy the list.</p>
+            </div>
           )}
 
           <AnimatePresence mode="wait">

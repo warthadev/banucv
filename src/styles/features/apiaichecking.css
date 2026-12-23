@@ -350,3 +350,28 @@
   color: var(--global-color-text-secondary);
   text-align: left;
 }
+
+.aic-subtitle {
+  text-wrap: balance;
+}
+
+.aic-empty {
+  margin-top: 36px;
+  padding: 36px 24px;
+  border: 1px solid var(--global-color-text-secondary);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.aic-empty strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.aic-empty p {
+  margin: 10px auto 0;
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--global-color-text-secondary);
+}

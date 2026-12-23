@@ -1822,3 +1822,12 @@
 .dash-tools-count span {
   font-size: 14px;
 }
+
+.dash-tools-count,
+.dash-tools-count span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-color-text-secondary);
+}

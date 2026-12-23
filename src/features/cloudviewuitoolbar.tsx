@@ -93,6 +93,8 @@ export const SelectionActionBar: React.FC<SelectionActionBarProps> = ({
 }) => {
   const isAudioPlaylist = slideshowKind === 'audio';
   const slideshowLabel = isAudioPlaylist ? 'Playlist' : 'Slideshow';
+  const [closing, setClosing] = useState(false);
+  const handleCancel = () => { setClosing(true); setTimeout(onCancel, 360); };
   const slideshowTitle = isAudioPlaylist
     ? (canSlideshow ? 'Open playlist' : 'Select at least 1 audio file')
     : (canSlideshow ? 'Open slideshow' : 'Select at least 1 image (images only)');
@@ -100,7 +102,7 @@ export const SelectionActionBar: React.FC<SelectionActionBarProps> = ({
   return (
     <StickyBar>
       <motion.div
-        className="cloudview-selection-bar"
+        className={closing ? "cloudview-selection-bar cloudview-selection-bar--closing" : "cloudview-selection-bar"}
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
@@ -108,7 +110,7 @@ export const SelectionActionBar: React.FC<SelectionActionBarProps> = ({
       >
         <button
           className="cloudview-selection-bar-cancel"
-          onClick={onCancel}
+          onClick={handleCancel}
           title="Cancel selection"
         >
           <X size={16} />

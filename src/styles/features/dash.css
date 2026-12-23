@@ -1806,3 +1806,9 @@
     border-radius: 16px;
   }
 }
+
+.dash-tools-count span {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

@@ -6410,3 +6410,11 @@
     display: none !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar,
+  .cloudview-selection-bar-btn,
+  .cloudview-selection-bar-cancel {
+    border-bottom: none !important;
+  }
+}

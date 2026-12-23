@@ -1030,3 +1030,12 @@
 .dash-tools-subtitle {
   margin-inline: auto;
 }
+
+.dash-tools-head {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.dash-tools-subtitle {
+  margin-inline: 0;
+}

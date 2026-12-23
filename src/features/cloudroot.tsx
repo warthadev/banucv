@@ -107,8 +107,6 @@ const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) =
     toast.success(`Hugging Face "${username}" connected successfully`);
   }, [addSource, syncSourcesFromFirestore, sources]);
 
-  }, [sources]);
-
   const getSourceStatusText = useCallback((source: CloudSource): string => {
     if (source.type === 'telegram') {
       return source.status === 'online' ? 'Connected' : 'Disconnected';

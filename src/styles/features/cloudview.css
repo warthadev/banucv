@@ -5941,3 +5941,13 @@
     z-index: 999;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-sort-menu {
+    position: fixed;
+    top: 76px;
+    right: 16px;
+    z-index: 1100;
+    border-radius: 16px;
+  }
+}

@@ -7,7 +7,6 @@ import {
 } from "react-icons/fi";
 import { GithubIcon, GoogleIcon, YahooIcon } from "@ui/icon";
 import { heroVariants, gridVariants, cardVariants, socialIconVariants } from "@animations/home";
-import { Link } from "react-router-dom";
 
 
 interface FeatureCardProps {
@@ -54,22 +53,12 @@ const Home: React.FC = () => {
           animate="animate"
           style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
         >
-          <span className="home-eyebrow">WARTHADEV</span>
           <h1 className="home-title">Development Environment</h1>
           <p className="home-subtitle">
             Your gateway to my development world. Built for a seamless experience and ease of use.
             Sign in to unlock the full experience, with more projects constantly in the works.
           </p>
-          <div className="home-actions">
-            <Link className="home-cta home-cta--primary" to="/login">Sign in</Link>
-            <Link className="home-cta" to="/cloudview">Cloud Manager</Link>
-          </div>
         </motion.div>
-
-        <div className="home-section-head">
-          <h2>Built for everyday work</h2>
-          <p>Fast on mobile, clear on desktop, and simple enough for anyone to use.</p>
-        </div>
 
         <motion.div
           className="home-grid global-responsive-grid"

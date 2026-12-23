@@ -7,6 +7,7 @@ import {
 } from "react-icons/fi";
 import { GithubIcon, GoogleIcon, YahooIcon } from "@ui/icon";
 import { heroVariants, gridVariants, cardVariants, socialIconVariants } from "@animations/home";
+import { Link } from "react-router-dom";
 
 
 interface FeatureCardProps {
@@ -53,12 +54,27 @@ const Home: React.FC = () => {
           animate="animate"
           style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
         >
-          <h1 className="home-title">Development Environment</h1>
+          <span className="home-eyebrow"><span className="home-eyebrow-dot" />WARTHADEV — PERSONAL PLATFORM</span>
+          <h1 className="home-title">Development <span>Environment</span></h1>
           <p className="home-subtitle">
             Your gateway to my development world. Built for a seamless experience and ease of use.
             Sign in to unlock the full experience, with more projects constantly in the works.
           </p>
+          <div className="home-actions">
+            <Link className="home-cta home-cta--primary" to="/login">Sign in</Link>
+            <Link className="home-cta" to="/cloudview">Open Cloud Manager</Link>
+          </div>
+          <div className="home-stats">
+            <div><strong>9</strong><span>Tools in one place</span></div>
+            <div><strong>3</strong><span>Cloud sources</span></div>
+            <div><strong>24/7</strong><span>Always ready</span></div>
+          </div>
         </motion.div>
+
+        <div className="home-section-head">
+          <h2>Everything, in one workspace</h2>
+          <p>Cloud files, AI chat, downloads, and code tools — designed to stay fast and simple on any screen.</p>
+        </div>
 
         <motion.div
           className="home-grid global-responsive-grid"

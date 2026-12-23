@@ -22,8 +22,6 @@
 
 .home-hero > div:first-child {
   align-items: flex-start !important;
-  border-left: 3px solid var(--global-color-accent);
-  padding-left: clamp(18px, 4vw, 36px);
 }
 
 .home-title {

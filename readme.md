@@ -86,7 +86,7 @@ Bukan sekadar landing page atau template dashboard. Wartha Sensei dirancang seba
 
 - Frontend: [`warthadev/banucv`](https://github.com/warthadev/banucv)
 - Backend: [`warthadev/warthadev-backend`](https://github.com/warthadev/warthadev-backend)
-- Backend stack: FastAPI + Python, dikemas dengan Docker dan dideploy ke Hugging Face Spaces.
+- Backend stack: FastAPI + Python, dideploy ke Render (`warthadev-backend.onrender.com`).
 
 Saat aplikasi dimulai, frontend mencoba endpoint `/health` pada backend, memilih base URL yang aktif, lalu mengambil konfigurasi Firebase dan feature flags dari `/config`.
 

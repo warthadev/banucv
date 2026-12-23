@@ -1571,3 +1571,8 @@
     gap: 28px;
   }
 }
+
+.dash-tools-toolbar,
+.dash-tool-row {
+  border: none;
+}

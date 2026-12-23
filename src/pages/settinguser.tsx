@@ -590,7 +590,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
       <div className="su-profile-card setting-agent-safe-status global-inline-row global-inline-row--gap-8">
         <GithubIcon />
         <span>
-          GitHub credentials are {githubConfigured ? "configured" : "not configured"}.
+          GitHub credentials are{" "}{githubConfigured ? "configured" : "not configured"}.
           <small>Status reflects the saved username and personal access token.</small>
         </span>
       </div>

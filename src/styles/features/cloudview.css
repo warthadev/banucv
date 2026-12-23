@@ -6069,3 +6069,13 @@
     display: block !important;
   }
 }
+
+@media (min-width: 601px) {
+  .cloudview-breadcrumb button,
+  .cloudview-titlebar button,
+  .cloudview-toolbar-btn,
+  .cloudview-bc-item {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

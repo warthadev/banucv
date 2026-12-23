@@ -173,7 +173,50 @@
 }
 
 .global-icon-button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--global-color-border);
+  border-radius: var(--global-radius-medium);
+  background: var(--global-color-surface);
   color: var(--global-color-icon);
+  cursor: pointer;
+}
+
+.global-switch {
+  width: 48px;
+  height: 28px;
+  min-width: 48px;
+  padding: 3px;
+  border: 1px solid var(--global-color-border);
+  border-radius: var(--global-radius-pill);
+  background: var(--global-color-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: background var(--global-motion-medium) var(--global-ease), border-color var(--global-motion-medium) var(--global-ease);
+}
+
+.global-switch-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--global-radius-circle);
+  background: var(--global-color-text-secondary);
+  transition: transform var(--global-motion-medium) var(--global-ease), background var(--global-motion-medium) var(--global-ease);
+}
+
+.global-switch--on {
+  background: var(--global-color-accent);
+  border-color: var(--global-color-accent);
+}
+
+.global-switch--on .global-switch-knob {
+  transform: translateX(20px);
+  background: var(--global-color-on-accent);
 }
 
 .global-icon-button:hover:not(:disabled),

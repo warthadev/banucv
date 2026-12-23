@@ -6,6 +6,7 @@ import { useAudio } from '@hooks/useaudio';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@store/store';
 import { toggleQuickVisible } from '@store/visibleslice';
+import GlobalSwitch from '@ui/globalswitch';
 
 type AiMode = 'off' | 'auto' | 'manual';
 
@@ -172,36 +173,9 @@ const SettingAudio: React.FC = () => {
           <span className="section-label"><span>Quick Menu Access</span></span>
           <span className="section-value" translate="no">{isQuickVisible ? 'ON' : 'OFF'}</span>
         </div>
-        <div style={{ display: 'flex', backgroundColor: 'var(--global-color-background)', padding: '4px', borderRadius: 'var(--global-radius-medium)', marginTop: '8px' }}>
-          <button
-            type="button"
-            className={`quick-toggle-btn ${isQuickVisible ? 'active' : ''}`}
-            onClick={() => dispatch(toggleQuickVisible())}
-            style={{
-              flex: 1,
-              padding: '12px 20px',
-              borderRadius: 'var(--global-radius-small)',
-              position: 'relative',
-              cursor: 'pointer',
-              border: 'none',
-              background: 'none',
-              minHeight: '44px',
-              fontSize: 'var(--global-text-medium)',
-              fontWeight: 600,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-            aria-label="Toggle Quick Menu"
-          >
-            {isQuickVisible && (
-              <motion.div
-                layoutId="activeQuickTab"
-                style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--global-color-accent)', borderRadius: 'var(--global-radius-small)', zIndex: 0 }}
-              />
-            )}
-            <span style={{ position: 'relative', zIndex: 1, fontSize: 'var(--global-text-medium)', fontWeight: 600 }}>SHOW QUICK MENU</span>
-          </button>
+        <div className="global-inline-row" style={{ justifyContent: 'space-between', marginTop: '8px' }}>
+          <span className="global-text-medium">Show quick menu</span>
+          <GlobalSwitch checked={isQuickVisible} onToggle={() => dispatch(toggleQuickVisible())} label="Toggle Quick Menu" />
         </div>
       </section>
     </>

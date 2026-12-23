@@ -354,3 +354,7 @@
 .quick-toggle-btn {
   border: 1px solid var(--global-color-text-secondary);
 }
+
+.quick-action-wrapper .quick-toggle-btn {
+  border: 1px solid var(--global-color-text-secondary) !important;
+}

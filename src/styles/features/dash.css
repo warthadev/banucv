@@ -1039,3 +1039,9 @@
 .dash-tools-subtitle {
   margin-inline: 0;
 }
+
+.dash-tools-title {
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}

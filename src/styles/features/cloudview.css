@@ -6276,3 +6276,15 @@
   margin-top: 0 !important;
   padding-top: 12px !important;
 }
+
+.cloudview-poster-info {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  margin-top: 0 !important;
+  padding: 36px 10px 10px !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 100%) !important;
+  color: #fff !important;
+}

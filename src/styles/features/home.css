@@ -530,3 +530,7 @@
   justify-content: center;
   text-align: center;
 }
+
+.home-cta {
+  border-radius: 16px;
+}

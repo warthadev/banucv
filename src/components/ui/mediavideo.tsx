@@ -244,7 +244,10 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     void import('playsvideo').then(({ PlaysVideoEngine }) => {
       if (cancelled || !videoRef.current) return;
       engine = new PlaysVideoEngine(videoRef.current);
-      (engine as unknown as { loadUrl: (url: string) => void }).loadUrl(mediaSrc);
+      const eng = engine as unknown as { loadUrl: (url: string) => void; addEventListener: (type: string, listener: () => void) => void };
+      eng.addEventListener('error', () => setCodecIssue(true));
+      eng.addEventListener('ready', () => { setIsLoading(false); void videoRef.current?.play().catch(() => undefined); });
+      eng.loadUrl(mediaSrc);
     }).catch(() => setCodecIssue(true));
     return () => {
       cancelled = true;

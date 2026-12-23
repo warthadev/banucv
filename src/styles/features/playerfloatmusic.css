@@ -12,8 +12,8 @@
 .dashboard-floating-player {
   position: relative;
   background-color: var(--global-color-background-alpha);
-  -webkit-backdrop-filter: blur(15px) saturate(1.4);
-  backdrop-filter: blur(15px) saturate(1.4);
+  -webkit-backdrop-filter: blur(8px) saturate(1.4);
+  backdrop-filter: blur(8px) saturate(1.4);
   border: none;
   border-radius: var(--global-radius-pill);
   padding: 10px 14px;
@@ -21,7 +21,7 @@
   align-items: center;
   gap: 16px;
   pointer-events: auto;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--global-shadow-popover);
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
   -webkit-backface-visibility: hidden;
@@ -44,7 +44,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--global-shadow-popover);
   z-index: 10000;
   padding: 0;
   background-position: center;
@@ -87,7 +87,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, rgba(var(--global-color-accent-rgb), 0.15) 0%, transparent 70%);
+  background: var(--global-color-accent-alpha);
   transition: all 0.3s ease;
 }
 

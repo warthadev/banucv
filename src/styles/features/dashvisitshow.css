@@ -63,7 +63,7 @@
 
 .setting-icon {
   font-size: var(--global-text-display);
-  background: radial-gradient(circle at 30% 30%, var(--global-color-accent-alpha), transparent 70%), var(--global-color-accent-alpha);
+  background: var(--global-color-accent-alpha);
   width: 80px;
   height: 80px;
   min-width: 80px;

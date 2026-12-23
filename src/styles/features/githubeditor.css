@@ -554,7 +554,7 @@
 .github-textarea:focus { outline: none; }
 
 .github-textarea.blur {
-  filter: blur(10px);
+  filter: blur(8px);
   transition: filter 0.22s ease;
 }
 
@@ -651,7 +651,7 @@
   padding: 28px;
   width: 90%;
   max-width: 460px;
-  box-shadow: 0 24px 56px rgba(0,0,0,0.3);
+  box-shadow: var(--global-shadow-popover);
   height: fit-content;
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);

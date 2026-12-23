@@ -231,7 +231,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 12px 8px 16px;
-  background: linear-gradient(270deg, color-mix(in srgb, var(--row-accent) var(--row-glow), transparent) 0%, transparent 65%);
+  background: color-mix(in srgb, var(--row-accent) var(--row-glow), transparent);
   border: none;
   border-bottom: 1px solid var(--global-color-border);
   border-radius: 0 !important;
@@ -562,9 +562,7 @@
   align-items: center;
   gap: 12px;
   padding: 8px 12px;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--global-color-accent) 14%, transparent) 0%, transparent 70%),
-    var(--global-color-surface);
+  background: var(--global-color-surface);
   border-bottom: 1px solid var(--global-color-accent);
   border-radius: 0;
   flex-shrink: 0;
@@ -682,7 +680,7 @@
   font-size: var(--global-text-medium);
   font-weight: 600;
   z-index: 3000;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  box-shadow: var(--global-shadow-popover);
   max-width: 90vw;
   box-sizing: border-box;
   margin: 0 !important;
@@ -714,7 +712,7 @@
   padding: 24px;
   width: 100%;
   max-width: 440px;
-  box-shadow: 0 24px 56px rgba(0,0,0,0.3);
+  box-shadow: var(--global-shadow-popover);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1096,7 +1094,7 @@
   border: none;
   border-bottom: 1px solid var(--global-color-border);
   border-radius: 0;
-  background: linear-gradient(270deg, color-mix(in srgb, var(--row-accent) 12%, transparent) 0%, transparent 65%);
+  background: color-mix(in srgb, var(--row-accent) 12%, transparent);
   transition: background 0.12s;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
@@ -1105,11 +1103,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 .cloudview-frow:hover {
-  background: linear-gradient(270deg, color-mix(in srgb, var(--row-accent) 22%, transparent) 0%, transparent 75%);
+  background: color-mix(in srgb, var(--row-accent) 22%, transparent);
 }
 .cloudview-frow:focus-visible { outline: 2px solid var(--global-color-accent); outline-offset: -2px; }
 .cloudview-frow--active {
-  background: linear-gradient(270deg, color-mix(in srgb, var(--row-accent) 28%, transparent) 0%, transparent 80%);
+  background: color-mix(in srgb, var(--row-accent) 28%, transparent);
 }
 .cloudview-frow.cloudview-item--selected {
   border-color: var(--global-color-border) !important;
@@ -1185,7 +1183,7 @@
 .cloudview-frow--wide {
   grid-template-columns: minmax(0, 1fr) 110px 76px;
   padding: 8px 16px;
-  background: linear-gradient(270deg, color-mix(in srgb, var(--row-accent) 10%, transparent) 0%, transparent 50%);
+  background: color-mix(in srgb, var(--row-accent) 10%, transparent);
 }
 .cloudview-frow--wide.cloudview-frow--date { grid-template-columns: minmax(0, 1fr) 120px 110px 76px; }
 .cloudview-frow--wide .cloudview-frow-icon { width: 34px; height: 34px; }
@@ -1297,9 +1295,7 @@
 }
 .cloudview-file-grid-card {
   --global-color-card-accent: var(--global-color-accent);
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--global-color-card-accent) 14%, transparent) 0%, transparent 60%),
-    var(--global-color-surface);
+  background: var(--global-color-surface);
   border: 1px solid var(--global-color-border);
   border-radius: var(--global-radius-large);
   padding: 14px;
@@ -1317,17 +1313,13 @@
 }
 .cloudview-file-grid-card:hover {
   border-color: color-mix(in srgb, var(--global-color-card-accent) 55%, var(--global-color-border));
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--global-color-card-accent) 22%, transparent) 0%, transparent 62%),
-    var(--global-color-surface);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  background: var(--global-color-surface);
+  transform: none;
+  box-shadow: var(--global-shadow-popover);
 }
 .cloudview-file-grid-card--active {
   border-color: var(--global-color-card-accent);
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--global-color-card-accent) 26%, transparent) 0%, transparent 62%),
-    var(--global-color-surface);
+  background: var(--global-color-surface);
 }
 .cloudview-grid-card-icon {
   width: 44px;
@@ -1423,7 +1415,7 @@
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 .cloudview-file-poster-card:hover {
-  transform: translateY(-2px);
+  transform: none;
   border-color: color-mix(in srgb, var(--global-color-card-accent) 55%, var(--global-color-border));
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
 }
@@ -1549,7 +1541,7 @@
 .cloudview-file-thumb-card:hover {
   border-color: var(--global-color-accent);
   background: var(--global-color-accent-alpha);
-  transform: translateY(-2px);
+  transform: none;
 }
 .cloudview-file-thumb-card--active {
   border-color: var(--global-color-accent);
@@ -2125,7 +2117,7 @@
   border-radius: var(--global-radius-medium);
   padding: 8px;
   z-index: 9999;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--global-shadow-popover);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -3275,7 +3267,7 @@
   border-radius: var(--global-radius-medium);
   padding: 4px;
   z-index: 300;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--global-shadow-popover);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -3521,8 +3513,8 @@
   inset: 0;
   z-index: 99999;
   background: rgba(0, 0, 0, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3541,7 +3533,7 @@
   background: #000;
   border-radius: var(--global-radius-medium);
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--global-shadow-popover);
 }
 
 .cloudslideshow-media {
@@ -3610,8 +3602,8 @@
   justify-content: center;
   padding: 0;
   background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: none;
   border-radius: 50%;;
   color: #ffffff;
@@ -3652,8 +3644,8 @@
   justify-content: center;
   padding: 0;
   background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: none;
   border-radius: 50%;;
   color: #ffffff !important;
@@ -3810,10 +3802,10 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--global-radius-medium);
   background: rgba(20, 20, 20, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #ffffff;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--global-shadow-popover);
 }
 
 .cloudslideshow-properties-head {
@@ -3900,8 +3892,8 @@
   bottom: calc(100% + 12px);
   right: 0;
   background: rgba(20, 20, 20, 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--global-radius-medium);
   padding: 6px;
@@ -4046,16 +4038,14 @@
   cursor: pointer;
   border-radius: var(--global-radius-large);
   border: 1px solid var(--global-color-border);
-  background:
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--src-accent) 12%, transparent) 0%, transparent 60%),
-    var(--global-color-surface);
+  background: var(--global-color-surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 .cloudroot-card:hover {
-  transform: translateY(-2px);
+  transform: none;
   border-color: color-mix(in srgb, var(--src-accent) 55%, var(--global-color-border));
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--global-shadow-popover);
 }
 .cloudroot-card-icon {
   width: 48px;
@@ -4206,7 +4196,7 @@
   transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 .cloudroot-provider:hover {
-  transform: translateY(-2px);
+  transform: none;
   border-color: var(--global-color-accent);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
 }
@@ -4230,7 +4220,7 @@
   border-radius: var(--global-radius-xlarge);
   border: 1px solid var(--global-color-border);
   background: var(--global-color-surface);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--global-shadow-popover);
 }
 .cloudroot-modal-grabber { display: none; }
 .cloudroot-modal-title {
@@ -4321,8 +4311,8 @@
   inset: 0;
   z-index: 99999;
   background: rgba(0, 0, 0, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4342,7 +4332,7 @@
   color: #ffffff;
   border-radius: var(--global-radius-medium);
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--global-shadow-popover);
 }
 
 .cloudplaylist-header {
@@ -4414,7 +4404,7 @@
   color: rgba(255, 255, 255, 0.5);
   overflow: hidden;
   flex-shrink: 1;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--global-shadow-popover);
 }
 
 .cloudplaylist-art img {
@@ -4716,8 +4706,8 @@
   inset: 0;
   z-index: 99999;
   background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -483,7 +483,7 @@ body:has(.mediavideo-container.is-fullscreen) {
   border: 1px solid var(--global-color-border);
   border-radius: var(--global-radius-xlarge);
   padding: 20px;
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--global-shadow-popover);
 }
 
 .mediavideo-ext-header {

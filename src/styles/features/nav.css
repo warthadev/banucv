@@ -29,8 +29,8 @@
   height: 56px;
   border-radius: var(--global-radius-pill);
   background-color: var(--global-color-background-alpha);
-  -webkit-backdrop-filter: blur(15px);
-  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
   width: auto;
@@ -53,20 +53,14 @@
   display: flex;
   align-items: center;
   line-height: 1;
-  background: linear-gradient(to right, var(--global-color-text) 10%, var(--global-color-accent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .nav-header--dashboard .nav-logo {
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+  filter: none;
 }
 
 .nav-logo span {
   color: inherit !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
 }
 
 .nav {
@@ -158,7 +152,7 @@
   .nav-header--dashboard .home-nav-link svg,
   .nav-header--dashboard .nav-btn-dash svg,
   .nav-header--dashboard .nav-item-link svg {
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+    filter: none;
   }
 }
 
@@ -197,7 +191,7 @@
   }
 
   .nav-header--dashboard .nav-logo {
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+    filter: none;
   }
 
   .nav-header--dashboard .home-nav-link,
@@ -207,7 +201,7 @@
 
   .nav-header--dashboard .home-nav-link svg,
   .nav-header--dashboard .nav-btn-dash svg {
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+    filter: none;
   }
 
   .nav-hamburger {
@@ -233,8 +227,8 @@
     right: 5%;
     width: 200px;
     background-color: rgba(255, 255, 255, 0.1);
-    -webkit-backdrop-filter: blur(15px);
-    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
     border: none;
@@ -283,7 +277,7 @@
   }
 
   .nav-header--dashboard .dropdown-link svg {
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+    filter: none;
   }
 
   .dropdown-link.active-page {

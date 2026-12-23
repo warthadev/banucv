@@ -11,8 +11,8 @@
 
 .quick-dropdown-menu {
   background-color: var(--global-color-background-alpha);
-  -webkit-backdrop-filter: blur(15px);
-  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border: none;
   border-radius: var(--global-radius-xlarge);
   padding: 8px;
@@ -27,7 +27,7 @@
   -webkit-backface-visibility: hidden;
   max-height: 420px;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--global-shadow-popover);
   z-index: 99999 !important;
 }
 
@@ -132,8 +132,8 @@
   width: 54px;
   height: 54px;
   background-color: var(--global-color-background-alpha);
-  -webkit-backdrop-filter: blur(15px);
-  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--global-color-border);
   border-radius: 50%;;
   color: var(--global-color-text);
@@ -149,7 +149,7 @@
   position: relative;
   z-index: 1;
   align-self: flex-end;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--global-shadow-popover);
 }
 
 .quick-toggle-btn:active {
@@ -165,7 +165,7 @@
   border-radius: 50%;;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--global-shadow-popover);
 }
 
 .quick-toggle-btn:not(.active):hover {
@@ -182,7 +182,7 @@
   border: none !important;
   outline: none !important;
   -webkit-tap-highlight-color: transparent !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: var(--global-shadow-popover) !important;
 }
 
 .quick-toggle-btn.dashboard-active:focus,
@@ -192,7 +192,7 @@
   background-color: var(--global-color-background-alpha) !important;
   color: var(--global-color-text) !important;
   outline: none !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: var(--global-shadow-popover) !important;
   border: none !important;
 }
 
@@ -202,9 +202,9 @@
   background-color: var(--global-color-background-alpha) !important;
   color: var(--global-color-text) !important;
   border-radius: 50% !important;;
-  -webkit-backdrop-filter: blur(15px) !important;
-  backdrop-filter: blur(15px) !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: var(--global-shadow-popover) !important;
 }
 
 .quick-toggle-btn.dashboard-active.active:focus,
@@ -214,7 +214,7 @@
   background-color: var(--global-color-background-alpha) !important;
   color: var(--global-color-text) !important;
   outline: none !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: var(--global-shadow-popover) !important;
   border: none !important;
 }
 

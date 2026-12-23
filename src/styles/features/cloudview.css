@@ -5963,3 +5963,14 @@
     border-radius: 0;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-sort-menu {
+    display: flex !important;
+    flex-direction: column;
+    min-width: 180px;
+    padding: 8px;
+    background: var(--global-color-surface);
+    box-shadow: var(--global-shadow-popover);
+  }
+}

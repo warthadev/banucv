@@ -150,3 +150,7 @@
 .card-icon-wrapper {
   border-radius: 16px;
 }
+
+.aic-hero-wrapper .home-title {
+  text-align: center;
+}

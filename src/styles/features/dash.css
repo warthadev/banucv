@@ -1932,3 +1932,9 @@
 .home-container--support .dash-content {
   margin-inline: auto;
 }
+
+@media (min-width: 601px) {
+  .dash-tools-menu {
+    display: none;
+  }
+}

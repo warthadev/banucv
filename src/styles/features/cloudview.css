@@ -5529,3 +5529,12 @@
 .cva-phone-input-wrapper {
   overflow: visible;
 }
+
+.cva-phone-input-wrapper:focus-within {
+  box-shadow: none;
+}
+
+.cva-phone-input:focus {
+  outline: none;
+  box-shadow: none;
+}

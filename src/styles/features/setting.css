@@ -1487,3 +1487,7 @@
     padding-inline: 16px;
   }
 }
+
+.settings-page-container {
+  padding-inline: 0;
+}

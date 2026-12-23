@@ -3319,6 +3319,16 @@
   font-weight: 400;
 }
 
+.cloudview-modal--transfer .cloudview-transfer-select-menu {
+  height: min(320px, 45dvh);
+  max-height: min(320px, 45dvh);
+  padding: 6px;
+}
+
+.cloudview-modal--transfer .cloudview-transfer-select-item {
+  padding: 6px 10px;
+}
+
 .cloudview-modal--transfer .cloudview-modal-desc,
 .cloudview-modal--transfer .cloudview-transfer-notice {
   color: var(--global-color-text);
@@ -3418,7 +3428,8 @@
   .cloudview-modal--transfer .cloudview-transfer-select-menu {
     top: auto;
     bottom: calc(100% + 4px);
-    max-height: clamp(88px, 34dvh, 240px);
+    height: min(320px, 45dvh);
+    max-height: min(320px, 45dvh);
   }
 
   .cloudview-modal--transfer:has(.cloudview-modal-folder-list) .cloudview-transfer-source + .cloudview-transfer-field .cloudview-transfer-select-menu {

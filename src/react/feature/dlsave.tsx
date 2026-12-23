@@ -494,12 +494,10 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                           {accountDropdownOpen && (
                             <motion.div
                               className="cloudview-transfer-select-menu global-popover"
-                              variants={autoHeightMotion}
-                              initial="initial"
-                              animate="animate"
-                              exit="exit"
-                              transition={autoHeightTransition}
-                              style={{ overflow: 'hidden' }}
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.18, ease: smoothEase }}
                             >
                               {hfAccounts.map(acc => (
                                 <button
@@ -559,12 +557,10 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                                 {repoDropdownOpen && (
                                   <motion.div
                                     className="cloudview-transfer-select-menu global-popover"
-                                    variants={autoHeightMotion}
-                                    initial="initial"
-                                    animate="animate"
-                                    exit="exit"
-                                    transition={autoHeightTransition}
-                                    style={{ overflow: 'hidden' }}
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.18, ease: smoothEase }}
                                   >
                                     {hfRepos.map(repo => (
                                       <button

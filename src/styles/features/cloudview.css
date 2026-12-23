@@ -5721,7 +5721,6 @@
     flex-direction: column;
     gap: 8px;
     padding: 8px;
-    border-radius: 16px;
     background-color: var(--global-color-background-alpha);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
@@ -5886,7 +5885,6 @@
     height: 100dvh;
     padding: 20px 16px;
     align-items: stretch;
-    border-radius: 0 16px 16px 0;
     background: var(--global-color-background);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

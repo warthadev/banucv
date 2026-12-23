@@ -465,3 +465,15 @@
     padding-right: 40px;
   }
 }
+
+@media (min-width: 1024px) {
+  .home-hero {
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: clamp(40px, 6vw, 96px);
+  }
+
+  .home-stats {
+    max-width: 860px;
+  }
+}

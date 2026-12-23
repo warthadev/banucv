@@ -1017,3 +1017,7 @@
   line-height: 0.95;
   letter-spacing: -0.035em;
 }
+
+.home-container--dash:not(.home-container--support) .home-hero {
+  padding-top: clamp(36px, 6vw, 64px);
+}

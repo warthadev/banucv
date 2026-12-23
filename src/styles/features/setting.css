@@ -1587,3 +1587,7 @@
   font-weight: 800;
   line-height: 1.05;
 }
+
+.settings-header {
+  padding-top: clamp(36px, 6vw, 64px);
+}

@@ -3,7 +3,12 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 
 export type ScreenSize = 'mobile' | 'tablet' | 'desktop';
 
-const getBreakpoint = (width: number): ScreenSize => {
+const getBreakpoint = (): ScreenSize => {
+  if (typeof window === 'undefined') return 'desktop';
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const coarsePointer = window.matchMedia?.('(pointer: coarse)').matches;
+  if (coarsePointer && Math.min(width, height) < 600) return 'mobile';
   if (width < 600) return 'mobile';
   if (width < 1024) return 'tablet';
   return 'desktop';
@@ -15,9 +20,7 @@ const isCurrentlyFullscreen = () => {
 };
 
 export const useCloudScreenSize = (): ScreenSize => {
-  const [screenSize, setScreenSize] = useState<ScreenSize>(() =>
-    getBreakpoint(typeof window !== 'undefined' ? window.innerWidth : 1024)
-  );
+  const [screenSize, setScreenSize] = useState<ScreenSize>(() => getBreakpoint());
   const screenSizeRef = useRef(screenSize);
 
   useEffect(() => {
@@ -26,7 +29,7 @@ export const useCloudScreenSize = (): ScreenSize => {
 
   const updateScreenSize = useCallback(() => {
     if (isCurrentlyFullscreen()) return;
-    const next = getBreakpoint(window.innerWidth);
+    const next = getBreakpoint();
     if (screenSizeRef.current !== next) setScreenSize(next);
   }, []);
 

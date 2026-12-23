@@ -9,6 +9,30 @@ import { resolveHfSignedUrl, downloadMediaWithName } from './mediavideomodalutil
 
 const HF_SIGNED_URL_REFRESH_MS = 5 * 60 * 1000;
 
+interface PlaybackMemory {
+  time: number;
+  playing: boolean;
+  at: number;
+}
+
+const playbackMemory = new Map<string, PlaybackMemory>();
+const PLAYBACK_MEMORY_MAX_AGE_MS = 30 * 60 * 1000;
+
+const rememberPlayback = (url: string, time: number, playing: boolean) => {
+  if (!url || !isFinite(time) || time < 0) return;
+  playbackMemory.set(url, { time, playing, at: Date.now() });
+};
+
+const recallPlayback = (url: string): PlaybackMemory | null => {
+  const saved = playbackMemory.get(url);
+  if (!saved) return null;
+  if (Date.now() - saved.at > PLAYBACK_MEMORY_MAX_AGE_MS) {
+    playbackMemory.delete(url);
+    return null;
+  }
+  return saved;
+};
+
 export type VideoMediaType = 'video';
 
 export interface VideoMediaItem {
@@ -139,13 +163,16 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   useEffect(() => {
     retriedRef.current = false;
-    resumeTimeRef.current = 0;
-    playingIntentRef.current = false;
+    const saved = recallPlayback(item.url);
+    resumeTimeRef.current = saved && saved.time > 0.5 ? saved.time : 0;
+    playingIntentRef.current = !!saved?.playing;
     autoRefreshInFlightRef.current = false;
     queueMicrotask(() => {
       setCodecIssue(false);
       setVideoErrorKind(null);
       setExtOpen(false);
+      if (saved?.playing) setIsPlaying(true);
+      if (saved && saved.time > 0.5) setCurrentTime(saved.time);
     });
   }, [item.url]);
 
@@ -214,10 +241,16 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     };
   }, [item.url, item.name, item.type, token, needsAuthFetch, isHfSource, srcTick]);
 
+  const itemUrlRef = useRef(item.url);
+  useEffect(() => {
+    itemUrlRef.current = item.url;
+  }, [item.url]);
+
   useEffect(() => {
     const element = videoRef.current;
     return () => {
       if (element) {
+        rememberPlayback(itemUrlRef.current, element.currentTime, playingIntentRef.current || !element.paused);
         element.pause();
         element.removeAttribute('src');
         element.load();
@@ -330,17 +363,30 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
   }, [videoOrientation]);
 
   useEffect(() => {
+    const resumeIfIntended = () => {
+      const element = videoRef.current;
+      if (!element || !playingIntentRef.current || !element.paused || element.ended) return;
+      element.play().catch(() => {
+        setIsPlaying(false);
+      });
+    };
     const handleFullscreenChange = () => {
       const isNowFullscreen = !!document.fullscreenElement;
       if (!isNowFullscreen && videoRef.current) savedTimeRef.current = videoRef.current.currentTime;
       setIsFullscreen(isNowFullscreen);
       showControlsTemporarily();
+      window.setTimeout(resumeIfIntended, 150);
+    };
+    const handleOrientationChange = () => {
+      window.setTimeout(resumeIfIntended, 300);
     };
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    window.addEventListener('orientationchange', handleOrientationChange);
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+      window.removeEventListener('orientationchange', handleOrientationChange);
     };
   }, [showControlsTemporarily]);
 
@@ -462,6 +508,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     if (element) {
       const time = element.currentTime;
       savedTimeRef.current = time;
+      rememberPlayback(itemUrlRef.current, time, !element.paused);
       setCurrentTime(time);
       if (duration > 0) setDragValue((time / duration) * 100);
     }
@@ -494,6 +541,20 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     retriedRef.current = false;
     setIsLoading(false);
     showControlsTemporarily();
+    const element = videoRef.current;
+    if (element && resumeTimeRef.current > 0.5 && Math.abs(element.currentTime - resumeTimeRef.current) > 1) {
+      try {
+        element.currentTime = resumeTimeRef.current;
+      } catch {
+        void 0;
+      }
+      resumeTimeRef.current = 0;
+    }
+    if (element && playingIntentRef.current && element.paused && !element.ended) {
+      element.play().catch(() => {
+        setIsPlaying(false);
+      });
+    }
   }, [showControlsTemporarily]);
 
   const handleError = useCallback(() => {
@@ -553,6 +614,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
   }, [item.type, onError, token, isVideo, mediaSrc, isHfSource]);
 
   const handleVideoEnded = useCallback(() => {
+    playbackMemory.delete(itemUrlRef.current);
     setIsPlaying(false);
     playingIntentRef.current = false;
     setCurrentTime(0);
@@ -563,6 +625,10 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   const handleVideoPause = useCallback(() => {
     setIsPlaying(false);
+    const element = videoRef.current;
+    if (element && !element.ended) {
+      rememberPlayback(itemUrlRef.current, element.currentTime, playingIntentRef.current);
+    }
   }, []);
 
   const handleVideoPlay = useCallback(() => {

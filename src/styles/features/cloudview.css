@@ -6018,3 +6018,9 @@
     margin: 0 !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-content {
+    padding-top: 0;
+  }
+}

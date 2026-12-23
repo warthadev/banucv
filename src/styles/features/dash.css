@@ -643,3 +643,7 @@
 .home-container--dash .home-footer p {
   color: var(--global-color-text-secondary);
 }
+
+.dash-projects .home-section-head h2 {
+  font-size: clamp(30px, 5vw, 44px);
+}

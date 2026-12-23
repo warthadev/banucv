@@ -1509,3 +1509,65 @@
 .dash-tools-toolbar {
   justify-content: flex-end;
 }
+
+.dash-tools-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 48px;
+  border-top: none;
+}
+
+.dash-tool-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 0 28px;
+  border-bottom: 1px solid var(--global-color-border);
+}
+
+.dash-tool-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dash-tool-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+
+.dash-tool-name {
+  font-size: 23px;
+}
+
+.dash-tool-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.dash-tool-category {
+  margin: 0 0 8px;
+}
+
+.dash-tool-desc {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.dash-tool-open {
+  width: 100%;
+  margin-top: 22px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .dash-tools-list {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

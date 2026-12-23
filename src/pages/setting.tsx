@@ -1,5 +1,5 @@
 // src/pages/setting.tsx
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import SettingAudio from './settingaudio';
@@ -13,6 +13,17 @@ const SettingsPage: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const isSettingsLoading = isProfileLoading;
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = () => setMenuOpen(false);
+    document.addEventListener('click', close);
+    window.addEventListener('scroll', close, { passive: true });
+    return () => {
+      document.removeEventListener('click', close);
+      window.removeEventListener('scroll', close);
+    };
+  }, [menuOpen]);
+
   return (
     <div className="settings-page-container">
       <main className="content-wrapper" aria-busy={isSettingsLoading}>
@@ -22,7 +33,7 @@ const SettingsPage: React.FC = () => {
             <p className="header-subtitle"><span>Personalize your experience</span></p>
           </div>
           <div className="settings-menu">
-            <button className="settings-menu-btn" type="button" aria-label="Menu" onClick={() => setMenuOpen((open) => !open)}>
+            <button className="settings-menu-btn" type="button" aria-label="Menu" onClick={(event) => { event.stopPropagation(); setMenuOpen((open) => !open); }}>
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
             {menuOpen && (

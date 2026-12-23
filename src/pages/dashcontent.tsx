@@ -1,5 +1,5 @@
 // src/pages/dashcontent.tsx
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
@@ -482,6 +482,17 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
   const [toolQuery, setToolQuery] = useState("");
   const [toolCategory, setToolCategory] = useState("All");
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = () => setMenuOpen(false);
+    document.addEventListener("click", close);
+    window.addEventListener("scroll", close, { passive: true });
+    return () => {
+      document.removeEventListener("click", close);
+      window.removeEventListener("scroll", close);
+    };
+  }, [menuOpen]);
   const toolCategories = useMemo(() => ["All", ...Array.from(new Set(projectItems.map((item) => item.category)))], []);
   const visibleTools = useMemo(() => projectItems.filter((item) => {
     const matchesCategory = toolCategory === "All" || item.category === toolCategory;
@@ -590,7 +601,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
       >
         <header className="dash-tools-head">
           <div className="dash-tools-menu">
-            <button type="button" aria-label="Menu" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
+            <button type="button" aria-label="Menu" onClick={(event) => { event.stopPropagation(); setMenuOpen((open) => !open); }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
             {menuOpen && (
               <nav>
                 <button type="button" onClick={() => navigate("/")}>Home</button>

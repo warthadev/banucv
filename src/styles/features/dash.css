@@ -1087,3 +1087,8 @@
 .home-container--dash * {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+.home-container--dash .home-footer,
+.home-container--dash .home-footer * {
+  font-family: inherit;
+}

@@ -6125,3 +6125,12 @@
   background: transparent !important;
   border-radius: 0 !important;
 }
+
+.cloudview-selection-bar--minimized .cloudview-selection-bar {
+  width: max-content;
+  border-radius: 16px;
+}
+
+.cloudview-selection-bar--minimized .cloudview-selection-bar-actions {
+  display: none;
+}

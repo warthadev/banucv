@@ -14,6 +14,9 @@ const StickyBar: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const barRef = useRef<HTMLDivElement | null>(null);
   const [host, setHost] = useState<HTMLElement | null>(null);
   const [height, setHeight] = useState(0);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [minimized, setMinimized] = useState(false);
+  const dragRef = useRef<{ startX: number; startY: number; x: number; y: number } | null>(null);
 
   const place = useCallback(() => {
     const slot = slotRef.current;
@@ -21,6 +24,7 @@ const StickyBar: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     if (!slot || !bar) return;
     const r = slot.getBoundingClientRect();
     bar.style.top = `${Math.max(Math.round(r.top), 0)}px`;
+    bar.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
     bar.style.left = `${Math.round(r.left)}px`;
     bar.style.width = `${Math.round(r.width)}px`;
     bar.style.visibility = 'visible';
@@ -32,7 +36,7 @@ const StickyBar: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const slot = slotRef.current;
     if (!slot) return;
     setHost((slot.closest(THEME_SELECTOR) as HTMLElement | null) ?? document.body);
-  }, []);
+  }, [offset]);
 
   useLayoutEffect(() => {
     if (!host) return;
@@ -53,7 +57,7 @@ const StickyBar: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <>
       <div ref={slotRef} style={{ height, flexShrink: 0 }} />
       {host && createPortal(
-        <div ref={barRef} style={{ position: 'fixed', top: 0, left: 0, zIndex: 1000, visibility: 'hidden' }}>
+        <div ref={barRef} className={minimized ? 'cloudview-selection-bar--minimized' : ''} onDoubleClick={() => setMinimized((v) => !v)} onPointerDown={(e) => { if ((e.target as HTMLElement).closest('button')) return; dragRef.current = { startX: e.clientX, startY: e.clientY, x: offset.x, y: offset.y }; }} onPointerMove={(e) => { const d = dragRef.current; if (!d) return; setOffset({ x: d.x + e.clientX - d.startX, y: d.y + e.clientY - d.startY }); }} onPointerUp={() => { dragRef.current = null; }} style={{ position: 'fixed', top: 0, left: 0, zIndex: 1000, visibility: 'hidden', cursor: 'grab', touchAction: 'none' }}>
           {children}
         </div>,
         host

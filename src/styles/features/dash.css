@@ -1092,3 +1092,146 @@
 .home-container--dash .home-footer * {
   font-family: inherit;
 }
+
+.dash-tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.dash-tool-row {
+  display: grid;
+  grid-template-columns: 56px minmax(200px, 300px) 1fr auto;
+  column-gap: 32px;
+  align-items: center;
+  padding: 30px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  box-shadow: none;
+  transition: background-color 180ms ease;
+}
+
+.dash-tool-row:hover {
+  background: var(--global-color-surface);
+  border: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.dash-tool-head {
+  display: contents;
+}
+
+.dash-tool-icon {
+  grid-column: 1;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+.dash-tool-name {
+  grid-column: 2;
+  font-size: 24px;
+}
+
+.dash-tool-body {
+  display: contents;
+}
+
+.dash-tool-category {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0 0 8px;
+}
+
+.dash-tool-desc {
+  grid-column: 3;
+  grid-row: 2;
+  font-size: 15px;
+}
+
+.dash-tool-open {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  margin-top: 0;
+  border-radius: 999px;
+  padding: 12px 28px;
+}
+
+@media (min-width: 601px) and (max-width: 1023px) {
+  .dash-tools-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dash-tool-row {
+    grid-template-columns: 52px 1fr auto;
+    column-gap: 20px;
+    padding: 24px 8px;
+  }
+
+  .dash-tool-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .dash-tool-name {
+    grid-column: 2;
+  }
+
+  .dash-tool-category {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 6px;
+  }
+
+  .dash-tool-desc {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 8px;
+  }
+
+  .dash-tool-open {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .dash-tool-row {
+    grid-template-columns: 52px 1fr;
+    column-gap: 16px;
+    padding: 24px 4px;
+  }
+
+  .dash-tool-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .dash-tool-name {
+    grid-column: 2;
+    font-size: 22px;
+  }
+
+  .dash-tool-category {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 6px;
+  }
+
+  .dash-tool-desc {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 14px;
+  }
+
+  .dash-tool-open {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    width: 100%;
+    margin-top: 16px;
+    text-align: center;
+  }
+}

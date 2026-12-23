@@ -1232,3 +1232,10 @@
   min-height: 44px;
   padding: 0 16px;
 }
+
+#setting-ai-instructions {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}

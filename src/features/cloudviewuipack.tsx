@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Hash, Users, Home, Plus, Search, RefreshCw, LogOut,
-  AlertCircle, Check, PanelLeftOpen, PanelLeftClose, Info, ChevronRight, Menu, X, ChevronLeft
+  AlertCircle, Check, PanelLeftOpen, PanelLeftClose, Info, ChevronRight, Menu, X, ChevronLeft, FolderPlus, ArrowUpDown, LayoutGrid
 } from 'lucide-react';
 import Loading from '@ui/loading';
 import { HFSearchModal } from '@ui/hfsearchmodal';
@@ -276,6 +276,9 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             <button className="cloudview-toolbar-btn" type="button" aria-label="Back" onClick={() => { if (currentPath && onGoBack) onGoBack(); else if (hfSelectedRepo && onBackToRepos) onBackToRepos(); else if (selectedChat) handleBackToChats(); else handleBackToRoot(); }}><ChevronLeft size={24} /></button>
             <button className="cloudview-toolbar-btn" type="button" aria-label="Menu" onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}</button>
             {mobileMenuOpen && <div className="cloudview-mobile-menu">
+            <button className="cloudview-toolbar-btn" type="button" aria-label="Add folder" onClick={() => window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: 'create' }))}><FolderPlus size={24} /></button>
+            <button className="cloudview-toolbar-btn" type="button" aria-label="Sort" onClick={() => window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: 'sort' }))}><ArrowUpDown size={24} /></button>
+            <button className="cloudview-toolbar-btn" type="button" aria-label="View" onClick={() => window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: 'view' }))}><LayoutGrid size={24} /></button>
             <span className="cloudview-mobile-count" style={{ fontSize: 'var(--global-text-small)', color: 'var(--global-color-text-muted)', whiteSpace: 'nowrap' }}>
               {sourceType === 'telegram' ? (mobileView === 'chats' ? `${dialogs.length} chats` : '') : (mobileView === 'chats' ? `${hfRepos.length} repos` : '')}
             </span>

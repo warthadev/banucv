@@ -174,6 +174,18 @@ export const FilesPanel: React.FC<{
   const getFileSize = useCallback((file: CloudViewPanelFile) => isFolder(file) ? (file._folderSize ? formatBytes(file._folderSize) : '—') : formatBytes(file.size), [isFolder]);
 
   useEffect(() => {
+    const onToolbar = (event: Event) => {
+      const action = (event as CustomEvent<string>).detail;
+      if (action === 'create') onCreateFolder();
+      if (action === 'refresh') onRefresh();
+      if (action === 'sort') onToggleSortMenu();
+      if (action === 'view') onCycleViewMode();
+    };
+    window.addEventListener('cloud-toolbar', onToolbar);
+    return () => window.removeEventListener('cloud-toolbar', onToolbar);
+  }, [onCreateFolder, onRefresh, onToggleSortMenu, onCycleViewMode]);
+
+  useEffect(() => {
     if (!showSortMenu) return;
     const onPointerDown = (e: PointerEvent) => {
       if (sortMenuRef.current?.contains(e.target as Node)) return;

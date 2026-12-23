@@ -5791,3 +5791,9 @@
     padding-bottom: 12px !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-toolbar-actions {
+    display: none;
+  }
+}

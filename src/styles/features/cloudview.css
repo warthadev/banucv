@@ -5876,3 +5876,11 @@
     line-height: 1.6;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-menu .cloudview-toolbar-btn {
+    background: var(--global-color-background) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

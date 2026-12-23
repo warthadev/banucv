@@ -440,3 +440,27 @@
 .home-stats {
   max-width: none;
 }
+
+.home-card-text {
+  padding-right: 48px;
+}
+
+@media (min-width: 1024px) {
+  .home-card .social-wrapper {
+    grid-column: 3;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+
+  .home-card .social-wrapper + .home-card-text {
+    grid-column: 3;
+    grid-row: 2;
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1023px) {
+  .home-card-text {
+    padding-right: 40px;
+  }
+}

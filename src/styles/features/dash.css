@@ -1860,3 +1860,11 @@
 .dash-tools-toolbar {
   padding-top: 8px;
 }
+
+.dash-tools-head {
+  margin-bottom: 18px;
+}
+
+.dash-tools-toolbar {
+  padding-top: 14px;
+}

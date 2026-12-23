@@ -6475,3 +6475,10 @@
   .cloudview-selection-bar-actions > *:nth-last-child(6) { animation-delay: 240ms; }
   .cloudview-selection-bar-actions > *:nth-last-child(7) { animation-delay: 280ms; }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar-btn:disabled {
+    display: inline-flex !important;
+    opacity: 0.35 !important;
+  }
+}

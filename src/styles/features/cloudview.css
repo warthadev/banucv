@@ -6153,3 +6153,18 @@
   }
 }
 
+
+.cloudview-toolbar-actions .cloudview-toolbar-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .cloudview-toolbar-label {
+    display: none;
+  }
+}

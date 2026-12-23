@@ -305,14 +305,14 @@ export const FilesPanel: React.FC<{
         {totalSize > 0 && <span className="cloudview-panel-size"><HardDrive size={14} />{formatBytes(totalSize)}</span>}
         <div className="cloudview-toolbar-actions">
           {sourceType === 'telegram' ? (
-            <button className="cloudview-toolbar-btn" onClick={onRefresh}><RefreshCw size={isMobile ? 14 : 15} /></button>
+            <button className="cloudview-toolbar-btn" onClick={onRefresh}><RefreshCw size={isMobile ? 14 : 15} /><span className="cloudview-toolbar-label">Refresh</span></button>
           ) : isPublicView ? (
-            <button className="cloudview-toolbar-btn" onClick={onRefresh} title="Refresh"><RefreshCw size={isMobile ? 14 : 15} /></button>
+            <button className="cloudview-toolbar-btn" onClick={onRefresh} title="Refresh"><RefreshCw size={isMobile ? 14 : 15} /><span className="cloudview-toolbar-label">Refresh</span></button>
           ) : (
-            <button className="cloudview-toolbar-btn" onClick={onCreateFolder} title="Create folder"><FolderPlus size={isMobile ? 14 : 15} /></button>
+            <button className="cloudview-toolbar-btn" onClick={onCreateFolder} title="Create folder"><FolderPlus size={isMobile ? 14 : 15} /><span className="cloudview-toolbar-label">Add folder</span></button>
           )}
           <div className="cloudview-sort-wrap" ref={sortMenuRef}>
-            <button className={`cloudview-toolbar-btn ${showSortMenu ? 'cloudview-toolbar-btn--active' : ''}`} onClick={onToggleSortMenu}><ArrowUpDown size={isMobile ? 14 : 15} /></button>
+            <button className={`cloudview-toolbar-btn ${showSortMenu ? 'cloudview-toolbar-btn--active' : ''}`} onClick={onToggleSortMenu}><ArrowUpDown size={isMobile ? 14 : 15} /><span className="cloudview-toolbar-label">Sort</span></button>
             <AnimatePresence>
               {showSortMenu && (
                 <motion.div className="cloudview-sort-menu global-popover" initial={{ opacity: 0, y: -4, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, scale: 0.95 }}>
@@ -326,7 +326,7 @@ export const FilesPanel: React.FC<{
               )}
             </AnimatePresence>
           </div>
-          <button className="cloudview-toolbar-btn" onClick={onCycleViewMode}><ViewIcon mode={viewMode} size={isMobile ? 14 : 15} /></button>
+          <button className="cloudview-toolbar-btn" onClick={onCycleViewMode}><ViewIcon mode={viewMode} size={isMobile ? 14 : 15} /><span className="cloudview-toolbar-label">View</span></button>
         </div>
       </div>
     );

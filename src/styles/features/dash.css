@@ -1917,3 +1917,7 @@
 .dash-tools-menu nav {
   z-index: 1000;
 }
+
+.dash-tools-menu nav {
+  background-color: var(--global-color-background-alpha) !important;
+}

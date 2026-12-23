@@ -1512,3 +1512,7 @@
 .settings-menu-list {
   z-index: 1000;
 }
+
+.settings-menu-list {
+  background-color: var(--global-color-background-alpha) !important;
+}

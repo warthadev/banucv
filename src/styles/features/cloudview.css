@@ -5918,3 +5918,9 @@
     padding: 8px 16px;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-count {
+    margin-top: auto;
+  }
+}

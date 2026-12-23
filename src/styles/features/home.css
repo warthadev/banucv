@@ -448,14 +448,15 @@
 @media (min-width: 1024px) {
   .home-card .social-wrapper {
     grid-column: 3;
-    grid-row: 1;
+    grid-row: 2;
+    margin-top: 14px;
     margin-bottom: 0;
   }
 
   .home-card .social-wrapper + .home-card-text {
     grid-column: 3;
-    grid-row: 2;
-    margin-top: 12px;
+    grid-row: 1;
+    margin-top: 0;
   }
 }
 

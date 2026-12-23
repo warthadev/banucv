@@ -635,7 +635,6 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
             </div>
           )}
           {visibleTools.map((item) => {
-            const Icon = item.icon;
             return (
               <motion.section
                 key={item.name}
@@ -643,14 +642,9 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
                 className="dash-tool-row"
               >
                 <div className="dash-tool-head">
-                  <div className="dash-tool-icon"><Icon size={26} strokeWidth={1.75} /></div>
                   <h3 className="dash-tool-name">{item.name}</h3>
                 </div>
                 <div className="dash-tool-body">
-
-                    {item.category}
-                  </span>
-
                   <p className="dash-tool-desc">{item.description}</p>
 
                   <button

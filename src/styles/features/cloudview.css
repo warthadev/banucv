@@ -5323,3 +5323,7 @@
     display: none;
   }
 }
+
+.cloudroot-dashboard-btn {
+  display: inline-flex;
+}

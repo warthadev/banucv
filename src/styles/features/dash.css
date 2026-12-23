@@ -1639,3 +1639,24 @@
     cursor: pointer;
   }
 }
+
+@media (max-width: 600px) {
+  .dash-tools-menu {
+    top: 2px;
+  }
+
+  .dash-tools-menu > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--global-color-text-secondary);
+    border-radius: 16px;
+    background: var(--global-color-surface);
+  }
+
+  .dash-tools-menu nav {
+    top: 56px;
+  }
+}

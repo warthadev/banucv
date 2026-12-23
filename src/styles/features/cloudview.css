@@ -5699,3 +5699,9 @@
 .cloudview-back-btn {
   display: none;
 }
+
+@media (min-width: 601px) {
+  .cloudview-back-btn {
+    display: inline-flex;
+  }
+}

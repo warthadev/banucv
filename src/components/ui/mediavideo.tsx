@@ -236,25 +236,6 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     };
   }, [item.url, item.name, item.type, token, needsAuthFetch, isHfSource, srcTick]);
 
-  useEffect(() => {
-    const name = (item.name || item.url).toLowerCase();
-    if (!name.includes('.mkv') || !mediaSrc || !videoRef.current) return;
-    let engine: { destroy: () => void } | null = null;
-    let cancelled = false;
-    void import('playsvideo').then(({ PlaysVideoEngine }) => {
-      if (cancelled || !videoRef.current) return;
-      engine = new PlaysVideoEngine(videoRef.current);
-      const eng = engine as unknown as { loadUrl: (url: string) => void; addEventListener: (type: string, listener: (ev?: { detail?: { message?: string } }) => void) => void };
-      eng.addEventListener('error', (ev?: { detail?: { message?: string } }) => { setError(ev?.detail?.message || 'MKV error'); setCodecIssue(true); });
-      eng.addEventListener('ready', () => { setIsLoading(false); void videoRef.current?.play().catch(() => undefined); });
-      eng.loadUrl(mediaSrc);
-    }).catch(() => setCodecIssue(true));
-    return () => {
-      cancelled = true;
-      engine?.destroy();
-    };
-  }, [item.name, item.url, mediaSrc]);
-
   const itemUrlRef = useRef(item.url);
   useEffect(() => {
     itemUrlRef.current = item.url;
@@ -689,8 +670,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   const sanitizedName = sanitizeText(item.name);
   const sanitizedCaption = sanitizeText(item.caption);
-  const isMkv = (item.name || item.url).toLowerCase().includes('.mkv');
-  const videoUrl = isMkv ? '' : mediaSrc;
+  const videoUrl = mediaSrc;
 
   return (
     <div ref={containerRef} className={`mediavideo-container ${className} ${isFullscreen ? 'is-fullscreen' : ''}`}>
@@ -732,7 +712,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
               <AlertTriangle size={32} />
               <strong>Video can't be displayed</strong>
               <p>
-                {error || "This file's video codec isn't supported by your browser. Download it or watch it in another app."}
+                This file's video codec (e.g. HEVC/H.265 in MKV, or other unsupported codecs) isn't supported by your browser. Download it or watch it in another app.
               </p>
               <div className="mediavideo-codec-actions">
                 {showDownload && (

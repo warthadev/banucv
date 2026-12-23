@@ -1065,18 +1065,6 @@
   dependencies:
     "@types/ms" "*"
 
-"@types/dom-mediacapture-transform@^0.1.11":
-  version "0.1.12"
-  resolved "https://registry.npmjs.org/@types/dom-mediacapture-transform/-/dom-mediacapture-transform-0.1.12.tgz"
-  integrity sha512-d7/QsLRwF864A5mgIM/YrfiglHoYn7zgCcAoJgW404r+2DwnNr7EBbLnCWpmOMgH8y0te73L1AV6H1bmauaWFw==
-  dependencies:
-    "@types/dom-webcodecs" "*"
-
-"@types/dom-webcodecs@*", "@types/dom-webcodecs@0.1.13":
-  version "0.1.13"
-  resolved "https://registry.npmjs.org/@types/dom-webcodecs/-/dom-webcodecs-0.1.13.tgz"
-  integrity sha512-O5hkiFIcjjszPIYyUSyvScyvrBoV3NOEEZx/pMlsu44TKzWNkLVBBxnxJz42in5n3QIolYOcBYFCPZZ0h8SkwQ==
-
 "@types/estree-jsx@^1.0.0":
   version "1.0.5"
   resolved "https://registry.npmjs.org/@types/estree-jsx/-/estree-jsx-1.0.5.tgz"
@@ -1905,11 +1893,6 @@ highlightjs-vue@^1.0.0:
   resolved "https://registry.npmjs.org/highlightjs-vue/-/highlightjs-vue-1.0.0.tgz"
   integrity sha512-PDEfEF102G23vHmPhLyPboFCD+BkMGu+GuJe2d9/eH4FsCwvgBpnc9n0pGE+ffKdph38s6foEZiEjdgHdzp+IA==
 
-hls.js@^1.5.0:
-  version "1.7.5"
-  resolved "https://registry.npmjs.org/hls.js/-/hls.js-1.7.5.tgz"
-  integrity sha512-QeE7+eC4fQ5LoeUbfg86tf6M5Nr9LMPMtRCRN42SsKM7AAKGjNULFFlWfKlNZDtBbFBmwQ8VM/pKIcx7TvNE5g==
-
 html-url-attributes@^3.0.0:
   version "3.0.1"
   resolved "https://registry.npmjs.org/html-url-attributes/-/html-url-attributes-3.0.1.tgz"
@@ -2318,13 +2301,6 @@ media-typer@^2.0.0:
   resolved "https://registry.npmjs.org/media-typer/-/media-typer-2.0.0.tgz"
   integrity sha512-kOy3OxT2HH39N70UnKgu4NWDZjLOz8W/mfyvniHjRH/DrL3f2pOfvWQ4p60offbbtDAnXWp0v9LfMIqMec269Q==
 
-"mediabunny@github:kzahel/mediabunny#integration":
-  version "1.38.1"
-  resolved "git+ssh://git@github.com/kzahel/mediabunny.git#cd3cd2beb9c122dfa6fa89edbd7a73f2fa9df7a0"
-  dependencies:
-    "@types/dom-mediacapture-transform" "^0.1.11"
-    "@types/dom-webcodecs" "0.1.13"
-
 micromark-core-commonmark@^2.0.0:
   version "2.0.3"
   resolved "https://registry.npmjs.org/micromark-core-commonmark/-/micromark-core-commonmark-2.0.3.tgz"
@@ -2685,14 +2661,6 @@ picocolors@^1.1.1:
   version "4.0.4"
   resolved "https://registry.npmjs.org/picomatch/-/picomatch-4.0.4.tgz"
   integrity sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A==
-
-playsvideo@^0.4.7:
-  version "0.4.7"
-  resolved "https://registry.npmjs.org/playsvideo/-/playsvideo-0.4.7.tgz"
-  integrity sha512-cKkSNPC39KVavvUOaOurubBx+ce/+uRHh3dG2xm9FxZOdOe72TkJFIpJddn6hu8EpD5sapGbN3+d0+Ygx3dPQA==
-  dependencies:
-    hls.js "^1.5.0"
-    mediabunny "github:kzahel/mediabunny#integration"
 
 postcss@^8.5.14:
   version "8.5.14"

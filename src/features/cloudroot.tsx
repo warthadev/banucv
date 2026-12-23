@@ -107,25 +107,6 @@ const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) =
     toast.success(`Hugging Face "${username}" connected successfully`);
   }, [addSource, syncSourcesFromFirestore, sources]);
 
-  const handleRefreshAll = useCallback(async () => {
-    setRefreshing(true);
-    try {
-      for (const source of sources) {
-        if (source.type === 'telegram' && source.sessionString) {
-          try {
-            await fetch(`${getActiveBase()}/telegram/validate_session`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ session_string: source.sessionString }),
-            });
-          } catch {
-            void 0;
-          }
-        }
-      }
-    } finally {
-      setRefreshing(false);
-    }
   }, [sources]);
 
   const getSourceStatusText = useCallback((source: CloudSource): string => {

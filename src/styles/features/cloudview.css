@@ -225,7 +225,7 @@
 
 .cloudview-tree-item {
   --row-accent: var(--global-color-accent);
-  --row-glow: 9%;
+  --row-glow: 0%;
   width: 100%;
   display: flex;
   align-items: center;
@@ -249,8 +249,8 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.cloudview-tree-item:hover { --row-glow: 17%; }
-.cloudview-tree-item--active { --row-glow: 24%; }
+.cloudview-tree-item:hover { --row-glow: 6%; }
+.cloudview-tree-item--active { --row-glow: 10%; }
 .cloudview-tree-item.cloudview-item--selected {
   border-color: var(--global-color-border) !important;
   box-shadow: none;
@@ -1094,7 +1094,7 @@
   border: none;
   border-bottom: 1px solid var(--global-color-border);
   border-radius: 0;
-  background: color-mix(in srgb, var(--row-accent) 12%, transparent);
+  background: transparent;
   transition: background var(--global-motion-fast);
   -webkit-touch-callout: none;
   -webkit-user-select: none;
@@ -1103,11 +1103,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 .cloudview-frow:hover {
-  background: color-mix(in srgb, var(--row-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--row-accent) 6%, transparent);
 }
 .cloudview-frow:focus-visible { outline: 2px solid var(--global-color-accent); outline-offset: -2px; }
 .cloudview-frow--active {
-  background: color-mix(in srgb, var(--row-accent) 28%, transparent);
+  background: color-mix(in srgb, var(--row-accent) 10%, transparent);
 }
 .cloudview-frow.cloudview-item--selected {
   border-color: var(--global-color-border) !important;
@@ -1119,7 +1119,7 @@
 .cloudview-frow-icon {
   width: 46px;
   height: 46px;
-  border-radius: 30%;;
+  border-radius: var(--global-radius-medium);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -1183,7 +1183,7 @@
 .cloudview-frow--wide {
   grid-template-columns: minmax(0, 1fr) 110px 76px;
   padding: 8px 16px;
-  background: color-mix(in srgb, var(--row-accent) 10%, transparent);
+  background: transparent;
 }
 .cloudview-frow--wide.cloudview-frow--date { grid-template-columns: minmax(0, 1fr) 120px 110px 76px; }
 .cloudview-frow--wide .cloudview-frow-icon { width: 34px; height: 34px; }

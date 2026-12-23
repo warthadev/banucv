@@ -6353,3 +6353,11 @@
     align-items: center !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar-cancel {
+    background: var(--global-color-surface) !important;
+    color: var(--global-color-text) !important;
+    border: 1px solid var(--global-color-border) !important;
+  }
+}

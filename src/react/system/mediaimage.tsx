@@ -2,6 +2,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Pause, Play, Timer, Maximize, Info, Download, LoaderCircle } from 'lucide-react';
+import { downloadMediaWithName } from './mediavideomodalutils';
 
 const COMPRESS_MAX_SIZE = 1440;
 const COMPRESS_QUALITY = 0.85;
@@ -365,15 +366,7 @@ const MediaImage: React.FC<MediaImageProps> = ({
     if (!currentItem?.url || downloading) return;
     setDownloading(true);
     try {
-      const blob = await fetchAsBlob(currentItem.url, currentItem.token);
-      const objectUrl = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = objectUrl;
-      anchor.download = sanitizeText(currentItem.name) || 'download';
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      await downloadMediaWithName({ name: currentItem.name, url: currentItem.url }, currentItem.token);
     } catch (err) {
       console.error('Download failed:', err);
     } finally {

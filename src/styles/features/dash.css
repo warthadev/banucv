@@ -1831,3 +1831,16 @@
   text-transform: uppercase;
   color: var(--global-color-text-secondary);
 }
+
+.dash-tools-toolbar {
+  padding-top: 28px;
+  padding-bottom: 20px;
+}
+
+.dash-tools-filters {
+  margin-bottom: 36px;
+}
+
+.dash-tools-count {
+  margin-bottom: 20px;
+}

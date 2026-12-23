@@ -6222,5 +6222,5 @@
 .cloudview-file-poster-card,
 .cloudview-file-thumb-card,
 .cloudview-grid-card {
-  border: 1px solid var(--global-color-border) !important;
+  border: 2px solid var(--global-color-border) !important;
 }

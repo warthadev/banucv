@@ -244,8 +244,8 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     void import('playsvideo').then(({ PlaysVideoEngine }) => {
       if (cancelled || !videoRef.current) return;
       engine = new PlaysVideoEngine(videoRef.current);
-      const eng = engine as unknown as { loadUrl: (url: string) => void; addEventListener: (type: string, listener: () => void) => void };
-      eng.addEventListener('error', () => setCodecIssue(true));
+      const eng = engine as unknown as { loadUrl: (url: string) => void; addEventListener: (type: string, listener: (ev?: { detail?: { message?: string } }) => void) => void };
+      eng.addEventListener('error', (ev?: { detail?: { message?: string } }) => { setError(ev?.detail?.message || 'MKV error'); setCodecIssue(true); });
       eng.addEventListener('ready', () => { setIsLoading(false); void videoRef.current?.play().catch(() => undefined); });
       eng.loadUrl(mediaSrc);
     }).catch(() => setCodecIssue(true));
@@ -732,7 +732,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
               <AlertTriangle size={32} />
               <strong>Video can't be displayed</strong>
               <p>
-                This file's video codec (e.g. HEVC/H.265 in MKV, or other unsupported codecs) isn't supported by your browser. Download it or watch it in another app.
+                {error || "This file's video codec isn't supported by your browser. Download it or watch it in another app."}
               </p>
               <div className="mediavideo-codec-actions">
                 {showDownload && (

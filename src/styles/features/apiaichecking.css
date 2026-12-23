@@ -395,3 +395,17 @@
 .aic-card-head {
   margin-bottom: 0;
 }
+
+.aic-controls,
+.aic-actions {
+  width: 100%;
+}
+
+.aic-grid {
+  align-items: start;
+  gap: 12px;
+}
+
+.aic-card {
+  padding: 16px 18px;
+}

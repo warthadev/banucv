@@ -23,7 +23,7 @@ const StickyBar: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const bar = barRef.current;
     if (!slot || !bar) return;
     const r = slot.getBoundingClientRect();
-    if (window.innerWidth <= 600) { bar.style.top = 'auto'; bar.style.bottom = '16px'; bar.style.left = 'auto'; bar.style.right = '16px'; bar.style.width = 'auto'; bar.style.transform = 'none'; } else { bar.style.bottom = 'auto'; bar.style.right = 'auto'; bar.style.top = `${Math.max(Math.round(r.top), 0)}px`; bar.style.transform = `translate(${offset.x}px, ${offset.y}px)`; bar.style.left = `${Math.round(r.left)}px`; bar.style.width = `${Math.round(r.width)}px`; }
+    if (window.innerWidth <= 600) { bar.style.top = 'auto'; bar.style.bottom = '16px'; bar.style.left = 'auto'; bar.style.right = '16px'; bar.style.width = '44px'; bar.style.transform = 'none'; } else { bar.style.bottom = 'auto'; bar.style.right = 'auto'; bar.style.top = `${Math.max(Math.round(r.top), 0)}px`; bar.style.transform = `translate(${offset.x}px, ${offset.y}px)`; bar.style.left = `${Math.round(r.left)}px`; bar.style.width = `${Math.round(r.width)}px`; }
     bar.style.visibility = 'visible';
     const h = bar.offsetHeight;
     setHeight((prev) => (prev === h ? prev : h));

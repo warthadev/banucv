@@ -6404,3 +6404,9 @@
     height: 44px !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar-count {
+    display: none !important;
+  }
+}

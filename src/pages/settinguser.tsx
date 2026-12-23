@@ -716,10 +716,10 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
 
           <div className="su-input-group">
             <label className="su-input-label" htmlFor="setting-kaggle-token">KAGGLE API TOKEN</label>
-            <div className="su-list-item setting-agent-key-control">
+            <div className="su-input-wrapper settings-token-input-wrapper">
               <input
                 id="setting-kaggle-token"
-                className="setting-agent-input setting-agent-key-input"
+                className="setting-agent-input setting-sensitive-input"
                 type={showKaggleToken ? "text" : "password"}
                 name="kaggle-api-token"
                 value={kaggleApiToken}
@@ -731,7 +731,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
                 disabled={kaggleSaving || kaggleLoading || !authReady}
               />
               <button
-                className="setting-agent-reveal-btn global-icon-button"
+                className="setting-eye-btn setting-agent-reveal-btn global-icon-button"
                 type="button"
                 onClick={() => setShowKaggleToken((visible) => !visible)}
                 aria-label={showKaggleToken ? "Hide Kaggle API token" : "Reveal Kaggle API token"}
@@ -740,7 +740,21 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
               >
                 {showKaggleToken ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
               </button>
+              <button
+                type="button"
+                className="su-copy-btn setting-agent-copy-btn settings-token-copy-button global-icon-button"
+                onClick={() => void copyToken("kaggle", kaggleApiToken)}
+                aria-label={copyFeedback.kaggle === "copied" ? "Kaggle token copied to clipboard" : "Copy Kaggle API token"}
+                disabled={!kaggleApiToken}
+              >
+                {copyFeedback.kaggle === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+              </button>
             </div>
+            {copyFeedback.kaggle && (
+              <span className="setting-agent-copy-feedback" role={copyFeedback.kaggle === "error" ? "alert" : "status"} aria-live={copyFeedback.kaggle === "error" ? "assertive" : "polite"}>
+                {copyFeedback.kaggle === "copied" ? "Copied to clipboard" : "Could not copy token"}
+              </span>
+            )}
           </div>
 
           {kaggleError && <p className="setting-agent-error global-inline-row global-inline-row--gap-8" role="alert"><AlertCircle size={16} />{kaggleError}</p>}

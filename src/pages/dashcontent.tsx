@@ -537,9 +537,8 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
         className="dash-tech global-section global-section--spaced"
         variants={itemVariants}
       >
-        <header className="dash-projects-header">
+        <header className="home-section-head">
           <motion.h2
-            className="dash-projects-title"
             variants={titleVariants}
           >
             My Profile
@@ -585,7 +584,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
             My Project
           </motion.h2>
           <motion.p
-            className="dash-projects-subtitle"
+            
             variants={subtitleVariants}
           >
             A collection of tools and modules built as part of the journey,
@@ -593,31 +592,30 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
             clarity.
           </motion.p>
         </header>
-        <div className="dash-content-sections global-responsive-grid">
+        <div className="home-grid">
           {projectItems.map((item) => {
             const Icon = item.icon;
             return (
               <motion.section
                 key={item.name}
                 variants={itemVariants}
-                className="dash-content-section global-card global-card--glass global-card--padded"
+                className="home-card"
               >
-                <div className="dash-content-section-icon">
-                  <Icon size={32} strokeWidth={1.75} />
+                <div className="card-header">
+                  <div className="card-icon-wrapper"><Icon size={20} strokeWidth={1.75} /></div>
+                  <h3 className="home-card-title">{item.name}</h3>
                 </div>
-
-                <div className="dash-content-section-body">
-                  <h3 className="dash-content-title">{item.name}</h3>
+                <div className="dash-tool-body">
 
                   <span className="dash-content-category">
                     {item.category}
                   </span>
 
-                  <p className="dash-content-desc">{item.description}</p>
+                  <p className="home-card-text">{item.description}</p>
 
                   <button
                     type="button"
-                    className="dash-content-btn"
+                    className="home-cta dash-tool-open"
                     onClick={() => navigate(item.path)}
                     aria-label={`Open ${item.name}`}
                   >

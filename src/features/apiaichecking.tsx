@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Variants } from "framer-motion";
 import { heroVariants } from "@animations/home";
-import { AlertCircle, Loader2, Copy, Check, Terminal, X } from "lucide-react";
+import { AlertCircle, Loader2, Copy, Check, Terminal } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { getAuth } from "@lib/firebase";
 import { AI_AGENT_API_BASE } from "@lib/api";

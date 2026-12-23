@@ -304,3 +304,11 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+.aic-fetch-btn,
+.aic-copy-btn,
+.aic-close-btn {
+  height: 48px;
+  min-height: 48px;
+  box-sizing: border-box;
+}

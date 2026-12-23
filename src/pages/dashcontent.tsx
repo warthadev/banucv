@@ -583,10 +583,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
           >
             My Project
           </motion.h2>
-          <motion.p
-            
-            variants={subtitleVariants}
-          >
+          <motion.p className="dash-tools-subtitle" variants={subtitleVariants}>
             A collection of tools and modules built as part of the journey,
             each one solving a real problem with a focus on utility and
             clarity.

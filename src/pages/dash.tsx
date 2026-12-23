@@ -19,9 +19,9 @@ const ALL_THEME_MODES: ThemeMode[] = [
   "dracula",
 ];
 
-const Dash: React.FC = () => {
+const Dash: React.FC<{ mode?: "tools" | "support" }> = ({ mode = "tools" }) => {
   const currentYear = new Date().getFullYear();
-  const mode = useSelector((state: RootState) => state.theme.mode);
+  const themeMode = useSelector((state: RootState) => state.theme.mode);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -43,11 +43,11 @@ const Dash: React.FC = () => {
       root.classList.remove(...ALL_THEME_MODES);
 
       let appliedTheme: string;
-      if (mode === "auto") {
+      if (themeMode === "auto") {
         const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         appliedTheme = isDark ? "dark" : "light";
       } else {
-        appliedTheme = mode;
+        appliedTheme = themeMode;
       }
       root.classList.add(appliedTheme);
 
@@ -57,24 +57,32 @@ const Dash: React.FC = () => {
         metaThemeColor.setAttribute("content", "#ffffff");
       }
     };
-  }, [mode]);
+  }, [themeMode]);
 
   return (
     <div className="home-container home-container--dash global-page">
-      <img
-        className="dash-framescroll-fallback"
-        src="/image/motion/frame_0001.webp"
-        alt=""
-        aria-hidden="true"
-      />
-      <FrameScroll
-        basePath="/image/motion"
-        onLoaded={() => setReady(true)}
-      >
+      {mode === "support" ? (
+        <>
+          <img
+            className="dash-framescroll-fallback"
+            src="/image/motion/frame_0001.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <FrameScroll
+            basePath="/image/motion"
+            onLoaded={() => setReady(true)}
+          >
+            <main className="home-hero">
+              <DashContent ready={ready} mode="support" />
+            </main>
+          </FrameScroll>
+        </>
+      ) : (
         <main className="home-hero">
-          <DashContent ready={ready} />
+          <DashContent ready mode="tools" />
         </main>
-      </FrameScroll>
+      )}
 
       <footer className="home-footer" style={{ position: "relative", zIndex: 1 }}>
         <p>© {currentYear} WarthaDev • Engineering with Passion</p>

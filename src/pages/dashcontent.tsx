@@ -27,6 +27,7 @@ import { GithubIcon } from "@ui/icon";
 
 interface DashContentProps {
   ready?: boolean;
+  mode?: "tools" | "support";
 }
 
 interface ProjectItem {
@@ -474,7 +475,7 @@ const subtitleVariants: Variants = {
   },
 };
 
-const DashContent: React.FC<DashContentProps> = ({ ready = false }) => {
+const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools" }) => {
   const navigate = useNavigate();
 
   const animationState = ready ? "visible" : "hidden";
@@ -486,6 +487,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false }) => {
       initial="hidden"
       animate={animationState}
     >
+      {mode === "support" && (<>
       <motion.section
         className="dash-ecosystem global-section global-section--spaced"
         variants={itemVariants}
@@ -568,7 +570,9 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false }) => {
           </motion.section>
         </div>
       </motion.section>
+      </>)}
 
+      {mode === "tools" && (
       <motion.section
         className="dash-projects global-section global-section--spaced"
         variants={itemVariants}
@@ -625,7 +629,9 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false }) => {
           })}
         </div>
       </motion.section>
+      )}
 
+      {mode === "support" && (<>
       <motion.section
         className="dash-tech global-section global-section--spaced"
         variants={itemVariants}
@@ -735,6 +741,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false }) => {
           ))}
         </div>
       </motion.section>
+      </>)}
     </motion.div>
   );
 };

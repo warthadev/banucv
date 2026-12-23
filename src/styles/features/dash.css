@@ -1743,3 +1743,11 @@
   margin-right: auto !important;
   text-align: left !important;
 }
+
+.dash-tools .dash-tool-row .dash-tool-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--global-color-text-secondary);
+}

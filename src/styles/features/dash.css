@@ -1727,3 +1727,9 @@
 .dash-tool-name {
   text-align: left;
 }
+
+.dash-tool-row {
+  border: 1px solid var(--global-color-text-secondary);
+  border-radius: 16px;
+  padding: 24px;
+}

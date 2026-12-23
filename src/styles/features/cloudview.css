@@ -6425,3 +6425,10 @@
     gap: 8px !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

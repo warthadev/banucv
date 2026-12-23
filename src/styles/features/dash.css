@@ -1660,3 +1660,20 @@
     top: 56px;
   }
 }
+
+@media (max-width: 600px) {
+  .dash-tools-menu {
+    top: 0;
+    right: 0;
+  }
+
+  .dash-tools-menu > button {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .dash-tools-title {
+    padding-right: 60px;
+  }
+}

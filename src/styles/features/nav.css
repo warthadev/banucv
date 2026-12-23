@@ -327,3 +327,7 @@
   min-width: 0;
   border-radius: var(--global-radius-pill);
 }
+
+.nav-header--dashboard {
+  background: linear-gradient(to bottom, var(--global-color-background) 78%, transparent) !important;
+}

@@ -874,3 +874,8 @@
     margin-top: 18px;
   }
 }
+
+.dash-tool-category {
+  color: var(--global-color-text);
+  border-color: var(--global-color-text-secondary);
+}

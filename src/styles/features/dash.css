@@ -1021,3 +1021,12 @@
 .home-container--dash:not(.home-container--support) .home-hero {
   padding-top: clamp(36px, 6vw, 64px);
 }
+
+.dash-tools-head {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dash-tools-subtitle {
+  margin-inline: auto;
+}

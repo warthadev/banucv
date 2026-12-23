@@ -5995,3 +5995,9 @@
     display: block !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-sort-wrap > .cloudview-toolbar-btn {
+    display: none !important;
+  }
+}

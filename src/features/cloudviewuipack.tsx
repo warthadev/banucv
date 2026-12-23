@@ -300,7 +300,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             ) : sourceType === 'telegram' ? (
               <button className="cloudview-toolbar-btn" onClick={fetchDialogs} style={{ order: 7 }}><RefreshCw size={24} /><span>Refresh</span></button>
             ) : null}
-            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ order: 2 }}><Search size={24} /><span>Search</span></button>}
+            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ order: 2 }}><Search size={24} /><span>Search repository</span></button>}
             {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ order: 6 }}><LogOut size={24} /><span>Logout</span></button>}
             </motion.div></>}</AnimatePresence>
           </div>

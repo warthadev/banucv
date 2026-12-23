@@ -248,3 +248,16 @@
   line-height: 1.65;
   color: var(--global-color-text-secondary);
 }
+
+.aic-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--global-color-text-secondary);
+  text-align: left;
+}
+
+.aic-method-chip {
+  border-radius: 16px;
+}

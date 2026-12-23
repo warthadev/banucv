@@ -174,7 +174,6 @@ const AICheck: React.FC = () => {
                 {currentModels.map((model) => (
                   <motion.div key={model.name} variants={listItemVariants} className="aic-card">
                     <div className="aic-card-head">
-                      <div className="aic-card-icon"><Cpu size={20} /></div>
                       <h3 className="aic-card-title">{model.name?.replace('models/', '') || ''}</h3>
                     </div>
                     <p className="aic-card-text aic-model-desc">{model.description}</p>

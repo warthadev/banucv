@@ -1,7 +1,7 @@
 // src/pages/setting.tsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import SettingAudio from './settingaudio';
 import SettingMemory from './settingmemory';
 import SettingVisual from './settingvisual';
@@ -10,6 +10,7 @@ import SettingUser from './settinguser';
 const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
   const [isProfileLoading, setIsProfileLoading] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
   const isSettingsLoading = isProfileLoading;
 
   return (
@@ -20,14 +21,18 @@ const SettingsPage: React.FC = () => {
             <h1 className="header-title"><span>Control Center</span></h1>
             <p className="header-subtitle"><span>Personalize your experience</span></p>
           </div>
-          <button
-            className="back-button-right"
-            onClick={() => navigate(-1)}
-            type="button"
-            aria-label="Go back"
-          >
-            <ArrowLeft size={20} />
-          </button>
+          <div className="settings-menu">
+            <button className="settings-menu-btn" type="button" aria-label="Menu" onClick={() => setMenuOpen((open) => !open)}>
+              {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+            {menuOpen && (
+              <div className="settings-menu-list">
+                <button type="button" onClick={() => navigate("/")}>Home</button>
+                <button type="button" onClick={() => navigate("/dashboard")}>Dashboard</button>
+                <button type="button" onClick={() => navigate("/donation")}>Support</button>
+              </div>
+            )}
+          </div>
         </header>
 
         {isSettingsLoading && (

@@ -2,11 +2,12 @@
 import type { Variants } from "framer-motion";
 
 export const heroVariants: Variants = {
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 32, filter: "blur(6px)" },
   animate: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1], staggerChildren: 0.06 },
+    filter: "blur(0px)",
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.08 },
   },
 };
 
@@ -14,20 +15,21 @@ export const gridVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.06, delayChildren: 0.12 },
+    transition: { staggerChildren: 0.07, delayChildren: 0.1 },
   },
 };
 
 export const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 28, filter: "blur(4px)" },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] },
+    filter: "blur(0px)",
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 export const socialIconVariants: Variants = {
-  hover: { scale: 1.08, transition: { duration: 0.12, ease: [0.4, 0, 0.2, 1] } },
-  tap: { scale: 0.96, transition: { duration: 0.12, ease: [0.4, 0, 0.2, 1] } },
+  hover: { scale: 1.12, y: -2, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } },
+  tap: { scale: 0.94, transition: { duration: 0.12, ease: [0.4, 0, 0.2, 1] } },
 };

@@ -3,7 +3,7 @@ import React, { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Plus, LogOut, ChevronRight, Inbox, AlertTriangle, Cloud, LayoutDashboard
+  Plus, LogOut, ChevronRight, Inbox, AlertTriangle, LayoutDashboard
 } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import {
@@ -145,7 +145,6 @@ const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) =
 
   const barTitle = (
     <>
-      <span className="cloudroot-bar-logo"><Cloud size={16} /></span>
       <span>Cloud Manager</span>
     </>
   );

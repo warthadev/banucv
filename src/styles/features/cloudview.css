@@ -5390,3 +5390,39 @@
   background: rgba(255, 255, 255, 0.08);
   color: var(--global-color-text);
 }
+
+.cva-modal {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  overflow: visible;
+}
+
+.cva-btn {
+  height: 48px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dark .cva-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--global-color-text);
+}
+
+.cva-country-dropdown {
+  z-index: 1000;
+  max-height: 240px;
+  border-radius: 16px;
+  box-shadow: var(--global-shadow-popover);
+}
+
+.cva-country-list {
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.cloudroot-bar-title {
+  white-space: nowrap;
+  overflow: visible;
+}

@@ -520,3 +520,13 @@
     padding-inline: 40px;
   }
 }
+
+.home-actions {
+  width: 100%;
+}
+
+.home-actions .home-cta {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+}

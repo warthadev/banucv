@@ -6142,3 +6142,15 @@
     height: 14px !important;
   }
 }
+
+@media (min-width: 601px) {
+  .cloudview-titlebar {
+    padding-bottom: 6px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .cloudview-panel-toolbar {
+    padding-top: 6px !important;
+    margin-top: 0 !important;
+  }
+}

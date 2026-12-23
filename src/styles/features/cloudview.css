@@ -5738,3 +5738,23 @@
     z-index: 1000;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-breadcrumb,
+  .cloudview-bc-item,
+  .cloudview-frow-name {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .cloudview-bc-current {
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.05;
+  }
+
+  .cloudview-frow-chip,
+  .cloudview-frow-date {
+    font-size: 12px;
+  }
+}

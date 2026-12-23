@@ -5559,3 +5559,10 @@
 .cloudroot-modal button {
   border-radius: 16px !important;
 }
+
+.cva-modal input:focus,
+.cva-modal textarea:focus,
+.cva-input-wrap:focus-within {
+  outline: none;
+  box-shadow: none;
+}

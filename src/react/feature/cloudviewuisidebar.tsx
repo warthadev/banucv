@@ -131,40 +131,31 @@ export const Breadcrumb: React.FC<{
         </>
       )}
 
-      {isHf && (
+      {isHf && repoName && (
         <>
           {renderSeparator()}
-          {renderItem('Repositories', <Folder size={14} style={{ flexShrink: 0 }} />, onBackToRepos || onRoot, !repoName && !file)}
-
-          {repoName && (
-            <>
-              {renderSeparator()}
-              {renderItem(
-                repoName,
-                <Folder size={14} style={{ flexShrink: 0 }} />,
-                onBackToRepoRoot || onRoot,
-                !file && pathParts.length === 0
-              )}
-
-              {pathParts.map((folder, index) => {
-                const isLast = index === pathParts.length - 1;
-                const fullPath = pathParts.slice(0, index + 1).join('/');
-                const isCurrent = isLast && !file;
-
-                return (
-                  <React.Fragment key={index}>
-                    {renderSeparator()}
-                    {renderItem(
-                      folder,
-                      <Folder size={14} style={{ flexShrink: 0 }} />,
-                      isCurrent ? undefined : (() => onNavigateToPath?.(fullPath)),
-                      isCurrent
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </>
+          {renderItem(
+            repoName,
+            <Folder size={14} style={{ flexShrink: 0 }} />,
+            onBackToRepoRoot || onRoot,
+            !file && pathParts.length === 0
           )}
+          {pathParts.map((folder, index) => {
+            const isLast = index === pathParts.length - 1;
+            const fullPath = pathParts.slice(0, index + 1).join('/');
+            const isCurrent = isLast && !file;
+            return (
+              <React.Fragment key={index}>
+                {renderSeparator()}
+                {renderItem(
+                  folder,
+                  <Folder size={14} style={{ flexShrink: 0 }} />,
+                  isCurrent ? undefined : (() => onNavigateToPath?.(fullPath)),
+                  isCurrent
+                )}
+              </React.Fragment>
+            );
+          })}
         </>
       )}
 

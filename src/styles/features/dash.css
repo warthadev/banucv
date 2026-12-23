@@ -1938,3 +1938,12 @@
     display: none;
   }
 }
+
+.dash-tool-row,
+.dash-tool-row:hover,
+.dash-tool-row:active,
+.dash-tool-row:focus,
+.dash-tool-row:focus-within {
+  border: none !important;
+  outline: none !important;
+}

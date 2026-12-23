@@ -6079,3 +6079,17 @@
     box-shadow: none !important;
   }
 }
+
+@media (min-width: 601px) {
+  .cloudview-breadcrumb .lucide,
+  .cloudview-titlebar .lucide,
+  .cloudview-toolbar-btn .lucide {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .cloudview-frow-icon .lucide {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}

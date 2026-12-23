@@ -5426,3 +5426,18 @@
   white-space: nowrap;
   overflow: visible;
 }
+
+.dark .cva-tab.active {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--global-color-text);
+}
+
+.cva-country-dropdown {
+  width: min(320px, calc(100vw - 48px));
+  max-height: 220px;
+}
+
+.cva-country-list {
+  max-height: 150px;
+}

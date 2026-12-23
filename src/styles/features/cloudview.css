@@ -5600,3 +5600,29 @@
     border-radius: 16px;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-header {
+    gap: 12px;
+  }
+
+  .cloudview-mobile-header-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .cloudview-mobile-title {
+    font-size: clamp(24px, 7vw, 34px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cloudview-mobile-header button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid var(--global-color-text-secondary);
+    border-radius: 16px;
+  }
+}

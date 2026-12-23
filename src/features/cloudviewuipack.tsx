@@ -273,7 +273,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             <div style={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 0, overflow: 'hidden' }}>{renderBreadcrumb(true)}</div>
           </div>
           <div className="cloudview-mobile-header-right" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, position: 'relative' }}>
-            <button className="cloudview-toolbar-btn" type="button" aria-label="Back" onClick={handleBackToRoot}><ChevronLeft size={24} /></button>
+            <button className="cloudview-toolbar-btn" type="button" aria-label="Back" onClick={() => { if (currentPath && onGoBack) onGoBack(); else if (hfSelectedRepo && onBackToRepos) onBackToRepos(); else if (selectedChat) handleBackToChats(); else handleBackToRoot(); }}><ChevronLeft size={24} /></button>
             <button className="cloudview-toolbar-btn" type="button" aria-label="Menu" onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}</button>
             {mobileMenuOpen && <div className="cloudview-mobile-menu">
             <span className="cloudview-mobile-count" style={{ fontSize: 'var(--global-text-small)', color: 'var(--global-color-text-muted)', whiteSpace: 'nowrap' }}>

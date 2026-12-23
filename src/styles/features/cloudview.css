@@ -6110,3 +6110,18 @@
   overflow: visible !important;
   text-overflow: clip !important;
 }
+
+.cloudview-breadcrumb .cloudview-bc-item {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: max-content !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.cloudview-titlebar,
+.cloudview-header {
+  background: transparent !important;
+  border-radius: 0 !important;
+}

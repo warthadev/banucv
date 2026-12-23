@@ -28,7 +28,7 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="nav-header">
+    <header className={`nav-header${location.pathname === "/dashboard" ? " nav-header--hide-mobile" : ""}`}>
       <div className="nav-container-main">
         <Link to="/dashboard" className="nav-logo">
           <span>WARTHA SENSEI</span>

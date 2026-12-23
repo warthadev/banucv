@@ -336,3 +336,9 @@
   background: var(--global-color-background) !important;
   padding-bottom: 12px;
 }
+
+@media (max-width: 600px) {
+  .nav-header--hide-mobile {
+    display: none;
+  }
+}

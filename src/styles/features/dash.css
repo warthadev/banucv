@@ -7,7 +7,7 @@
   background: transparent;
 }
 
-.home-container--dash::before {
+.home-container--support::before {
   content: "";
   position: fixed;
   top: 0;

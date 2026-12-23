@@ -61,7 +61,7 @@ const Dash: React.FC<{ mode?: "tools" | "support" }> = ({ mode = "tools" }) => {
   }, [themeMode, mode]);
 
   return (
-    <div className="home-container home-container--dash global-page">
+    <div className={`home-container home-container--dash global-page${mode === "support" ? " home-container--support" : ""}`}>
       {mode === "support" ? (
         <>
           <img

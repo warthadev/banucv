@@ -6270,3 +6270,9 @@
 .cloudview-poster-info {
   background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--global-color-surface) 55%, transparent) 55%, var(--global-color-surface) 100%) !important;
 }
+
+.cloudview-thumb-info,
+.cloudview-poster-info {
+  margin-top: 0 !important;
+  padding-top: 12px !important;
+}

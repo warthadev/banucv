@@ -296,11 +296,11 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             </span>
             <button className="cloudview-toolbar-btn" onClick={handleBackToRoot} title="Home" style={{ order: 1 }}><Home size={24} /><span>Home</span></button>
             {sourceType === 'hf_dataset' && !isPublicView && !isInsideRepo ? (
-              <button className="cloudview-toolbar-btn" onClick={onAddRepo} title="Add repository" style={{ order: 3 }}><Plus size={24} /><span>Add repository</span></button>
+              <button className="cloudview-toolbar-btn" onClick={onAddRepo} title="Add repository" style={{ order: 2 }}><Plus size={24} /><span>Add repository</span></button>
             ) : sourceType === 'telegram' ? (
-              <button className="cloudview-toolbar-btn" onClick={fetchDialogs} style={{ order: 3 }}><RefreshCw size={24} /><span>Refresh</span></button>
+              <button className="cloudview-toolbar-btn" onClick={fetchDialogs} style={{ order: 2 }}><RefreshCw size={24} /><span>Refresh</span></button>
             ) : null}
-            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ order: 2 }}><Search size={24} /><span>Search repository</span></button>}
+            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ order: 3 }}><Search size={24} /><span>Search repository</span></button>}
             {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ order: 7 }}><LogOut size={24} /><span>Logout</span></button>}
             </motion.div></>}</AnimatePresence>
           </div>

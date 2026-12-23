@@ -6244,3 +6244,16 @@
 .cloudview-grid-card-body {
   background: linear-gradient(180deg, var(--global-color-surface), var(--global-color-background)) !important;
 }
+
+.cloudview-poster-info,
+.cloudview-thumb-info,
+.cloudview-grid-card-body {
+  background: var(--global-color-surface) !important;
+}
+
+.cloudview-thumb-fallback {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+}

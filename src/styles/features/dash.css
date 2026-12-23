@@ -1082,3 +1082,8 @@
   padding: 32px var(--global-layout-gutter);
   text-align: center;
 }
+
+.home-container--dash,
+.home-container--dash * {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

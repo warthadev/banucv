@@ -5448,3 +5448,23 @@
 .cloudroot-modal * {
   border-radius: 16px;
 }
+
+.cva-modal,
+.github-modal.cva-modal,
+.cva-auto-container,
+.cva-phone-input-wrapper,
+.cva-country-selector {
+  overflow: visible !important;
+}
+
+.cva-country-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  max-height: 200px;
+}
+
+.cva-country-list {
+  max-height: 140px;
+  overflow-y: auto;
+}

@@ -6181,3 +6181,12 @@
     border: none !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-frow,
+  .cloudview-chats-list li,
+  .cloudview-repo-row {
+    border-bottom: none !important;
+    border-top: none !important;
+  }
+}

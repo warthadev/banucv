@@ -1852,3 +1852,11 @@
 .dash-tools-toolbar {
   padding-bottom: 8px;
 }
+
+.dash-tools-head {
+  margin-bottom: 8px;
+}
+
+.dash-tools-toolbar {
+  padding-top: 8px;
+}

@@ -6252,3 +6252,7 @@
 .cloudview-thumb-info {
   background: linear-gradient(180deg, transparent 0%, var(--global-color-surface) 32%) !important;
 }
+
+.cloudview-grid-card-body {
+  background: transparent !important;
+}

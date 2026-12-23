@@ -35,7 +35,7 @@
 }
 
 .barcode-title {
-  font-size: var(--global-font-size-1-5rem);
+  font-size: var(--global-text-xlarge);
   font-weight: 800;
   color: var(--global-color-text);
   margin: 0;
@@ -44,7 +44,7 @@
 .barcode-display {
   background: white;
   padding: 15px;
-  border-radius: var(--global-radius-medium);
+  border-radius: var(--global-radius-medium);;
   width: fit-content;
   display: flex;
   justify-content: center;
@@ -57,7 +57,7 @@
   gap: 8px;
   background: var(--global-color-background);
   padding: 5px;
-  border-radius: var(--global-radius-medium);
+  border-radius: var(--global-radius-medium);;
   border: 1px solid var(--global-color-border);
   width: 100%;
 }
@@ -68,21 +68,21 @@
   border: none;
   background: transparent;
   color: var(--global-color-text-secondary);
-  font-size: var(--global-font-size-0-8rem);
+  font-size: var(--global-text-medium);
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border-radius: var(--global-radius-small);
+  border-radius: var(--global-radius-small);;
   transition: all 0.2s ease;
 }
 
 .barcode-type-btn.active {
   background: var(--global-color-accent);
   color: white;
-  border-radius: var(--global-radius-small);
+  border-radius: var(--global-radius-small);;
 }
 
 .barcode-input-group {
@@ -103,8 +103,8 @@
   background: var(--global-color-background);
   color: var(--global-color-text);
   outline: none;
-  font-size: var(--global-font-size-0-9rem);
-  border-radius: var(--global-radius-small);
+  font-size: var(--global-text-medium);
+  border-radius: var(--global-radius-small);;
   box-sizing: border-box;
 }
 
@@ -124,7 +124,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: var(--global-radius-control);
+  border-radius: var(--global-radius-control);;
   transition: opacity 0.2s ease;
 }
 
@@ -147,11 +147,11 @@
   }
   
   .barcode-title {
-    font-size: var(--global-font-size-1-2rem);
+    font-size: var(--global-text-xlarge);
   }
   
   .barcode-type-btn {
-    font-size: var(--global-font-size-0-7rem);
+    font-size: var(--global-text-small);
     padding: 8px 4px;
   }
   
@@ -162,12 +162,12 @@
   
   .barcode-input {
     padding: 12px 14px;
-    font-size: var(--global-font-size-0-85rem);
+    font-size: var(--global-text-medium);
   }
   
   .barcode-download-btn {
     padding: 12px;
-    font-size: var(--global-font-size-0-9rem);
+    font-size: var(--global-text-medium);
   }
 }
 
@@ -178,7 +178,7 @@
   }
   
   .barcode-type-btn {
-    font-size: var(--global-font-size-0-6rem);
+    font-size: var(--global-text-small);
     padding: 6px 2px;
   }
   

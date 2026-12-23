@@ -169,7 +169,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
             <div className="player-icon-box">
               <div className={`music-spin-layer ${playing ? 'spinning beating' : ''}`}>
                 <div className="music-icon-static">
-                  <Music size={22} strokeWidth={3} />
+                  <Music size={24} strokeWidth={3} />
                 </div>
               </div>
               {playing && <div className="beat-ripple" />}
@@ -183,7 +183,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
                 </span>
               ) : (
                 <span className="player-volume-info">
-                  <Volume2 size={11} strokeWidth={2.5} />
+                  <Volume2 size={14} strokeWidth={2.5} />
                   <span>{volume}% VOLUME</span>
                 </span>
               )}

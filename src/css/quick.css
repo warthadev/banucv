@@ -14,7 +14,7 @@
   -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
   border: none;
-  border-radius: 20px;
+  border-radius: var(--global-radius-xlarge);
   padding: 8px;
   width: 230px;
   display: flex;
@@ -34,7 +34,7 @@
 .quick-menu-header {
   padding: 12px 16px 6px;
   color: var(--global-color-text-muted);
-  font-size: var(--global-font-size-10px);
+  font-size: var(--global-text-small);
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -81,7 +81,7 @@
   width: 100%;
   background: transparent !important;
   border: none;
-  border-radius: 18px;
+  border-radius: var(--global-radius-large);
   color: var(--global-color-text);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -97,7 +97,7 @@
   background-color: var(--global-color-accent-alpha);
   color: var(--global-color-accent);
   padding: 8px;
-  border-radius: 14px;
+  border-radius: var(--global-radius-medium);
   display: flex;
   flex-shrink: 0;
 }
@@ -111,13 +111,13 @@
 }
 
 .item-name {
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   font-weight: 700;
   color: var(--global-color-text);
 }
 
 .item-desc {
-  font-size: var(--global-font-size-10px);
+  font-size: var(--global-text-small);
   color: var(--global-color-text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -135,7 +135,7 @@
   -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
   border: 1px solid var(--global-color-border);
-  border-radius: 50%;
+  border-radius: 50%;;
   color: var(--global-color-text);
   display: flex;
   align-items: center;
@@ -162,7 +162,7 @@
   background-color: var(--global-color-accent) !important;
   border-color: var(--global-color-accent);
   color: #ffffff;
-  border-radius: 50%;
+  border-radius: 50%;;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
@@ -201,7 +201,7 @@
   height: 45px !important;
   background-color: var(--global-color-background-alpha) !important;
   color: var(--global-color-text) !important;
-  border-radius: 50% !important;
+  border-radius: 50% !important;;
   -webkit-backdrop-filter: blur(15px) !important;
   backdrop-filter: blur(15px) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
@@ -245,16 +245,16 @@
   }
 
   .item-name {
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
   }
 
   .item-desc {
-    font-size: var(--global-font-size-9px);
+    font-size: var(--global-text-small);
   }
 
   .item-icon-wrapper {
     padding: 6px;
-    border-radius: 12px;
+    border-radius: var(--global-radius-medium);
   }
 
   .item-icon-wrapper svg {
@@ -304,16 +304,16 @@
   }
 
   .item-name {
-    font-size: var(--global-font-size-11px);
+    font-size: var(--global-text-small);
   }
 
   .item-desc {
-    font-size: var(--global-font-size-8px);
+    font-size: var(--global-text-small);
   }
 
   .item-icon-wrapper {
     padding: 5px;
-    border-radius: 10px;
+    border-radius: var(--global-radius-medium);
   }
 
   .item-icon-wrapper svg {

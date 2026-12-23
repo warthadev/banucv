@@ -136,7 +136,7 @@ const SettingMemory: React.FC<SettingMemoryProps> = ({ onLoadingChange = ignoreL
     return (
       <section className="stack-item settings-service-section setting-memory-card global-card global-section global-card--padded" aria-label="AI Memory" aria-busy="true">
         <div className="setting-agent-loading global-inline-row global-inline-row--gap-8" role="status" aria-label="Loading AI memory">
-          <LoaderCircle size={18} className="setting-agent-spinner" />
+          <LoaderCircle size={16} className="setting-agent-spinner" />
         </div>
       </section>
     );
@@ -149,7 +149,7 @@ const SettingMemory: React.FC<SettingMemoryProps> = ({ onLoadingChange = ignoreL
       ) : (
         <>
           <div className="su-profile-card setting-agent-safe-status global-inline-row global-inline-row--gap-8">
-            <Brain size={17} aria-hidden="true" />
+            <Brain size={16} aria-hidden="true" />
             <span>
               AI Memory
               <small>The AI remembers this in every chat — Cloud and Local. Delete anything it should forget.</small>
@@ -157,7 +157,7 @@ const SettingMemory: React.FC<SettingMemoryProps> = ({ onLoadingChange = ignoreL
           </div>
 
           {settingsError && (
-            <p className="setting-agent-error global-inline-row global-inline-row--gap-8" role="alert"><AlertCircle size={15} /> AI memory warning: {settingsError}</p>
+            <p className="setting-agent-error global-inline-row global-inline-row--gap-8" role="alert"><AlertCircle size={16} /> AI memory warning: {settingsError}</p>
           )}
 
           <div className="setting-agent-form">
@@ -261,8 +261,8 @@ const SettingMemory: React.FC<SettingMemoryProps> = ({ onLoadingChange = ignoreL
               aria-live={feedback.status === "error" ? "assertive" : "polite"}
             >
               {feedback.status === "error"
-                ? <AlertCircle size={15} aria-hidden="true" />
-                : <CheckCircle size={15} aria-hidden="true" />}
+                ? <AlertCircle size={16} aria-hidden="true" />
+                : <CheckCircle size={16} aria-hidden="true" />}
               <span>{feedback.message}</span>
             </p>
           )}

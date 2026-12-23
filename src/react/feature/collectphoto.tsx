@@ -190,7 +190,7 @@ const CollectPhoto: React.FC = () => {
         <p>{filteredUsers.length} users • {users.filter(u => u.firstSelfie).length} first • {users.filter(u => u.latestSelfie).length} latest</p>
         <div className="collectphoto-controls">
           <div className="collectphoto-search">
-            <Search size={18} />
+            <Search size={16} />
             <input type="text" placeholder="Search by name, email, or UID..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
           </div>
           <div className="collectphoto-toggle" ref={toggleContainerRef}>
@@ -220,8 +220,8 @@ const CollectPhoto: React.FC = () => {
                   <h3>{sanitizedName}</h3>
                   <p>{sanitizedEmail}</p>
                   <div className="collectphoto-card-meta">
-                    <span className="global-inline-row global-inline-row--gap-6"><Calendar size={12} />{current?.timestamp ? getCardDate(current.timestamp) : "Never"}</span>
-                    {user.lastDevice && <span className="global-inline-row global-inline-row--gap-6"><Smartphone size={12} />{user.lastDevice.isMobile ? "Mobile" : "Desktop"}</span>}
+                    <span className="global-inline-row global-inline-row--gap-6"><Calendar size={14} />{current?.timestamp ? getCardDate(current.timestamp) : "Never"}</span>
+                    {user.lastDevice && <span className="global-inline-row global-inline-row--gap-6"><Smartphone size={14} />{user.lastDevice.isMobile ? "Mobile" : "Desktop"}</span>}
                   </div>
                 </div>
               </motion.div>

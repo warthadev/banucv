@@ -295,7 +295,7 @@ const Quick: React.FC = () => {
       backdropFilter: 'blur(15px)',
       WebkitBackdropFilter: 'blur(15px)',
       border: isDashboard ? 'none' : '1px solid var(--global-color-border)',
-      borderRadius: '20px',
+      borderRadius: 'var(--global-radius-xlarge)',
       padding: '8px',
       width: screenSize === 'mobile' ? '200px' : '230px',
       maxHeight: screenSize === 'mobile' ? '360px' : '420px',

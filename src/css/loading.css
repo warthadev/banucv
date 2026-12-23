@@ -38,7 +38,7 @@
   width: 100%;
   height: 100%;
   border: 2.5px solid rgba(255, 255, 255, 0.04);
-  border-radius: 50%;
+  border-radius: 50%;;
 }
 
 .loading-ring::after {
@@ -51,7 +51,7 @@
   border: 2.5px solid transparent;
   border-top: 2.5px solid var(--global-color-accent);
   border-right: 2.5px solid var(--global-color-accent);
-  border-radius: 50%;
+  border-radius: 50%;;
   animation: spin 0.5s linear infinite;
   box-shadow: 0 0 30px rgba(0, 168, 127, 0.08);
 }
@@ -80,7 +80,7 @@
 }
 
 .loading-text {
-  font-size: var(--global-font-size-1rem);
+  font-size: var(--global-text-large);
   font-weight: 600;
   color: var(--global-color-loading-text);
   letter-spacing: 3.5px;

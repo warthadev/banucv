@@ -497,7 +497,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
             <div className="su-profile-info">
               <div className="su-display-name">{profile?.displayName || currentUser?.displayName || "User"}</div>
               <div className="su-email">
-                <Mail size={12} color="var(--global-color-text-muted)" />
+                <Mail size={14} color="var(--global-color-text-muted)" />
                 <span>{displayEmail}</span>
               </div>
               <div className="su-meta-info">
@@ -506,7 +506,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
                 <span>Provider: {providerNames || "?"}</span>
               </div>
               <div className="su-last-login">
-                <Calendar size={10} color="var(--global-color-text-muted)" className="su-last-login-icon" />
+                <Calendar size={14} color="var(--global-color-text-muted)" className="su-last-login-icon" />
                 Last login: {profile?.lastLoginAt ? getDateOnly(profile.lastLoginAt) : "Unknown"}
               </div>
             </div>
@@ -544,19 +544,19 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
             </div>
             <div className={`su-location-grid global-responsive-grid global-responsive-grid--two ${isMobileScreen ? 'su-location-grid-mobile' : ''}`}>
               <div className="su-location-item global-inline-row global-inline-row--gap-6">
-                <Globe size={12} color="var(--global-color-text-muted)" className="su-location-icon" />
+                <Globe size={14} color="var(--global-color-text-muted)" className="su-location-icon" />
                 <span>{profile.lastLocation.city}, {profile.lastLocation.country}</span>
               </div>
               <div className="su-location-item global-inline-row global-inline-row--gap-6">
-                <Wifi size={12} color="var(--global-color-text-muted)" className="su-location-icon" />
+                <Wifi size={14} color="var(--global-color-text-muted)" className="su-location-icon" />
                 <span>{profile.lastLocation.ip}</span>
               </div>
               <div className="su-location-item global-inline-row global-inline-row--gap-6">
-                <Navigation size={12} color="var(--global-color-text-muted)" className="su-location-icon" />
+                <Navigation size={14} color="var(--global-color-text-muted)" className="su-location-icon" />
                 <span>{profile.lastLocation.lat}, {profile.lastLocation.lon}</span>
               </div>
               <div className="su-location-item global-inline-row global-inline-row--gap-6">
-                <Clock size={12} color="var(--global-color-text-muted)" className="su-location-icon" />
+                <Clock size={14} color="var(--global-color-text-muted)" className="su-location-icon" />
                 <span>{getTimeOnly(profile.lastLocation.timestamp)}</span>
               </div>
             </div>
@@ -571,11 +571,11 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
             </div>
             <div className="su-device-info">
               <div className="su-device-type global-inline-row global-inline-row--gap-6">
-                {profile.lastDevice.isMobile ? <Phone size={12} color="var(--global-color-text-muted)" className="su-device-icon" /> : <Monitor size={12} color="var(--global-color-text-muted)" className="su-device-icon" />}
+                {profile.lastDevice.isMobile ? <Phone size={14} color="var(--global-color-text-muted)" className="su-device-icon" /> : <Monitor size={14} color="var(--global-color-text-muted)" className="su-device-icon" />}
                 <span>{profile.lastDevice.isMobile ? "Mobile Device" : "Desktop"}</span>
               </div>
               <div className="su-device-platform global-inline-row global-inline-row--gap-6">
-                <Cpu size={12} color="var(--global-color-text-muted)" className="su-device-icon" />
+                <Cpu size={14} color="var(--global-color-text-muted)" className="su-device-icon" />
                 <span>{profile.lastDevice.platform}</span>
               </div>
               <div className="su-device-ua">
@@ -669,8 +669,8 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
             aria-live={saveResult.status === "error" ? "assertive" : "polite"}
           >
             {saveResult.status === "error"
-              ? <AlertCircle size={15} aria-hidden="true" />
-              : <CheckCircle size={15} aria-hidden="true" />}
+              ? <AlertCircle size={16} aria-hidden="true" />
+              : <CheckCircle size={16} aria-hidden="true" />}
             <span>{saveResult.message}</span>
           </p>
         )}
@@ -682,7 +682,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
 
     <section className="stack-item settings-service-section global-card global-section global-card--padded" aria-label="Kaggle">
       <div className="su-profile-card setting-agent-safe-status global-inline-row global-inline-row--gap-8">
-        {kaggleCredentials ? <ShieldCheck size={17} aria-hidden="true" /> : <KeyRound size={17} aria-hidden="true" />}
+        {kaggleCredentials ? <ShieldCheck size={16} aria-hidden="true" /> : <KeyRound size={16} aria-hidden="true" />}
         <span>
           {kaggleLoading || !authReady
             ? "Loading Kaggle settings…"
@@ -743,13 +743,13 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
             </div>
           </div>
 
-          {kaggleError && <p className="setting-agent-error global-inline-row global-inline-row--gap-8" role="alert"><AlertCircle size={15} />{kaggleError}</p>}
+          {kaggleError && <p className="setting-agent-error global-inline-row global-inline-row--gap-8" role="alert"><AlertCircle size={16} />{kaggleError}</p>}
           <div className="settings-section-actions">
             <button className="setting-agent-primary settings-section-save-btn" type="button" onClick={() => void handleSaveKaggle()} disabled={kaggleSaving || kaggleLoading || !authReady || !currentUser}>
               {kaggleSaving ? <LoaderCircle size={16} className="setting-agent-spinner" /> : <Save size={16} aria-hidden="true" />}
               {kaggleSaving ? "Saving…" : "Save"}
             </button>
-            {kaggleMessage && <p className="settings-save-feedback" role="status"><CheckCircle size={15} aria-hidden="true" /><span>{kaggleMessage}</span></p>}
+            {kaggleMessage && <p className="settings-save-feedback" role="status"><CheckCircle size={16} aria-hidden="true" /><span>{kaggleMessage}</span></p>}
           </div>
         </>
       )}
@@ -757,7 +757,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
 
     <section className="stack-item settings-service-section global-card global-section global-card--padded" aria-label="Cloud Manager">
       <div className="su-profile-card setting-agent-safe-status global-inline-row global-inline-row--gap-8">
-        <Cloud size={17} aria-hidden="true" />
+        <Cloud size={16} aria-hidden="true" />
         <span>
           {cloudHasUnsavedChanges
             ? "Cloud Manager edits are not saved yet."
@@ -949,8 +949,8 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
             aria-live={cloudSaveResult.status === "error" ? "assertive" : "polite"}
           >
             {cloudSaveResult.status === "error"
-              ? <AlertCircle size={15} aria-hidden="true" />
-              : <CheckCircle size={15} aria-hidden="true" />}
+              ? <AlertCircle size={16} aria-hidden="true" />
+              : <CheckCircle size={16} aria-hidden="true" />}
             <span>{cloudSaveResult.message}</span>
           </p>
         )}

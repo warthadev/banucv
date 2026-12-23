@@ -12,10 +12,13 @@
   --global-color-shadow: rgba(0, 0, 0, 0.08);
   --global-color-on-accent: #ffffff;
 
-  --global-radius-card: 20px;
-  --global-radius-control: 14px;
-  --global-radius-small: 12px;
-  --global-radius-medium: 18px;
+  --global-radius-small: 6px;
+  --global-radius-medium: 10px;
+  --global-radius-large: 16px;
+  --global-radius-xlarge: 20px;
+  --global-radius-pill: 999px;
+  --global-radius-control: var(--global-radius-medium);
+  --global-radius-card: var(--global-radius-xlarge);
   --global-radius-circle: 50%;
 
   --global-color-accent-rgb: 0, 0, 0;
@@ -543,21 +546,21 @@ body, .global-page {
 }
 
 button, .mode-button, .next-button, .playback-btn, .genre-chip, .quick-toggle-btn {
-  border-radius: var(--global-radius-control);
+  border-radius: var(--global-radius-control);;
 }
 
 .nav-item-link, .home-nav-link, .nav-btn-dash, .dropdown-link {
-  border-radius: var(--global-radius-control);
+  border-radius: var(--global-radius-control);;
 }
 
 input, .barcode-input {
-  border-radius: var(--global-radius-small);
+  border-radius: var(--global-radius-small);;
 }
 
 .login-icon-box, .player-icon-box, .quick-toggle-btn, .player-action-btn {
-  border-radius: var(--global-radius-circle);
+  border-radius: var(--global-radius-circle);;
 }
 
 .card-header {
-  border-radius: var(--global-radius-card) var(--global-radius-card) 0 0;
+  border-radius: var(--global-radius-card) var(--global-radius-card) 0 0;;
 }

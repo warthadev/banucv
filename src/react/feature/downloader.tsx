@@ -377,7 +377,7 @@ const Downloader: React.FC = () => {
             {credentialStep === 'loading' ? (
               <section className="setting-agent-card global-card global-section global-card--padded" aria-label="Checking Downloader credentials" aria-busy="true">
                 <div className="setting-agent-loading global-inline-row global-inline-row--gap-8" role="status">
-                  <LoaderCircle size={18} className="setting-agent-spinner" /> Checking account credentials…
+                  <LoaderCircle size={16} className="setting-agent-spinner" /> Checking account credentials…
                 </div>
               </section>
             ) : credentialStep === 'error' ? (

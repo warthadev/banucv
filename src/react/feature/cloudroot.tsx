@@ -137,11 +137,11 @@ const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) =
 
   const getSourceIcon = useCallback((source: CloudSource) => {
     if (source.type === 'telegram') {
-      return <TelegramIcon size={22} />;
+      return <TelegramIcon size={24} />;
     } else if (source.type === 'hf_dataset') {
-      return <HuggingFaceIcon size={22} />;
+      return <HuggingFaceIcon size={24} />;
     }
-    return <span style={{ fontSize: 'var(--global-font-size-16px)' }}>{source.icon}</span>;
+    return <span style={{ fontSize: 'var(--global-text-large)' }}>{source.icon}</span>;
   }, []);
 
   const getSourceAccent = useCallback((source: CloudSource): string => {
@@ -152,9 +152,9 @@ const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) =
 
   const getAddSourceIcon = useCallback((type: 'telegram' | 'hf') => {
     if (type === 'telegram') {
-      return <TelegramIcon size={28} />;
+      return <TelegramIcon size={32} />;
     } else {
-      return <HuggingFaceIcon size={28} />;
+      return <HuggingFaceIcon size={32} />;
     }
   }, []);
 
@@ -211,7 +211,7 @@ const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) =
         <div className="cloudroot-content">
           {error && (
             <div className="cloudroot-state cloudroot-state--error">
-              <div className="cloudroot-state-icon"><AlertTriangle size={28} /></div>
+              <div className="cloudroot-state-icon"><AlertTriangle size={32} /></div>
               <p className="cloudroot-state-text">{error}</p>
               <button className="cloudroot-cta" onClick={() => window.location.reload()}>Retry</button>
             </div>

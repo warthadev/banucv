@@ -29,12 +29,12 @@
 }
 
 .downloader-save-target .cloudview-movecopy-select-trigger {
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   width: 100%;
   min-height: 100%;
   height: 100%;
   box-sizing: border-box;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
 }
 
 .downloader-save-menu {
@@ -87,10 +87,10 @@
 }
 
 .downloader-hf-inline-label {
-  font-size: var(--global-font-size-12px);
+  font-size: var(--global-text-small);
   font-weight: 600;
   color: var(--global-color-text);
-  font-family: inherit;
+  font-family: var(--font-family-ui);
   letter-spacing: 0.5px;
   text-transform: uppercase;
   padding: 0;
@@ -99,9 +99,9 @@
 }
 
 .downloader-hf-inline .cloudview-movecopy-select-trigger {
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   min-height: 36px;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -117,7 +117,7 @@
 }
 
 .downloader-hf-inline .cloudview-movecopy-select-item {
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   padding: 8px 10px;
   text-align: left;
   font-weight: 400;
@@ -130,14 +130,14 @@
 }
 
 .downloader-save-menu {
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
 }
 
 .downloader-hf-inline .cloudview-movecopy-select-menu {
   max-height: min(240px, 45dvh);
   overflow-y: auto !important;
   padding: 4px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
 }
 
 .downloader-hf-inline .cloudview-movecopy-select-item {
@@ -145,7 +145,7 @@
   min-height: 28px;
   box-sizing: border-box;
   line-height: 1.4;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
 }
 
 .downloader-hf-inline-empty {
@@ -154,9 +154,9 @@
   justify-content: center;
   gap: 6px;
   padding: 8px 4px;
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   color: var(--global-color-text);
-  font-family: inherit;
+  font-family: var(--font-family-ui);
   line-height: 1.4;
   text-align: center;
 }
@@ -174,7 +174,7 @@
   padding: 4px;
   background: var(--global-color-background);
   border: 1px solid var(--global-color-border);
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   min-height: 40px;
 }
 
@@ -198,11 +198,11 @@
   width: 100%;
   padding: 6px 26px 6px 26px;
   border: 1px solid var(--global-color-border);
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   background: var(--global-color-background);
   color: var(--global-color-text);
-  font-size: var(--global-font-size-14px);
-  font-family: inherit;
+  font-size: var(--global-text-medium);
+  font-family: var(--font-family-ui);
   outline: none;
   box-sizing: border-box;
   line-height: 1.4;
@@ -228,7 +228,7 @@
   cursor: pointer;
   padding: 2px;
   display: flex;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
 }
 
 .downloader-folder-search-clear:hover {
@@ -250,7 +250,7 @@
   align-items: center;
   gap: 4px;
   padding: 5px 8px 5px 4px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   transition: background 0.12s ease, color 0.12s ease;
   min-height: 28px;
   box-sizing: border-box;
@@ -276,7 +276,7 @@
   padding: 0;
   background: none;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   color: var(--global-color-text);
   cursor: pointer;
   flex-shrink: 0;
@@ -313,8 +313,8 @@
   background: none;
   border: none;
   color: var(--global-color-text);
-  font-size: var(--global-font-size-14px);
-  font-family: inherit;
+  font-size: var(--global-text-medium);
+  font-family: var(--font-family-ui);
   font-weight: 400;
   line-height: 1.4;
   text-align: left;
@@ -348,13 +348,13 @@
 
 .downloader-input {
   padding: 13px 16px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   border: 1px solid var(--global-color-border);
   background: var(--global-color-background);
   color: var(--global-color-text);
   outline: none;
-  font-size: var(--global-font-size-14px);
-  font-family: inherit;
+  font-size: var(--global-text-medium);
+  font-family: var(--font-family-ui);
   width: 100%;
   box-sizing: border-box;
   line-height: 1.4;
@@ -378,13 +378,13 @@
   justify-content: center;
   gap: 8px;
   padding: 13px 28px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   border: none;
   background: var(--global-color-accent);
   color: var(--global-color-on-accent);
   font-weight: 700;
-  font-size: var(--global-font-size-14px);
-  font-family: inherit;
+  font-size: var(--global-text-medium);
+  font-family: var(--font-family-ui);
   line-height: 1.4;
   cursor: pointer;
   white-space: nowrap;
@@ -427,7 +427,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 14px;
-  border-radius: 10px 10px 0 0;
+  border-radius: var(--global-radius-medium) var(--global-radius-medium) 0 0;
   border: 1px solid var(--global-color-border);
   border-bottom: none;
   background: var(--global-color-background);
@@ -436,9 +436,9 @@
 }
 
 .downloader-console-label {
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   color: var(--global-color-text);
-  font-family: inherit;
+  font-family: var(--font-family-ui);
   line-height: 1.4;
   flex-shrink: 0;
 }
@@ -458,14 +458,14 @@
   gap: 2px;
   min-width: 0;
   text-align: right;
-  font-family: inherit;
+  font-family: var(--font-family-ui);
   line-height: 1.3;
 }
 
 .downloader-kaggle-session-timer {
   font-variant-numeric: tabular-nums;
   color: var(--global-color-text);
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   letter-spacing: 0.4px;
   font-weight: 600;
 }
@@ -476,7 +476,7 @@
 
 .downloader-kaggle-session-id {
   color: var(--global-color-text-secondary);
-  font-size: var(--global-font-size-12px);
+  font-size: var(--global-text-small);
   letter-spacing: 0.2px;
   text-align: right;
 }
@@ -488,11 +488,11 @@
   height: 200px;
   overflow-y: auto;
   border: 1px solid var(--global-color-border);
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 var(--global-radius-medium) var(--global-radius-medium);
   background: var(--global-color-background);
   scroll-behavior: smooth;
-  font-family: monospace;
-  font-size: var(--global-font-size-14px);
+  font-family: var(--font-family-mono);
+  font-size: var(--global-text-medium);
   line-height: 1.5;
 }
 
@@ -505,13 +505,13 @@
 
 .downloader-terminal-empty {
   color: var(--global-color-text-secondary);
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   line-height: 1.5;
   opacity: 0.5;
 }
 
 .downloader-log-line {
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   margin-bottom: 0;
   line-height: 1.5;
   text-align: left;
@@ -532,7 +532,7 @@
 }
 
 .downloader-result-card {
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   border: 1px solid var(--global-color-border);
   overflow: hidden;
   background: var(--global-color-background);
@@ -544,11 +544,11 @@
 
 .downloader-title {
   margin: 18px 0 14px 0;
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   border-left: 3px solid var(--global-color-accent);
   padding-left: 10px;
   color: var(--global-color-text);
-  font-family: inherit;
+  font-family: var(--font-family-ui);
   line-height: 1.5;
   text-align: left;
 }
@@ -589,7 +589,7 @@
   height: 13px;
   border: 2px solid #ffffff55;
   border-top: 2px solid #fff;
-  border-radius: 50%;
+  border-radius: 50%;;
   display: inline-block;
   animation: spin 0.7s linear infinite;
   flex-shrink: 0;
@@ -608,7 +608,7 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--global-color-border);
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   overflow: hidden;
   background: var(--global-color-background);
 }
@@ -620,8 +620,8 @@
   padding: 10px 12px;
   background: transparent;
   color: var(--global-color-text);
-  font-size: var(--global-font-size-14px);
-  font-family: inherit;
+  font-size: var(--global-text-medium);
+  font-family: var(--font-family-ui);
   border-bottom: 1px solid var(--global-color-border);
   box-sizing: border-box;
   line-height: 1.4;
@@ -665,7 +665,7 @@
 .downloader-torrent-plain-size {
   flex-shrink: 0;
   color: var(--global-color-text-secondary);
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -680,7 +680,7 @@
   width: 22px;
   height: 22px;
   min-width: 22px;
-  border-radius: 50%;
+  border-radius: 50%;;
   border: 2px solid var(--global-color-text);
   background: transparent;
   transition: all 0.15s ease;
@@ -707,7 +707,7 @@
   }
 
   .downloader-kaggle-session-timer {
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
   }
 
   .downloader-console-header-actions {
@@ -732,7 +732,7 @@
   width: 128px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: var(--global-radius-small);
   flex-shrink: 0;
   background: var(--global-color-accent-alpha);
 }
@@ -743,7 +743,7 @@
 }
 .downloader-preview-title {
   color: var(--global-color-text);
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   font-weight: 600;
   line-height: 1.35;
   display: -webkit-box;
@@ -755,7 +755,7 @@
 }
 .downloader-preview-sub {
   color: var(--global-color-text-secondary);
-  font-size: var(--global-font-size-12px);
+  font-size: var(--global-text-small);
   margin-top: 4px;
   overflow: hidden;
   text-overflow: ellipsis;

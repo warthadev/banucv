@@ -99,7 +99,7 @@ export const DeleteRepoModal: React.FC<{
             onClick={(e) => e.stopPropagation()}
           >
             <div className="cloudview-modal-danger-icon">
-              <AlertCircle size={26} />
+              <AlertCircle size={32} />
             </div>
             <h3 className="cloudview-modal-title">{title}?</h3>
             <p className="cloudview-modal-desc">
@@ -204,7 +204,7 @@ const AddRepoModalContent: React.FC<AddRepoModalProps> = ({ open, onConfirm, onC
               }}
             />
             {showError && (
-              <p className="cloudview-modal-desc" style={{ color: '#ef4444', marginTop: 6, fontSize: "var(--global-font-size-12px)" }}>
+              <p className="cloudview-modal-desc" style={{ color: '#ef4444', marginTop: 6, fontSize: "var(--global-text-small)" }}>
                 Use letters, numbers, "-", "_" or "." only (no spaces).
               </p>
             )}
@@ -336,7 +336,7 @@ export const SquashRepoModal: React.FC<{
             onClick={(e) => e.stopPropagation()}
           >
             <div className="cloudview-modal-danger-icon">
-              <AlertCircle size={26} />
+              <AlertCircle size={32} />
             </div>
             <h3 className="cloudview-modal-title">{title}?</h3>
             <p className="cloudview-modal-desc">

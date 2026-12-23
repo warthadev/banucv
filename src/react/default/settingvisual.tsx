@@ -34,7 +34,7 @@ const SettingVisual: React.FC = () => {
     <>
       <section className="stack-item settings-bundle-section global-card global-section global-card--padded">
         <div className="section-header">
-          <Paintbrush size={18} />
+          <Paintbrush size={16} />
           <span className="section-label"><span>Theme Mode</span></span>
           <span className="section-value" translate="no">{mode.toUpperCase()}</span>
         </div>
@@ -55,7 +55,7 @@ const SettingVisual: React.FC = () => {
 
       <section className="stack-item settings-bundle-section global-card global-section global-card--padded">
         <div className="section-header">
-          <Palette size={18} />
+          <Palette size={16} />
           <span className="section-label"><span>Color Palette</span></span>
           <span className="section-value" translate="no">{palette.toUpperCase()}</span>
         </div>

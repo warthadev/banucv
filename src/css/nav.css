@@ -27,7 +27,7 @@
   align-items: center;
   padding: 0 24px;
   height: 56px;
-  border-radius: 100px;
+  border-radius: var(--global-radius-pill);
   background-color: var(--global-color-background-alpha);
   -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
@@ -44,7 +44,7 @@
 }
 
 .nav-logo {
-  font-size: var(--global-font-size-1-5rem);
+  font-size: var(--global-text-xlarge);
   font-weight: 800;
   letter-spacing: -1px;
   color: var(--global-color-text) !important;
@@ -92,7 +92,7 @@
 }
 
 .home-nav-link, .nav-btn-dash, .nav-item-link {
-  font-size: var(--global-font-size-0-85rem);
+  font-size: var(--global-text-medium);
   font-weight: 600;
   text-decoration: none;
   transition: 0.3s;
@@ -101,7 +101,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  border-radius: 50px;
+  border-radius: var(--global-radius-pill);
 }
 
 .home-nav-link, .nav-item-link {
@@ -164,7 +164,7 @@
 
 @media (min-width: 641px) and (max-width: 1024px) {
   .nav-container-main { min-width: 90%; height: 52px; }
-  .nav-logo { font-size: var(--global-font-size-1-3rem); }
+  .nav-logo { font-size: var(--global-text-xlarge); }
 }
 
 @media (max-width: 640px) {
@@ -193,7 +193,7 @@
   .desktop-center-nav { display: none; }
 
   .nav-logo {
-    font-size: var(--global-font-size-1-3rem);
+    font-size: var(--global-text-xlarge);
   }
 
   .nav-header--dashboard .nav-logo {
@@ -224,7 +224,7 @@
   .nav-hamburger span {
     height: 3px;
     background-color: var(--global-color-text);
-    border-radius: 10px;
+    border-radius: var(--global-radius-medium);
   }
 
   .mobile-menu-dropdown {
@@ -238,7 +238,7 @@
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
     border: none;
-    border-radius: 20px;
+    border-radius: var(--global-radius-xlarge);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     padding: 8px;
     z-index: 1100;
@@ -250,7 +250,7 @@
     display: block;
     padding: 10px 14px 4px;
     color: var(--global-color-text);
-    font-size: var(--global-font-size-10px);
+    font-size: var(--global-text-small);
     font-weight: 800;
     letter-spacing: 1.5px;
   }
@@ -272,8 +272,8 @@
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    border-radius: 20px;
-    font-size: var(--global-font-size-0-85rem);
+    border-radius: var(--global-radius-xlarge);
+    font-size: var(--global-text-medium);
     font-weight: 600;
     transition: all 0.2s ease;
   }
@@ -302,7 +302,7 @@
     background-color: var(--global-color-accent) !important;
     color: var(--global-color-on-accent) !important;
     padding: 10px 16px;
-    border-radius: 50px;
+    border-radius: var(--global-radius-pill);
     justify-content: center;
   }
 }

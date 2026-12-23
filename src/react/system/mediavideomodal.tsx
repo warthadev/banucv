@@ -198,7 +198,7 @@ export const MediaVideoModal: React.FC<MediaVideoModalProps> = ({
         <div className="mediavideo-ext-header">
           <span>Watch in another app</span>
           <button className="mediavideo-ext-close" onClick={onClose} aria-label="Close">
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 

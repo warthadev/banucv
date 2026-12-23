@@ -3,6 +3,7 @@
 
 :root {
   --font-family-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 body {
   font-family: var(--font-family-ui);
@@ -21,16 +22,16 @@ a:hover {
 button {
   cursor: pointer;
   outline: none;
-  font-family: inherit;
+  font-family: var(--font-family-ui);
   padding: 15px;
-  border-radius: 12px;
+  border-radius: var(--global-radius-medium);
   border: none;
   color: var(--global-color-text);
   font-weight: 700;
 }
 
 input, select, textarea {
-  font-family: inherit;
+  font-family: var(--font-family-ui);
 }
 ::-webkit-scrollbar {
   width: 8px;
@@ -42,7 +43,7 @@ input, select, textarea {
 
 ::-webkit-scrollbar-thumb {
   background: var(--global-color-border);
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
 }
 
 ::-webkit-scrollbar-thumb:hover {

@@ -105,10 +105,10 @@ export const GithubCreateModal: React.FC<GithubCreateModalProps> = ({
               <>
                 <div className="github-modal-type-selector">
                   <button className={`type-btn ${itemType === "file" ? "active" : ""}`} onClick={() => onItemTypeChange("file")}>
-                    <FileText size={13} /> File
+                    <FileText size={14} /> File
                   </button>
                   <button className={`type-btn ${itemType === "folder" ? "active" : ""}`} onClick={() => onItemTypeChange("folder")}>
-                    <Folder size={13} /> Folder
+                    <Folder size={14} /> Folder
                   </button>
                 </div>
                 <input
@@ -190,7 +190,7 @@ export const GithubDeleteModal: React.FC<GithubDeleteModalProps> = ({ isOpen, de
       {isOpen && (
         <motion.div className="github-modal-overlay global-modal-overlay" variants={overlayVariants} initial="initial" animate="animate" exit="exit">
           <motion.div className="github-modal github-modal-danger global-modal" variants={modalVariants} initial="hidden" animate="visible" exit="exit">
-            <div className="github-modal-danger-icon"><AlertTriangle size={26} /></div>
+            <div className="github-modal-danger-icon"><AlertTriangle size={32} /></div>
             <h3 style={{ margin: "8px 0 16px 0", textAlign: "center" }}>Delete {deleteTarget.type}</h3>
             <p style={{ textAlign: "center", marginBottom: 20 }}>Delete <strong>{deleteTarget.name}</strong>? {warningMsg}</p>
             <div className="github-modal-actions">
@@ -237,22 +237,22 @@ export const GithubAuthModal: React.FC<GithubAuthModalProps> = ({ isOpen, onSave
           <motion.div className="github-modal global-modal" variants={modalVariants} initial="hidden" animate="visible" exit="exit">
             <div style={{ textAlign: "center", marginBottom: "24px" }}>
               <div className="github-auth-icon-wrapper"><GithubIcon /></div>
-              <h3 style={{ margin: "16px 0 8px 0", fontSize: "var(--global-font-size-1-5rem)" }}>GitHub Setup</h3>
-              <p style={{ fontSize: "var(--global-font-size-0-85rem)", color: "var(--global-color-text-secondary)", margin: 0 }}>Enter your GitHub credentials to access the repository editor</p>
+              <h3 style={{ margin: "16px 0 8px 0", fontSize: "var(--global-text-xlarge)" }}>GitHub Setup</h3>
+              <p style={{ fontSize: "var(--global-text-medium)", color: "var(--global-color-text-secondary)", margin: 0 }}>Enter your GitHub credentials to access the repository editor</p>
             </div>
 
             <form onSubmit={handleSubmit}>
               <div style={{ marginBottom: "16px" }}>
-                <label className="github-modal-label"><User size={12} /> GITHUB USERNAME</label>
+                <label className="github-modal-label"><User size={14} /> GITHUB USERNAME</label>
                 <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" className="github-modal-input" autoFocus />
               </div>
 
               <div style={{ marginBottom: "20px" }}>
-                <label className="github-modal-label"><Key size={12} /> PERSONAL ACCESS TOKEN</label>
+                <label className="github-modal-label"><Key size={14} /> PERSONAL ACCESS TOKEN</label>
                 <div style={{ position: "relative" }}>
                   <input type={showToken ? "text" : "password"} value={token} onChange={(e) => setToken(e.target.value)} placeholder="Token Classic" className="github-modal-input" style={{ paddingRight: "48px" }} />
                   <button type="button" onClick={() => setShowToken(!showToken)} className="github-modal-eye-btn">
-                    {showToken ? <EyeOff size={18} /> : <Eye size={18} />}
+                    {showToken ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>
               </div>

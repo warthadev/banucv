@@ -110,7 +110,7 @@ export const SelectionActionBar: React.FC<SelectionActionBarProps> = ({
           onClick={onCancel}
           title="Cancel selection"
         >
-          <X size={18} />
+          <X size={16} />
         </button>
         <span className="cloudview-selection-bar-count" translate="no">
           {count} selected
@@ -228,7 +228,7 @@ export const RepoSelectionActionBar: React.FC<RepoSelectionActionBarProps> = ({
           onClick={onCancel}
           title="Cancel selection"
         >
-          <X size={18} />
+          <X size={16} />
         </button>
         <span className="cloudview-selection-bar-count" translate="no">
           {count} selected

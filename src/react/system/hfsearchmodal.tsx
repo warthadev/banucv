@@ -315,7 +315,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
         padding: "10px 12px",
         background: "none",
         border: "none",
-        borderRadius: "12px",
+        borderRadius: "var(--global-radius-medium)",
         cursor: "pointer",
         textAlign: "left",
         transition: "background 0.12s",
@@ -346,14 +346,14 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
             onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
           />
         ) : (
-          <User size={18} />
+          <User size={16} />
         )}
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <span
           style={{
             display: "block",
-            fontSize: "var(--global-font-size-14px)",
+            fontSize: "var(--global-text-medium)",
             fontWeight: 500,
             color: "var(--global-color-text)",
             whiteSpace: "nowrap",
@@ -367,7 +367,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
           <span
             style={{
               display: "block",
-              fontSize: "var(--global-font-size-11px)",
+              fontSize: "var(--global-text-small)",
               color: "var(--global-color-text-muted)",
               marginTop: "1px",
               whiteSpace: "nowrap",
@@ -398,7 +398,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
           padding: "10px 12px",
           background: "none",
           border: "none",
-          borderRadius: "12px",
+          borderRadius: "var(--global-radius-medium)",
           cursor: "pointer",
           textAlign: "left",
           transition: "background 0.12s",
@@ -411,7 +411,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
           style={{
             width: "40px",
             height: "40px",
-            borderRadius: "10px",
+            borderRadius: "var(--global-radius-medium)",
             background: "var(--global-color-accent-alpha)",
             color: "var(--global-color-accent)",
             display: "flex",
@@ -420,13 +420,13 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
             flexShrink: 0,
           }}
         >
-          <Folder size={18} />
+          <Folder size={16} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <span
             style={{
               display: "block",
-              fontSize: "var(--global-font-size-14px)",
+              fontSize: "var(--global-text-medium)",
               fontWeight: 500,
               color: "var(--global-color-text)",
               whiteSpace: "nowrap",
@@ -439,7 +439,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
           <span
             style={{
               display: "block",
-              fontSize: "var(--global-font-size-11px)",
+              fontSize: "var(--global-text-small)",
               color: "var(--global-color-text-muted)",
               marginTop: "1px",
             }}
@@ -494,13 +494,13 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
                   onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
                 />
               ) : (
-                <User size={18} />
+                <User size={16} />
               )}
             </button>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div
                 style={{
-                  fontSize: "var(--global-font-size-14px)",
+                  fontSize: "var(--global-text-medium)",
                   fontWeight: 600,
                   color: "var(--global-color-text)",
                   whiteSpace: "nowrap",
@@ -510,7 +510,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
               >
                 {sanitizeText(selectedUser.username)}
               </div>
-              <div style={{ fontSize: "var(--global-font-size-11px)", color: "var(--global-color-text-muted)" }}>
+              <div style={{ fontSize: "var(--global-text-small)", color: "var(--global-color-text-muted)" }}>
                 {userRepos.length} repositor{userRepos.length === 1 ? "y" : "ies"}
               </div>
             </div>
@@ -535,7 +535,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--global-color-accent-alpha)"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
             >
-              <X size={18} style={{ color: "var(--global-color-text)" }} />
+              <X size={16} style={{ color: "var(--global-color-text)" }} />
             </button>
           </div>
 
@@ -551,7 +551,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
                   minHeight: "100%",
                   padding: "40px 20px",
                   color: "var(--global-color-text-muted)",
-                  fontSize: "var(--global-font-size-13px)",
+                  fontSize: "var(--global-text-medium)",
                   boxSizing: "border-box",
                 }}
               >
@@ -569,7 +569,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
                   minHeight: "100%",
                   padding: "40px 20px",
                   color: "var(--global-color-text-muted)",
-                  fontSize: "var(--global-font-size-13px)",
+                  fontSize: "var(--global-text-medium)",
                   textAlign: "center",
                   boxSizing: "border-box",
                 }}
@@ -666,7 +666,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
               type="button"
               onClick={() => setMode("users")}
               className={`cva-tab ${mode === "users" ? "active" : ""}`}
-              style={{ flex: 1, padding: "8px 12px", minHeight: "36px", fontSize: "var(--global-font-size-13px)" }}
+              style={{ flex: 1, padding: "8px 12px", minHeight: "36px", fontSize: "var(--global-text-medium)" }}
             >
               Users
             </button>
@@ -674,7 +674,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
               type="button"
               onClick={() => setMode("repos")}
               className={`cva-tab ${mode === "repos" ? "active" : ""}`}
-              style={{ flex: 1, padding: "8px 12px", minHeight: "36px", fontSize: "var(--global-font-size-13px)" }}
+              style={{ flex: 1, padding: "8px 12px", minHeight: "36px", fontSize: "var(--global-text-medium)" }}
             >
               Repositories
             </button>
@@ -693,7 +693,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
                 flex: 1,
                 padding: "40px 20px",
                 color: "var(--global-color-text-muted)",
-                fontSize: "var(--global-font-size-13px)",
+                fontSize: "var(--global-text-medium)",
               }}
             >
               <Loader2 size={24} className="spin" />
@@ -710,7 +710,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
                 flex: 1,
                 padding: "40px 20px",
                 color: "#ef4444",
-                fontSize: "var(--global-font-size-13px)",
+                fontSize: "var(--global-text-medium)",
                 textAlign: "center",
               }}
             >
@@ -728,7 +728,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
                 flex: 1,
                 padding: "40px 20px",
                 color: "var(--global-color-text-muted)",
-                fontSize: "var(--global-font-size-13px)",
+                fontSize: "var(--global-text-medium)",
                 textAlign: "center",
               }}
             >
@@ -746,7 +746,7 @@ export const HFSearchModal: React.FC<HFSearchModalProps> = ({
                 flex: 1,
                 padding: "40px 20px",
                 color: "var(--global-color-text-muted)",
-                fontSize: "var(--global-font-size-13px)",
+                fontSize: "var(--global-text-medium)",
                 textAlign: "center",
               }}
             >

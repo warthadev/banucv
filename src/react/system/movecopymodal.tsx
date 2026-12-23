@@ -153,10 +153,10 @@ const FolderTreeItem: React.FC<{
           disabled={isDisabled}
           title={isDisabled ? 'Cannot select this folder' : undefined}
         >
-          <Folder size={15} className="cloudview-folder-tree-icon" />
+          <Folder size={16} className="cloudview-folder-tree-icon" />
           <span className="cloudview-folder-tree-name">{sanitizeText(node.name)}</span>
         </button>
-        {isSelected && !isDisabled && <Check size={15} className="cloudview-folder-tree-check" />}
+        {isSelected && !isDisabled && <Check size={16} className="cloudview-folder-tree-check" />}
       </div>
       <AnimatePresence initial={false}>
         {hasChildren && isExpanded && (
@@ -665,7 +665,7 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
                     <div className="cloudview-modal-folder-list">
                       {destFoldersLoading ? (
                         <div className="cloudview-modal-empty">
-                          <Loader2 className="spin" size={18} />
+                          <Loader2 className="spin" size={16} />
                           <span style={{ marginLeft: 8 }}>Loading folders...</span>
                         </div>
                       ) : destFoldersError ? (
@@ -695,10 +695,10 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
                                   disabled={isDisabled}
                                   title={isDisabled ? 'Cannot select this folder' : undefined}
                                 >
-                                  <Folder size={15} className="cloudview-folder-tree-icon" />
+                                  <Folder size={16} className="cloudview-folder-tree-icon" />
                                   <span className="cloudview-folder-tree-name">{opt.label}</span>
                                 </button>
-                                {selectedDestFolder === opt.path && !isDisabled && <Check size={15} className="cloudview-folder-tree-check" />}
+                                {selectedDestFolder === opt.path && !isDisabled && <Check size={16} className="cloudview-folder-tree-check" />}
                               </div>
                             );
                           })
@@ -714,10 +714,10 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
                               className="cloudview-folder-tree-main"
                               onClick={() => setSelectedDestFolder('')}
                             >
-                              <Folder size={15} className="cloudview-folder-tree-icon" />
+                              <Folder size={16} className="cloudview-folder-tree-icon" />
                               <span className="cloudview-folder-tree-name">Root (/)</span>
                             </button>
-                            {selectedDestFolder === '' && <Check size={15} className="cloudview-folder-tree-check" />}
+                            {selectedDestFolder === '' && <Check size={16} className="cloudview-folder-tree-check" />}
                           </div>
                           {treeData.length === 0 ? (
                             <div className="cloudview-modal-empty">
@@ -790,7 +790,7 @@ export const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
               onClick={(e) => e.stopPropagation()}
             >
               <div className="cloudview-modal-danger-icon">
-                <AlertCircle size={26} />
+                <AlertCircle size={32} />
               </div>
               <h3 className="cloudview-modal-title">Confirm Move</h3>
               <p className="cloudview-modal-desc">

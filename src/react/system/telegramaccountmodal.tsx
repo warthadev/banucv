@@ -539,7 +539,7 @@ export const TelegramAccountModal: React.FC<TelegramAccountModalProps> = ({
                 padding: "12px",
                 background: "rgba(16, 185, 129, 0.1)",
                 border: "1px solid #10b981",
-                borderRadius: "10px",
+                borderRadius: "var(--global-radius-medium)",
                 marginBottom: "16px",
                 textAlign: "center",
                 color: "#10b981"
@@ -669,7 +669,7 @@ export const TelegramAccountModal: React.FC<TelegramAccountModalProps> = ({
                     className="cva-eye-btn"
                     aria-label={showSession ? "Hide session" : "Show session"}
                   >
-                    {showSession ? <EyeOff size={18} /> : <Eye size={18} />}
+                    {showSession ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>
                 <button

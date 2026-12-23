@@ -513,7 +513,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false }) => {
               <article key={brand.name} className="dash-ecosystem-item">
                 <div className="dash-ecosystem-item-header">
                   <div className="dash-ecosystem-item-icon">
-                    <Icon size={30} strokeWidth={1.75} />
+                    <Icon size={32} strokeWidth={1.75} />
                   </div>
                   <div className="dash-ecosystem-item-header-text">
                     <h3 className="dash-ecosystem-item-name">{brand.name}</h3>
@@ -599,7 +599,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false }) => {
                 className="dash-content-section global-card global-card--glass global-card--padded"
               >
                 <div className="dash-content-section-icon">
-                  <Icon size={30} strokeWidth={1.75} />
+                  <Icon size={32} strokeWidth={1.75} />
                 </div>
 
                 <div className="dash-content-section-body">
@@ -656,7 +656,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false }) => {
                 className="dash-content-section global-card global-card--glass global-card--padded"
               >
                 <div className="dash-content-section-icon">
-                  <Icon size={30} strokeWidth={1.75} />
+                  <Icon size={32} strokeWidth={1.75} />
                 </div>
 
                 <div className="dash-content-section-body">

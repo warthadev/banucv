@@ -68,7 +68,7 @@
 }
 
 .github-sidebar-title h1 {
-  font-size: var(--global-font-size-1rem);
+  font-size: var(--global-text-large);
   margin: 0;
   font-weight: 700;
   color: var(--global-color-text);
@@ -82,7 +82,7 @@
   color: var(--global-color-text-secondary) !important;
   display: flex;
   padding: 8px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   transition: color 0.15s ease, background 0.15s ease;
 }
 
@@ -107,7 +107,7 @@
   color: var(--global-color-text-secondary) !important;
   padding: 8px;
   cursor: pointer;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   display: flex;
   transition: color 0.15s ease, background 0.15s ease;
 }
@@ -143,7 +143,7 @@
 }
 
 .github-sidebar-label {
-  font-size: var(--global-font-size-10px);
+  font-size: var(--global-text-small);
   font-weight: 800;
   text-transform: uppercase;
   color: var(--global-color-accent);
@@ -164,7 +164,7 @@
   align-items: center;
   justify-content: center;
   padding: 8px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   transition: color 0.15s ease, background 0.15s ease;
   transform: none !important;
 }
@@ -200,7 +200,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--global-radius-medium);
   cursor: pointer;
   transition: background 0.13s ease;
   position: relative;
@@ -242,7 +242,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--global-color-text);
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   font-weight: 500;
 }
 
@@ -275,7 +275,7 @@
   align-items: center;
   justify-content: center;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: var(--global-radius-small);
   transition: color 0.13s ease, background 0.13s ease;
   color: var(--global-color-text-secondary) !important;
   transform: none !important;
@@ -338,7 +338,7 @@
   align-items: center;
   justify-content: center;
   padding: 8px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   transition: color 0.15s ease, background 0.15s ease;
   transform: none !important;
 }
@@ -367,7 +367,7 @@
 .status-dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 50%;;
   background: #4ade80;
   animation: pulse 2.2s ease infinite;
 }
@@ -377,7 +377,7 @@
   height: 14px;
   border: 2px solid var(--global-color-border);
   border-top-color: var(--global-color-accent);
-  border-radius: 50%;
+  border-radius: 50%;;
   display: inline-block;
   animation: spin 0.7s linear infinite;
 }
@@ -385,10 +385,10 @@
 .status-error {
   width: 16px;
   height: 16px;
-  border-radius: 50%;
+  border-radius: 50%;;
   background: #ef4444;
   color: white;
-  font-size: var(--global-font-size-10px);
+  font-size: var(--global-text-small);
   font-weight: bold;
   display: inline-flex;
   align-items: center;
@@ -443,7 +443,7 @@
 }
 
 .github-editor-filename {
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   opacity: 0.85;
   max-width: 320px;
   overflow: hidden;
@@ -467,7 +467,7 @@
   color: var(--global-color-text-secondary) !important;
   display: flex;
   padding: 8px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   transition: color 0.13s ease, background 0.13s ease;
   transform: none !important;
 }
@@ -501,7 +501,7 @@
 .github-save-btn {
   background: var(--global-color-accent);
   border: none;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   cursor: pointer;
   color: var(--global-color-on-accent);
   padding: 8px 16px;
@@ -509,7 +509,7 @@
   align-items: center;
   gap: 6px;
   font-weight: 600;
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   transition: opacity 0.13s ease;
   transform: none !important;
 }
@@ -543,11 +543,11 @@
   border: none;
   color: var(--global-color-text);
   padding: 26px;
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   resize: none;
   outline: none;
   line-height: 1.7;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Fira Code', monospace;
+  font-family: var(--font-family-mono);
   box-sizing: border-box;
 }
 
@@ -577,7 +577,7 @@
 }
 
 .github-empty-text {
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   opacity: 0.6;
   font-weight: 500;
 }
@@ -586,7 +586,7 @@
   text-align: center;
   padding: 40px 20px;
   color: var(--global-color-text-secondary);
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
 }
 
 .github-empty-actions,
@@ -604,11 +604,11 @@
   gap: 8px;
   padding: 10px 20px;
   border: 1px solid var(--global-color-border);
-  border-radius: 40px;
+  border-radius: var(--global-radius-pill);
   background: transparent;
   color: var(--global-color-text-secondary) !important;
   cursor: pointer;
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   font-weight: 600;
   transition: background 0.14s ease, border-color 0.14s ease;
   transform: none !important;
@@ -647,7 +647,7 @@
 .github-modal {
   background: var(--global-color-surface);
   border: 1px solid var(--global-color-border);
-  border-radius: 24px;
+  border-radius: var(--global-radius-xlarge);
   padding: 28px;
   width: 90%;
   max-width: 460px;
@@ -678,14 +678,14 @@
 
 .github-modal h3 {
   margin: 0 0 16px 0;
-  font-size: var(--global-font-size-1-2rem);
+  font-size: var(--global-text-xlarge);
   font-weight: 700;
   color: var(--global-color-text);
 }
 
 .github-modal p {
   margin: 0 0 20px 0;
-  font-size: var(--global-font-size-13-5px);
+  font-size: var(--global-text-medium);
   color: var(--global-color-text-secondary);
   line-height: 1.5;
 }
@@ -700,10 +700,10 @@
   padding: 14px 16px;
   margin-bottom: 14px;
   border: 1px solid var(--global-color-border);
-  border-radius: 12px;
+  border-radius: var(--global-radius-medium);
   background: var(--global-color-background);
   color: var(--global-color-text);
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   outline: none;
   transition: border-color 0.15s ease;
   box-sizing: border-box;
@@ -718,11 +718,11 @@
   padding: 14px 16px;
   margin-bottom: 14px;
   border: 1px solid var(--global-color-border);
-  border-radius: 12px;
+  border-radius: var(--global-radius-medium);
   background: var(--global-color-background);
   color: var(--global-color-text);
-  font-size: var(--global-font-size-13px);
-  font-family: monospace;
+  font-size: var(--global-text-medium);
+  font-family: var(--font-family-mono);
   resize: vertical;
   outline: none;
   transition: border-color 0.15s ease;
@@ -747,11 +747,11 @@
   gap: 8px;
   padding: 11px;
   border: 1px solid var(--global-color-border);
-  border-radius: 12px;
+  border-radius: var(--global-radius-medium);
   background: var(--global-color-background);
   color: var(--global-color-text-secondary) !important;
   cursor: pointer;
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   font-weight: 600;
   transition: background 0.14s, border-color 0.14s, color 0.14s;
   transform: none !important;
@@ -804,8 +804,8 @@
   min-width: 100px;
   max-width: 130px;
   padding: 10px 20px;
-  border-radius: 12px;
-  font-size: var(--global-font-size-13px);
+  border-radius: var(--global-radius-medium);
+  font-size: var(--global-text-medium);
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s, opacity 0.2s;
@@ -873,12 +873,12 @@
   width: 64px;
   height: 64px;
   background: var(--global-color-accent-alpha);
-  border-radius: 50%;
+  border-radius: 50%;;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  font-size: var(--global-font-size-32px);
+  font-size: var(--global-text-display);
   color: var(--global-color-text-secondary) !important;
 }
 
@@ -892,7 +892,7 @@
 
 .github-modal-label {
   display: block;
-  font-size: var(--global-font-size-0-75rem);
+  font-size: var(--global-text-small);
   font-weight: 600;
   margin-bottom: 6px;
   color: var(--global-color-text-secondary);
@@ -945,11 +945,11 @@
   align-items: center;
   gap: 8px;
   padding: 10px;
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid #ef4444;
   margin-bottom: 20px;
-  font-size: var(--global-font-size-12px);
+  font-size: var(--global-text-small);
   color: #ef4444 !important;
 }
 
@@ -968,7 +968,7 @@
 }
 
 .github-modal-footer p {
-  font-size: var(--global-font-size-11px);
+  font-size: var(--global-text-small);
   color: var(--global-color-text-muted);
   margin: 0;
 }
@@ -984,7 +984,7 @@
 
 .github-modal-footer-note {
   margin-top: 8px !important;
-  font-size: var(--global-font-size-10px) !important;
+  font-size: var(--global-text-small) !important;
 }
 
 @media (max-height: 700px) and (min-width: 600px) {
@@ -994,20 +994,20 @@
   }
 
   .github-modal h3 {
-    font-size: var(--global-font-size-1-1rem);
+    font-size: var(--global-text-large);
     margin: 0 0 12px 0;
   }
 
   .github-modal p {
     margin: 0 0 16px 0;
-    font-size: var(--global-font-size-13px);
+    font-size: var(--global-text-medium);
   }
 
   .github-modal-input,
   .github-modal-textarea {
     padding: 12px 14px;
     margin-bottom: 12px;
-    font-size: var(--global-font-size-13px);
+    font-size: var(--global-text-medium);
   }
 
   .github-modal-type-selector {
@@ -1016,7 +1016,7 @@
 
   .type-btn {
     padding: 10px;
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
   }
 
   .github-modal-actions {
@@ -1026,7 +1026,7 @@
   .github-modal-cancel,
   .github-modal-confirm {
     padding: 9px 18px;
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
   }
 
   .github-modal-footer {
@@ -1048,18 +1048,18 @@
 @media (max-height: 560px) and (min-width: 600px) {
   .github-modal {
     padding: 18px;
-    border-radius: 20px;
+    border-radius: var(--global-radius-xlarge);
     max-height: calc(100dvh - 16px);
   }
 
   .github-modal h3 {
-    font-size: var(--global-font-size-1rem);
+    font-size: var(--global-text-large);
     margin: 0 0 10px 0;
   }
 
   .github-modal p {
     margin: 0 0 12px 0;
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
     line-height: 1.4;
   }
 
@@ -1067,8 +1067,8 @@
   .github-modal-textarea {
     padding: 10px 12px;
     margin-bottom: 10px;
-    font-size: var(--global-font-size-13px);
-    border-radius: 10px;
+    font-size: var(--global-text-medium);
+    border-radius: var(--global-radius-medium);
   }
 
   .github-modal-type-selector {
@@ -1078,7 +1078,7 @@
 
   .type-btn {
     padding: 9px;
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
     gap: 6px;
   }
 
@@ -1090,7 +1090,7 @@
   .github-modal-cancel,
   .github-modal-confirm {
     padding: 8px 16px;
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
     min-width: 90px;
   }
 
@@ -1100,7 +1100,7 @@
   }
 
   .github-modal-footer p {
-    font-size: var(--global-font-size-10-5px);
+    font-size: var(--global-text-small);
   }
 
   .github-auth-icon-wrapper {
@@ -1114,40 +1114,40 @@
   }
 
   .github-modal-label {
-    font-size: var(--global-font-size-0-7rem);
+    font-size: var(--global-text-small);
     margin-bottom: 4px;
   }
 
   .github-modal-error {
     padding: 8px;
     margin-bottom: 14px;
-    font-size: var(--global-font-size-11px);
+    font-size: var(--global-text-small);
   }
 }
 
 @media (max-height: 460px) and (min-width: 600px) {
   .github-modal {
     padding: 14px;
-    border-radius: 16px;
+    border-radius: var(--global-radius-large);
     max-height: calc(100dvh - 12px);
   }
 
   .github-modal h3 {
-    font-size: var(--global-font-size-0-95rem);
+    font-size: var(--global-text-large);
     margin: 0 0 8px 0;
   }
 
   .github-modal p {
     margin: 0 0 10px 0;
-    font-size: var(--global-font-size-11-5px);
+    font-size: var(--global-text-small);
   }
 
   .github-modal-input,
   .github-modal-textarea {
     padding: 8px 10px;
     margin-bottom: 8px;
-    font-size: var(--global-font-size-12px);
-    border-radius: 8px;
+    font-size: var(--global-text-small);
+    border-radius: var(--global-radius-small);
   }
 
   .github-modal-type-selector {
@@ -1157,7 +1157,7 @@
 
   .type-btn {
     padding: 7px;
-    font-size: var(--global-font-size-11px);
+    font-size: var(--global-text-small);
   }
 
   .github-modal-actions {
@@ -1168,9 +1168,9 @@
   .github-modal-cancel,
   .github-modal-confirm {
     padding: 7px 14px;
-    font-size: var(--global-font-size-11px);
+    font-size: var(--global-text-small);
     min-width: 80px;
-    border-radius: 10px;
+    border-radius: var(--global-radius-medium);
   }
 
   .github-modal-footer {
@@ -1189,14 +1189,14 @@
   }
 
   .github-modal-label {
-    font-size: var(--global-font-size-0-65rem);
+    font-size: var(--global-text-small);
     margin-bottom: 3px;
   }
 
   .github-modal-error {
     padding: 6px 8px;
     margin-bottom: 10px;
-    font-size: var(--global-font-size-10-5px);
+    font-size: var(--global-text-small);
   }
 }
 
@@ -1214,7 +1214,7 @@
 
 .github-editor-container ::-webkit-scrollbar-thumb {
   background: var(--global-color-border);
-  border-radius: 10px;
+  border-radius: var(--global-radius-medium);
 }
 
 .github-editor-container ::-webkit-scrollbar-thumb:hover {
@@ -1260,7 +1260,7 @@
 
   .github-editor-filename {
     max-width: 180px;
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
   }
 
   .github-sidebar-header {
@@ -1272,7 +1272,7 @@
   }
 
   .github-item-name {
-    font-size: var(--global-font-size-15px);
+    font-size: var(--global-text-large);
   }
 
   .github-item-actions .github-item-action-btn {
@@ -1284,18 +1284,18 @@
   }
 
   .github-textarea {
-    font-size: var(--global-font-size-14px);
+    font-size: var(--global-text-medium);
     padding: 20px;
   }
 
   .github-modal {
     padding: 24px;
     max-width: 380px;
-    border-radius: 20px;
+    border-radius: var(--global-radius-xlarge);
   }
 
   .github-modal h3 {
-    font-size: var(--global-font-size-1-15rem);
+    font-size: var(--global-text-large);
   }
 
   .github-sidebar-footer {
@@ -1318,7 +1318,7 @@
   }
 
   .github-item-name {
-    font-size: var(--global-font-size-13-5px);
+    font-size: var(--global-text-medium);
   }
 
   .github-editor-header {
@@ -1332,11 +1332,11 @@
   }
 
   .github-item-name {
-    font-size: var(--global-font-size-14px);
+    font-size: var(--global-text-medium);
   }
 
   .github-textarea {
-    font-size: var(--global-font-size-14-5px);
+    font-size: var(--global-text-medium);
     padding: 30px;
   }
 }
@@ -1351,7 +1351,7 @@
   }
 
   .github-textarea {
-    font-size: var(--global-font-size-12-5px);
+    font-size: var(--global-text-small);
     padding: 16px;
   }
 

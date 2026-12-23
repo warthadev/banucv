@@ -20,7 +20,7 @@
 }
 
 .home-title {
-  font-size: var(--global-font-size-display-responsive);
+  font-size: var(--global-text-display);
   font-weight: 900;
   margin-bottom: 20px;
   letter-spacing: -2px;
@@ -29,7 +29,7 @@
 }
 
 .home-subtitle {
-  font-size: var(--global-font-size-1-1rem);
+  font-size: var(--global-text-large);
   max-width: 600px;
   line-height: 1.6;
   margin-bottom: 40px;
@@ -69,13 +69,13 @@
 }
 
 .home-card-title {
-  font-size: var(--global-font-size-1-2rem);
+  font-size: var(--global-text-xlarge);
   margin: 0;
   color: var(--global-color-text);
 }
 
 .home-card-text {
-  font-size: var(--global-font-size-0-9rem);
+  font-size: var(--global-text-medium);
   line-height: 1.5;
   color: var(--global-color-text-secondary);
 }
@@ -91,7 +91,7 @@
   width: 100%;
   padding: 30px;
   text-align: center;
-  font-size: var(--global-font-size-0-8rem);
+  font-size: var(--global-text-medium);
   margin-top: auto;
   color: var(--global-color-text-secondary);
 }

@@ -272,17 +272,17 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             <div style={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 0, overflow: 'hidden' }}>{renderBreadcrumb(true)}</div>
           </div>
           <div className="cloudview-mobile-header-right" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-            <span className="cloudview-mobile-count" style={{ fontSize: 'var(--global-font-size-12px)', color: 'var(--global-color-text-muted)', whiteSpace: 'nowrap' }}>
+            <span className="cloudview-mobile-count" style={{ fontSize: 'var(--global-text-small)', color: 'var(--global-color-text-muted)', whiteSpace: 'nowrap' }}>
               {sourceType === 'telegram' ? (mobileView === 'chats' ? `${dialogs.length} chats` : '') : (mobileView === 'chats' ? `${hfRepos.length} repos` : '')}
             </span>
-            <button className="cloudview-toolbar-btn" onClick={handleBackToRoot} title="Home" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Home size={18} /></button>
+            <button className="cloudview-toolbar-btn" onClick={handleBackToRoot} title="Home" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Home size={16} /></button>
             {sourceType === 'hf_dataset' && !isPublicView && !isInsideRepo ? (
-              <button className="cloudview-toolbar-btn" onClick={onAddRepo} title="Add repository" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Plus size={18} /></button>
+              <button className="cloudview-toolbar-btn" onClick={onAddRepo} title="Add repository" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Plus size={16} /></button>
             ) : sourceType === 'telegram' ? (
-              <button className="cloudview-toolbar-btn" onClick={fetchDialogs} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><RefreshCw size={16} /></button>
+              <button className="cloudview-toolbar-btn" onClick={fetchDialogs} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><RefreshCw size={16} /></button>
             ) : null}
-            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Search size={18} /></button>}
-            {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><LogOut size={16} /></button>}
+            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Search size={16} /></button>}
+            {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><LogOut size={16} /></button>}
           </div>
         </header>
 
@@ -314,7 +314,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
                           onKeyDown={(e) => { if (e.key === 'Enter') handleChatClick(chat); }}
                         >
                           <span className="cloudview-frow-main global-inline-row global-inline-row--gap-12">
-                            <span className="cloudview-frow-icon">{chat.type === 'channel' ? <Hash size={18} /> : <Users size={18} />}</span>
+                            <span className="cloudview-frow-icon">{chat.type === 'channel' ? <Hash size={16} /> : <Users size={16} />}</span>
                             <span className="cloudview-frow-text">
                               <span className="cloudview-frow-name">{sanitizeText(chat.name)}</span>
                               <span className="cloudview-frow-meta">
@@ -381,13 +381,13 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
     <div className={`cloudview-root global-page ${isTablet ? 'cloudview-root--tablet' : 'cloudview-root--desktop'}`} style={{ height: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--global-color-background)', overflow: 'hidden' }}>
       <div className="cloudview-titlebar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '0 12px', height: '44px', background: 'var(--global-color-background)', borderBottom: '1px solid var(--global-color-border)', flexShrink: 0 }}>
         <div className="cloudview-titlebar-left" style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: 0, overflow: 'hidden' }}>
-          {!isTablet && <button className="cloudview-sidebar-toggle" onClick={() => setSidebarCollapsed(!sidebarCollapsed)} style={{ background: 'none', border: 'none', borderRadius: '6px', padding: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{sidebarCollapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</button>}
+          {!isTablet && <button className="cloudview-sidebar-toggle" onClick={() => setSidebarCollapsed(!sidebarCollapsed)} style={{ background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', padding: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{sidebarCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}</button>}
           {renderBreadcrumb(false)}
         </div>
         <div className="cloudview-titlebar-actions" style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
-          {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Search size={16} /></button>}
-          {selectedFile && <button className={`cloudview-toolbar-btn ${showDetail ? 'cloudview-toolbar-btn--active' : ''}`} onClick={() => setShowDetail(!showDetail)} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Info size={16} /></button>}
-          {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: '6px', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><LogOut size={16} /></button>}
+          {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Search size={16} /></button>}
+          {selectedFile && <button className={`cloudview-toolbar-btn ${showDetail ? 'cloudview-toolbar-btn--active' : ''}`} onClick={() => setShowDetail(!showDetail)} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Info size={16} /></button>}
+          {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><LogOut size={16} /></button>}
         </div>
       </div>
       <div className="cloudview-desktop-body" style={{ display: 'flex', flex: 1, overflow: 'hidden', minHeight: 0 }}>

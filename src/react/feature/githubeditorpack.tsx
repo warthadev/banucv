@@ -199,7 +199,7 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
     }
     if (status === "error") return <span className="status-error">!</span>;
     if (["saved", "deleted", "created", "uploaded", "renamed"].includes(status)) {
-      return <Check size={10} />;
+      return <Check size={14} />;
     }
     return <span className="status-dot" />;
   };
@@ -254,12 +254,12 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
                   className="github-toggle-btn"
                   aria-label="Close sidebar"
                 >
-                  <PanelLeftClose size={17} />
+                  <PanelLeftClose size={16} />
                 </button>
                 <h1>Repository</h1>
               </div>
               <button onClick={onNavigateBack} className="github-back-btn">
-                <ChevronLeft size={17} />
+                <ChevronLeft size={16} />
               </button>
             </header>
 
@@ -275,7 +275,7 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
                       className="github-action-icon"
                       title="Create"
                     >
-                      <Plus size={15} />
+                      <Plus size={16} />
                     </button>
                   ) : (
                     <>
@@ -284,7 +284,7 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
                         className="github-action-icon"
                         title="Create"
                       >
-                        <Plus size={15} />
+                        <Plus size={16} />
                       </button>
                       <button
                         onClick={() => onUploadClick("file")}
@@ -301,7 +301,7 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
                         <Folder size={14} />
                       </button>
                       <button onClick={onUpDir} className="github-action-icon" title="Go up">
-                        <ArrowUpLeft size={15} />
+                        <ArrowUpLeft size={16} />
                       </button>
                     </>
                   )}
@@ -329,7 +329,7 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
                           onClick={() => onCreateClick("file")}
                           className="github-create-btn-center"
                         >
-                          <Plus size={12} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Create</span>
+                          <Plus size={14} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Create</span>
                         </button>
                       </div>
                     </motion.div>
@@ -440,13 +440,13 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
                       onClick={() => onCreateClick("file")}
                       className="github-create-btn-center"
                     >
-                      <Plus size={12} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Create</span>
+                      <Plus size={14} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Create</span>
                     </button>
                     <button
                       onClick={() => onUploadClick("file")}
                       className="github-create-btn-center"
                     >
-                      <Upload size={12} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Upload</span>
+                      <Upload size={14} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Upload</span>
                     </button>
                   </div>
                 </motion.div>
@@ -485,12 +485,12 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
                   className="github-toggle-btn"
                   aria-label="Open sidebar"
                 >
-                  <PanelLeftOpen size={17} />
+                  <PanelLeftOpen size={16} />
                 </motion.button>
               )}
             </AnimatePresence>
             <div className="github-editor-icon">
-              <FileText size={13} />
+              <FileText size={14} />
               <span className="github-editor-filename">
                 {editingFile ? sanitizeText(editingFile.path.toLowerCase()) : "no file selected"}
               </span>
@@ -585,13 +585,13 @@ const GithubEditorPack: React.FC<GithubEditorPackProps> = ({
                       onClick={() => onCreateClick("file")}
                       className="github-create-btn-center"
                     >
-                      <Plus size={13} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Create</span>
+                      <Plus size={14} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Create</span>
                     </button>
                     <button
                       onClick={() => onUploadClick("file")}
                       className="github-create-btn-center"
                     >
-                      <Upload size={13} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Upload</span>
+                      <Upload size={14} /> <span style={{ color: 'var(--global-color-text-secondary)' }}>Upload</span>
                     </button>
                   </div>
                 )}

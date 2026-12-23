@@ -256,7 +256,7 @@ const QueueRow: React.FC<QueueRowProps> = React.memo(({ track, number, active, p
               transition={{ duration: 0.3 }}
               style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
-              <Music size={18} strokeWidth={1.75} />
+              <Music size={16} strokeWidth={1.75} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -654,7 +654,7 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
                 disabled={downloading}
                 style={{ opacity: downloading ? 0.5 : 1 }}
               >
-                {downloading ? <div className="cloudplaylist-download-spinner" /> : <Download size={22} />}
+                {downloading ? <div className="cloudplaylist-download-spinner" /> : <Download size={24} />}
               </button>
               <button
                 className={`cloudplaylist-btn ${queueOpen ? 'active' : ''}`}
@@ -668,14 +668,14 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
                 onClick={(e) => { e.preventDefault(); setMinimized((value) => !value); setQueueOpen(false); }}
                 title={minimized ? 'Restore' : 'Minimize'}
               >
-                {minimized ? <Maximize2 size={22} /> : <Minimize2 size={22} />}
+                {minimized ? <Maximize2 size={24} /> : <Minimize2 size={24} />}
               </button>
               <button
                 className="cloudplaylist-btn"
                 onClick={(e) => { e.preventDefault(); closePlaylist(); }}
                 title="Close"
               >
-                <X size={28} />
+                <X size={32} />
               </button>
             </div>
           </div>
@@ -736,19 +736,19 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
 
             <div className="cloudplaylist-controls">
               <button className={`cloudplaylist-ctrl ${shuffle ? 'active' : ''}`} onClick={toggleShuffle} aria-pressed={shuffle} title={shuffle ? 'Shuffle: on' : 'Shuffle: off'}>
-                <Shuffle size={22} />
+                <Shuffle size={24} />
               </button>
               <button className="cloudplaylist-ctrl" onClick={handlePrev} title="Previous">
-                <SkipBack size={26} fill="currentColor" />
+                <SkipBack size={32} fill="currentColor" />
               </button>
               <button className="cloudplaylist-play" onClick={togglePlay} title={playing ? 'Pause' : 'Play'}>
-                {playing ? <Pause size={30} fill="currentColor" /> : <Play size={30} fill="currentColor" />}
+                {playing ? <Pause size={32} fill="currentColor" /> : <Play size={32} fill="currentColor" />}
               </button>
               <button className="cloudplaylist-ctrl" onClick={handleNext} disabled={!hasNext} title="Next">
-                <SkipForward size={26} fill="currentColor" />
+                <SkipForward size={32} fill="currentColor" />
               </button>
               <button className={`cloudplaylist-ctrl ${repeat !== 'off' ? 'active' : ''}`} onClick={cycleRepeat} title={repeatTitle}>
-                {repeat === 'one' ? <Repeat1 size={22} /> : <Repeat size={22} />}
+                {repeat === 'one' ? <Repeat1 size={24} /> : <Repeat size={24} />}
               </button>
             </div>
           </div>
@@ -771,17 +771,17 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
                 aria-pressed={shuffle}
                 title={shuffle ? 'Shuffle: on' : 'Shuffle: off'}
               >
-                <Shuffle size={17} />
+                <Shuffle size={16} />
               </button>
               <button
                 className="cloudplaylist-ctrl"
                 onClick={(e) => { e.stopPropagation(); handlePrev(); }}
                 title="Previous"
               >
-                <SkipBack size={19} fill="currentColor" />
+                <SkipBack size={20} fill="currentColor" />
               </button>
               <button className="cloudplaylist-play" onClick={togglePlay} title={playing ? 'Pause' : 'Play'}>
-                {playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
+                {playing ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}
               </button>
               <button
                 className="cloudplaylist-ctrl"
@@ -789,14 +789,14 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
                 disabled={!hasNext}
                 title="Next"
               >
-                <SkipForward size={19} fill="currentColor" />
+                <SkipForward size={20} fill="currentColor" />
               </button>
               <button
                 className={`cloudplaylist-ctrl ${repeat !== 'off' ? 'active' : ''}`}
                 onClick={(e) => { e.stopPropagation(); cycleRepeat(); }}
                 title={repeatTitle}
               >
-                {repeat === 'one' ? <Repeat1 size={17} /> : <Repeat size={17} />}
+                {repeat === 'one' ? <Repeat1 size={16} /> : <Repeat size={16} />}
               </button>
             </div>
           )}
@@ -819,7 +819,7 @@ const MediaAudio: React.FC<MediaAudioProps> = ({ isOpen, showUI = true, tracks, 
                       onClick={(e) => { e.preventDefault(); setQueueOpen(false); }}
                       title="Close queue"
                     >
-                      <X size={22} />
+                      <X size={24} />
                     </button>
                   </div>
                   <div className="cloudplaylist-queue-list">

@@ -550,7 +550,7 @@ const MediaImage: React.FC<MediaImageProps> = ({
                   }}
                   title={playing ? 'Pause' : 'Play'}
                 >
-                  {playing ? <Pause size={28} strokeWidth={3} color="#ffffff" /> : <Play size={28} strokeWidth={3} color="#ffffff" />}
+                  {playing ? <Pause size={32} strokeWidth={3} color="#ffffff" /> : <Play size={32} strokeWidth={3} color="#ffffff" />}
                 </button>
               )}
               <button
@@ -593,7 +593,7 @@ const MediaImage: React.FC<MediaImageProps> = ({
                       onClick={() => setShowProperties(false)}
                       aria-label="Close properties"
                     >
-                      <X size={18} />
+                      <X size={16} />
                     </button>
                   </div>
                   <div className="cloudslideshow-properties-list">

@@ -103,9 +103,9 @@ const ProcessBlock: React.FC<{ steps: ProcessStep[]; live: boolean; open: boolea
           {steps.map((step) => (
             <li key={step.id} className={`aiagent-process-step ${step.status}`}>
               <span className="aiagent-process-icon">
-                {step.status === "running" ? <Loader2 size={13} className="aiagent-process-spin" />
-                  : step.status === "error" ? <X size={13} />
-                  : step.kind === "tool" ? <Wrench size={13} /> : <Brain size={13} />}
+                {step.status === "running" ? <Loader2 size={14} className="aiagent-process-spin" />
+                  : step.status === "error" ? <X size={14} />
+                  : step.kind === "tool" ? <Wrench size={14} /> : <Brain size={14} />}
               </span>
               <div className="aiagent-process-body">
                 <div className="aiagent-process-step-title">
@@ -114,7 +114,7 @@ const ProcessBlock: React.FC<{ steps: ProcessStep[]; live: boolean; open: boolea
                 </div>
                 {step.tool === "run_bash" && terminalCommand(step.detail) ? (
                   <div className="aiagent-process-command">
-                    <Terminal size={13} className="aiagent-process-command-icon" />
+                    <Terminal size={14} className="aiagent-process-command-icon" />
                     <span className="aiagent-process-command-prompt">$</span>
                     <code>{terminalCommand(step.detail)}</code>
                   </div>
@@ -218,7 +218,7 @@ function FileCard({ name, size, href, external }: { name: string; size?: number;
   const meta = [formatFileSize(size), ext || null].filter(Boolean).join(" · ");
   const inner = (
     <>
-      <span className="file-chip-icon"><Icon size={18} /></span>
+      <span className="file-chip-icon"><Icon size={16} /></span>
       <span className="file-chip-text">
         <span className="file-chip-name">{name}</span>
         {meta ? <span className="file-chip-meta">{meta}</span> : null}
@@ -2254,7 +2254,7 @@ const AIAgent: React.FC = () => {
                     ariaLabelledBy="aiagent-model-picker-title"
                   >
                     <div className="aiagent-model-picker-header">
-                      <div className="aiagent-model-picker-icon"><Bot size={19} /></div>
+                      <div className="aiagent-model-picker-icon"><Bot size={20} /></div>
                       <div className="aiagent-model-picker-heading aiagent-popover">
                         <h3 id="aiagent-model-picker-title">AI Agent</h3>
                         <p>Cloud uses this account&apos;s free-model catalog. Local runs on your own Kaggle GPU.</p>
@@ -2292,7 +2292,7 @@ const AIAgent: React.FC = () => {
                               <strong>{model}</strong>
                               <small>Free cloud model</small>
                             </span>
-                            {isSelected && <Check size={17} aria-hidden="true" />}
+                            {isSelected && <Check size={16} aria-hidden="true" />}
                           </button>
                         );
                       }) : (
@@ -2386,7 +2386,7 @@ const AIAgent: React.FC = () => {
                                 <strong>{model}</strong>
                                 <small>Local · Kaggle GPU</small>
                               </span>
-                              {model === selectedModel && <Check size={17} aria-hidden="true" />}
+                              {model === selectedModel && <Check size={16} aria-hidden="true" />}
                             </button>
                           ))}
                           {agentLocal.status === "ready" && (
@@ -2405,8 +2405,8 @@ const AIAgent: React.FC = () => {
                 )}
               </AnimatePresence>
             </div>
-            <button type="button" onClick={() => navigate("/dashboard")} className="aiagent-player-home" title="Back to dashboard" aria-label="Back to dashboard"><Home size={22} /></button>
-            <button type="button" onClick={clearChat} className="aiagent-player-clear" title="Clear chat" aria-label="Clear chat"><Trash2 size={22} /></button>
+            <button type="button" onClick={() => navigate("/dashboard")} className="aiagent-player-home" title="Back to dashboard" aria-label="Back to dashboard"><Home size={24} /></button>
+            <button type="button" onClick={clearChat} className="aiagent-player-clear" title="Clear chat" aria-label="Clear chat"><Trash2 size={24} /></button>
           </header>
           {modelSource === "cloud" && !cloudModelOptions.length && (
             <div className="aiagent-catalog-status" role={catalogError ? "alert" : "status"}>
@@ -2631,7 +2631,7 @@ const AIAgent: React.FC = () => {
                       </div>
                     )}
                     <div className="aiagent-message-footer">
-                      {msg.role === "user" && <><span className="aiagent-location"><MapPin size={12} /> {userLocation}</span><span className="aiagent-time">{formatTime(msg.timestamp)}{!isToday(msg.timestamp) && ` • ${formatDate(msg.timestamp)}`}</span></>}
+                      {msg.role === "user" && <><span className="aiagent-location"><MapPin size={14} /> {userLocation}</span><span className="aiagent-time">{formatTime(msg.timestamp)}{!isToday(msg.timestamp) && ` • ${formatDate(msg.timestamp)}`}</span></>}
                       {msg.role === "bot" && <span className="aiagent-time">{formatTime(msg.timestamp)}{!isToday(msg.timestamp) && ` • ${formatDate(msg.timestamp)}`}</span>}
                     </div>
                   </div>
@@ -2656,20 +2656,20 @@ const AIAgent: React.FC = () => {
               {uploadedImages.map((img, idx) => (
                 <div key={`img-${idx}`} className="aiagent-image-preview">
                   <img src={img.preview} alt={`Preview ${idx + 1}`} />
-                  <button type="button" onClick={() => setCropTarget({ index: idx, src: img.preview, name: img.name })} className="aiagent-image-crop" aria-label={`Crop image ${idx + 1}`} title="Potong bebas"><Crop size={22} /></button>
-                  <button type="button" onClick={() => removeImage(idx)} className="aiagent-image-remove" aria-label={`Remove image ${idx + 1}`}><X size={22} /></button>
+                  <button type="button" onClick={() => setCropTarget({ index: idx, src: img.preview, name: img.name })} className="aiagent-image-crop" aria-label={`Crop image ${idx + 1}`} title="Potong bebas"><Crop size={24} /></button>
+                  <button type="button" onClick={() => removeImage(idx)} className="aiagent-image-remove" aria-label={`Remove image ${idx + 1}`}><X size={24} /></button>
                 </div>
               ))}
               {uploadedFiles.map((file, idx) => (
                 <div key={`file-${idx}`} className="aiagent-file-preview">
                   <FileText size={14} />
                   <span>{file.kagglePath || file.stageOnKaggle ? `${file.name.length > 24 ? file.name.slice(0, 21) + "..." : file.name} · Kaggle` : (file.name.length > 30 ? file.name.substring(0, 27) + "..." : file.name)}</span>
-                  <button type="button" onClick={() => removeFile(idx)} aria-label={`Remove ${file.name}`}><X size={22} /></button>
+                  <button type="button" onClick={() => removeFile(idx)} aria-label={`Remove ${file.name}`}><X size={24} /></button>
                 </div>
               ))}
             </div>
           )}
-          {uploadNotice && <div role="status" style={{ fontSize: "var(--global-font-size-12px)", padding: "4px 16px 8px", color: "var(--global-color-text-muted, #666)" }}>{uploadNotice}</div>}
+          {uploadNotice && <div role="status" style={{ fontSize: "var(--global-text-small)", padding: "4px 16px 8px", color: "var(--global-color-text-muted, #666)" }}>{uploadNotice}</div>}
 
           <div className="aiagent-input-container">
             <textarea
@@ -2684,20 +2684,20 @@ const AIAgent: React.FC = () => {
             <div className="aiagent-input-buttons">
               <div className="aiagent-input-buttons-left global-inline-row global-inline-row--gap-6">
                 <div className="aiagent-upload-wrapper" ref={uploadDropdownRef}>
-                  <button type="button" className="aiagent-add-btn" aria-label="Add attachments" title="Add attachments" onClick={(e) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); setUploadDropdownPos(calcDropdownPos(r, Math.min(220, window.innerWidth - 24), 180)); setIsUploadDropdownOpen(!isUploadDropdownOpen); }}><Plus size={22} aria-hidden="true" /></button>
+                  <button type="button" className="aiagent-add-btn" aria-label="Add attachments" title="Add attachments" onClick={(e) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); setUploadDropdownPos(calcDropdownPos(r, Math.min(220, window.innerWidth - 24), 180)); setIsUploadDropdownOpen(!isUploadDropdownOpen); }}><Plus size={24} aria-hidden="true" /></button>
                   <AnimatePresence>
                     {isUploadDropdownOpen && (
                       <AIAgentPopover className="aiagent-popover aiagent-upload-popover global-popover" position={uploadDropdownPos}>
-                        <button onClick={() => imageInputRef.current?.click()}><span className="aiagent-upload-option-icon"><ImageIcon size={18} /></span><span>Photos (multi)</span></button>
-                        <button onClick={() => multiFileInputRef.current?.click()}><span className="aiagent-upload-option-icon"><FileText size={18} /></span><span>Files (multi)</span></button>
-                        <button onClick={() => folderInputRef.current?.click()}><span className="aiagent-upload-option-icon"><Folder size={18} /></span><span>Folder</span></button>
+                        <button onClick={() => imageInputRef.current?.click()}><span className="aiagent-upload-option-icon"><ImageIcon size={16} /></span><span>Photos (multi)</span></button>
+                        <button onClick={() => multiFileInputRef.current?.click()}><span className="aiagent-upload-option-icon"><FileText size={16} /></span><span>Files (multi)</span></button>
+                        <button onClick={() => folderInputRef.current?.click()}><span className="aiagent-upload-option-icon"><Folder size={16} /></span><span>Folder</span></button>
                       </AIAgentPopover>
                     )}
                   </AnimatePresence>
                 </div>
               </div>
               <button onClick={handleSendMessage} disabled={isLoading || Boolean(pendingHostAction) || !canSendCurrentSource || (!input.trim() && !uploadedImages.length && !uploadedFiles.length)} className="aiagent-send-btn">
-                {isLoading ? <Loader2 size={22} className="spin" /> : <ArrowUp size={22} />}
+                {isLoading ? <Loader2 size={24} className="spin" /> : <ArrowUp size={24} />}
               </button>
             </div>
           </div>

@@ -69,7 +69,7 @@ export const Breadcrumb: React.FC<{
     }
 
     return (
-      <div className="cloudview-breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'nowrap', minWidth: 0, fontSize: 'var(--global-font-size-16px)', fontWeight: '700' }}>
+      <div className="cloudview-breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'nowrap', minWidth: 0, fontSize: 'var(--global-text-large)', fontWeight: '700' }}>
         <button
           className="cloudview-bc-item cloudview-bc-link"
           onClick={onBack}
@@ -78,7 +78,7 @@ export const Breadcrumb: React.FC<{
           <ChevronLeft size={20} />
         </button>
         <span className="cloudview-bc-item cloudview-bc-current" style={{ display: 'flex', alignItems: 'center', gap: '4px', minWidth: 0, fontWeight: '700' }}>
-          <span className="cloudview-bc-file-name" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: '600', fontSize: 'var(--global-font-size-17px)' }}>{sanitizeText(displayName)}</span>
+          <span className="cloudview-bc-file-name" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: '600', fontSize: 'var(--global-text-large)' }}>{sanitizeText(displayName)}</span>
         </span>
       </div>
     );
@@ -323,7 +323,7 @@ export const Sidebar: React.FC<{
               dialogs.map((chat) => (
                 <li key={chat.id}>
                   <button className={`cloudview-tree-item ${selectedChat?.id === chat.id ? 'cloudview-tree-item--active' : ''}`} style={{ '--row-accent': CHAT_ACCENT[chat.type] || 'var(--global-color-accent)' } as React.CSSProperties} onClick={() => onChatClick(chat)} title={sanitizeText(chat.name)}>
-                    <span className="cloudview-tree-icon">{chat.type === 'channel' ? <Hash size={15} /> : <Users size={15} />}</span>
+                    <span className="cloudview-tree-icon">{chat.type === 'channel' ? <Hash size={16} /> : <Users size={16} />}</span>
                     {!collapsed && (
                       <>
                         <span className="cloudview-tree-label">{sanitizeText(chat.name)}</span>
@@ -354,10 +354,10 @@ export const Sidebar: React.FC<{
                           style={{ width: 16, height: 16, minWidth: 16 }}
                           onClick={(e) => { e.stopPropagation(); onToggleRepoSelection(repo); }}
                         >
-                          {isSelected && <Check size={12} strokeWidth={3} />}
+                          {isSelected && <Check size={14} strokeWidth={3} />}
                         </span>
                       )}
-                      <span className="cloudview-tree-icon"><Folder size={15} /></span>
+                      <span className="cloudview-tree-icon"><Folder size={16} /></span>
                       {!collapsed && (
                         <>
                           <span className="cloudview-tree-label">{sanitizeText(repo.name)}</span>
@@ -463,7 +463,7 @@ export const RepoRow: React.FC<{
             {isSelected && <Check size={16} strokeWidth={3} />}
           </span>
         )}
-        <span className="cloudview-frow-icon"><Folder size={18} /></span>
+        <span className="cloudview-frow-icon"><Folder size={16} /></span>
         <span className="cloudview-frow-text">
           <span className="cloudview-frow-name">{sanitizeText(repo.name)}</span>
           <span className="cloudview-frow-meta">

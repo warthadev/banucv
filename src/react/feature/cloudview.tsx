@@ -2914,17 +2914,17 @@ const CloudView: React.FC = () => {
                 border: 'none',
                 color: 'var(--global-color-text-secondary)',
                 cursor: 'pointer',
-                fontSize: 'var(--global-font-size-0-85rem)',
+                fontSize: 'var(--global-text-medium)',
                 fontWeight: 500,
                 padding: '8px 12px',
-                borderRadius: '10px',
+                borderRadius: 'var(--global-radius-medium)',
               }}
             >
               Back
             </button>
             <h2
               style={{
-                fontSize: 'var(--global-font-size-1rem)',
+                fontSize: 'var(--global-text-large)',
                 fontWeight: 600,
                 color: 'var(--global-color-text)',
                 margin: 0,
@@ -2956,7 +2956,7 @@ const CloudView: React.FC = () => {
                 background: 'var(--global-color-accent)',
                 color: 'white',
                 border: 'none',
-                borderRadius: '8px',
+                borderRadius: 'var(--global-radius-small)',
                 cursor: 'pointer',
               }}
             >

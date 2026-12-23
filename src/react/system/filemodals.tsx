@@ -114,7 +114,7 @@ export const FileDeleteModal: React.FC<FileDeleteModalProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="cloudview-modal-danger-icon">
-              <AlertCircle size={26} />
+              <AlertCircle size={32} />
             </div>
             <h3 className="cloudview-modal-title">{deleteTitle}?</h3>
             <p className="cloudview-modal-desc">

@@ -465,7 +465,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.18, ease: smoothEase }}
                   >
-                    <Loader2 className="spin" size={12} />
+                    <Loader2 className="spin" size={14} />
                     <span>Loading...</span>
                   </motion.div>
                 ) : (
@@ -530,7 +530,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                           <label className="downloader-hf-inline-label">Repository</label>
                           {hfReposLoading ? (
                             <div className="downloader-hf-inline-empty">
-                              <Loader2 className="spin" size={12} />
+                              <Loader2 className="spin" size={14} />
                               <span>Loading...</span>
                             </div>
                           ) : hfReposError ? (
@@ -597,7 +597,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
 
                           {!hfFoldersLoading && !hfFoldersError && hfFolderPaths.length > 1 && (
                             <div className="downloader-folder-search">
-                              <Search size={12} className="downloader-folder-search-icon" />
+                              <Search size={14} className="downloader-folder-search-icon" />
                               <input
                                 type="text"
                                 className="downloader-folder-search-input"
@@ -612,7 +612,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                                   onClick={() => setFolderSearch('')}
                                   aria-label="Clear search"
                                 >
-                                  <X size={12} />
+                                  <X size={14} />
                                 </button>
                               )}
                             </div>
@@ -621,7 +621,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                           <div className="downloader-hf-inline-folder-list">
                             {hfFoldersLoading ? (
                               <div className="downloader-hf-inline-empty">
-                                <Loader2 className="spin" size={12} />
+                                <Loader2 className="spin" size={14} />
                                 <span>Loading...</span>
                               </div>
                             ) : hfFoldersError ? (

@@ -280,7 +280,7 @@ const UiCompare = ({ data }: { data: UiData }) => {
               {str(col.title) ? <div className="aiagent-ui-compare-title">{str(col.title)}</div> : null}
               <ul>
                 {strArr(col.items).map((item, j) => (
-                  <li key={j}><ToneIcon size={13} className="aiagent-ui-compare-icon" /><span>{item}</span></li>
+                  <li key={j}><ToneIcon size={14} className="aiagent-ui-compare-icon" /><span>{item}</span></li>
                 ))}
               </ul>
             </div>
@@ -324,7 +324,7 @@ const UiChecklist = ({ data }: { data: UiData }) => {
       <ul className="aiagent-ui-checklist">
         {items.map((it, i) => (
           <li key={i} className={it.done === true ? "done" : ""}>
-            {it.done === true ? <CircleCheck size={15} /> : <Circle size={15} />}
+            {it.done === true ? <CircleCheck size={16} /> : <Circle size={16} />}
             <span>{str(it.text)}</span>
           </li>
         ))}

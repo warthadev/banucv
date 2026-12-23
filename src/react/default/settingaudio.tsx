@@ -61,7 +61,7 @@ const SettingAudio: React.FC = () => {
     <>
       <section className="stack-item settings-bundle-section global-card global-section global-card--padded">
         <div className="section-header">
-          <Volume2 size={18} color="var(--global-color-accent)" />
+          <Volume2 size={16} color="var(--global-color-accent)" />
           <span className="section-label"><span>Music Output</span></span>
           <span className="section-value" translate="no">{volume}%</span>
         </div>
@@ -78,7 +78,7 @@ const SettingAudio: React.FC = () => {
 
       <section className="stack-item settings-bundle-section global-card global-section global-card--padded">
         <div className="section-header">
-          <Play size={18} color="var(--global-color-accent)" />
+          <Play size={16} color="var(--global-color-accent)" />
           <span className="section-label"><span>Playback BGM</span></span>
         </div>
         <div className="playback-controls">
@@ -103,11 +103,11 @@ const SettingAudio: React.FC = () => {
 
       <section className="stack-item settings-bundle-section global-card global-section global-card--padded">
         <div className="section-header">
-          <Cpu size={18} color="var(--global-color-accent)" />
+          <Cpu size={16} color="var(--global-color-accent)" />
           <span className="section-label"><span>AI Intelligence</span></span>
           <span className="section-value" translate="no">{(aiMode as AiMode).toUpperCase()}</span>
         </div>
-        <div style={{ display: 'flex', backgroundColor: 'var(--global-color-background)', padding: '4px', borderRadius: '12px', marginTop: '8px' }}>
+        <div style={{ display: 'flex', backgroundColor: 'var(--global-color-background)', padding: '4px', borderRadius: 'var(--global-radius-medium)', marginTop: '8px' }}>
           {(['off', 'auto', 'manual'] as AiMode[]).map((m) => (
             <button
               key={m}
@@ -117,13 +117,13 @@ const SettingAudio: React.FC = () => {
               style={{
                 flex: 1,
                 padding: '12px 20px',
-                borderRadius: '8px',
+                borderRadius: 'var(--global-radius-small)',
                 position: 'relative',
                 cursor: 'pointer',
                 border: 'none',
                 background: 'none',
                 minHeight: '44px',
-                fontSize: 'var(--global-font-size-14px)',
+                fontSize: 'var(--global-text-medium)',
                 fontWeight: 600,
                 display: 'flex',
                 alignItems: 'center',
@@ -134,10 +134,10 @@ const SettingAudio: React.FC = () => {
               {aiMode === m && (
                 <motion.div
                   layoutId="activeAiTab"
-                  style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--global-color-accent)', borderRadius: '8px', zIndex: 0 }}
+                  style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--global-color-accent)', borderRadius: 'var(--global-radius-small)', zIndex: 0 }}
                 />
               )}
-              <span style={{ position: 'relative', zIndex: 1, fontSize: 'var(--global-font-size-14px)', fontWeight: 600 }}>{m.toUpperCase()}</span>
+              <span style={{ position: 'relative', zIndex: 1, fontSize: 'var(--global-text-medium)', fontWeight: 600 }}>{m.toUpperCase()}</span>
             </button>
           ))}
         </div>
@@ -145,7 +145,7 @@ const SettingAudio: React.FC = () => {
 
       <section className="stack-item settings-bundle-section global-card global-section global-card--padded">
         <div className="section-header">
-          <Music size={18} color="var(--global-color-accent)" />
+          <Music size={16} color="var(--global-color-accent)" />
           <span className="section-label"><span>Music Palette</span></span>
           <span className="section-value" translate="no">
             {selectedGenre || 'Default'}
@@ -168,11 +168,11 @@ const SettingAudio: React.FC = () => {
 
       <section className="stack-item settings-bundle-section global-card global-section global-card--padded">
         <div className="section-header">
-          <LayoutGrid size={18} color="var(--global-color-accent)" />
+          <LayoutGrid size={16} color="var(--global-color-accent)" />
           <span className="section-label"><span>Quick Menu Access</span></span>
           <span className="section-value" translate="no">{isQuickVisible ? 'ON' : 'OFF'}</span>
         </div>
-        <div style={{ display: 'flex', backgroundColor: 'var(--global-color-background)', padding: '4px', borderRadius: '12px', marginTop: '8px' }}>
+        <div style={{ display: 'flex', backgroundColor: 'var(--global-color-background)', padding: '4px', borderRadius: 'var(--global-radius-medium)', marginTop: '8px' }}>
           <button
             type="button"
             className={`quick-toggle-btn ${isQuickVisible ? 'active' : ''}`}
@@ -180,13 +180,13 @@ const SettingAudio: React.FC = () => {
             style={{
               flex: 1,
               padding: '12px 20px',
-              borderRadius: '8px',
+              borderRadius: 'var(--global-radius-small)',
               position: 'relative',
               cursor: 'pointer',
               border: 'none',
               background: 'none',
               minHeight: '44px',
-              fontSize: 'var(--global-font-size-14px)',
+              fontSize: 'var(--global-text-medium)',
               fontWeight: 600,
               display: 'flex',
               alignItems: 'center',
@@ -197,10 +197,10 @@ const SettingAudio: React.FC = () => {
             {isQuickVisible && (
               <motion.div
                 layoutId="activeQuickTab"
-                style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--global-color-accent)', borderRadius: '8px', zIndex: 0 }}
+                style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--global-color-accent)', borderRadius: 'var(--global-radius-small)', zIndex: 0 }}
               />
             )}
-            <span style={{ position: 'relative', zIndex: 1, fontSize: 'var(--global-font-size-14px)', fontWeight: 600 }}>SHOW QUICK MENU</span>
+            <span style={{ position: 'relative', zIndex: 1, fontSize: 'var(--global-text-medium)', fontWeight: 600 }}>SHOW QUICK MENU</span>
           </button>
         </div>
       </section>

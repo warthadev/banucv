@@ -142,7 +142,7 @@ export const HFAccountModal: React.FC<HFAccountModalProps> = ({
                 padding: "12px",
                 background: "rgba(16, 185, 129, 0.1)",
                 border: "1px solid #10b981",
-                borderRadius: "10px",
+                borderRadius: "var(--global-radius-medium)",
                 marginBottom: "16px",
                 textAlign: "center",
                 color: "#10b981"
@@ -153,7 +153,7 @@ export const HFAccountModal: React.FC<HFAccountModalProps> = ({
 
             <div className="cva-manual-container">
               <div className="cva-input-wrap">
-                <User size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--global-color-text-muted)', zIndex: 1 }} />
+                <User size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--global-color-text-muted)', zIndex: 1 }} />
                 <input
                   type="text"
                   placeholder="Username"
@@ -166,7 +166,7 @@ export const HFAccountModal: React.FC<HFAccountModalProps> = ({
               </div>
 
               <div className="cva-input-wrap">
-                <Key size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--global-color-text-muted)', zIndex: 1 }} />
+                <Key size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--global-color-text-muted)', zIndex: 1 }} />
                 <input
                   type={showToken ? "text" : "password"}
                   placeholder="API Token"
@@ -181,7 +181,7 @@ export const HFAccountModal: React.FC<HFAccountModalProps> = ({
                   className="cva-eye-btn"
                   aria-label={showToken ? "Hide token" : "Show token"}
                 >
-                  {showToken ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showToken ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
 
@@ -196,7 +196,7 @@ export const HFAccountModal: React.FC<HFAccountModalProps> = ({
               <div style={{
                 marginTop: '16px',
                 textAlign: 'center',
-                fontSize: 'var(--global-font-size-13px)',
+                fontSize: 'var(--global-text-medium)',
                 color: 'var(--global-color-text-secondary)'
               }}>
                 <span>Don't have an API token? </span>

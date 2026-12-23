@@ -65,7 +65,7 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: 50%;;
   transition: opacity 0.2s, transform 0.15s, background 0.2s, color 0.2s;
   flex-shrink: 0;
   padding: 0;
@@ -79,7 +79,7 @@
 .mediavideo-download-spinner {
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: 50%;;
   border: 2px solid var(--global-color-border);
   border-top-color: var(--global-color-accent);
   animation: mediavideo-download-spin 0.8s linear infinite;
@@ -110,7 +110,7 @@
   background: rgba(0, 0, 0, 0.5);
   border: none;
   color: #ffffff;
-  border-radius: 50%;
+  border-radius: 50%;;
   width: 64px;
   height: 64px;
   display: flex;
@@ -169,7 +169,7 @@
     #ffffff var(--progress-percent),
     rgba(255,255,255,0.3) var(--progress-percent)
   );
-  border-radius: 4px;
+  border-radius: var(--global-radius-small);
   outline: none;
   cursor: pointer;
   transition: height 0.15s;
@@ -185,7 +185,7 @@
   width: 14px;
   height: 14px;
   background: #ffffff;
-  border-radius: 50%;
+  border-radius: 50%;;
   cursor: pointer;
   transition: transform 0.1s;
   box-shadow: 0 0 4px rgba(0,0,0,0.5);
@@ -202,9 +202,9 @@
 }
 
 .mediavideo-time {
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   color: #ffffff;
-  font-family: inherit;
+  font-family: var(--font-family-ui);
   flex-shrink: 0;
   line-height: 1;
   display: inline-flex;
@@ -212,7 +212,7 @@
 }
 
 .mediavideo-time-sep {
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   color: #ffffff;
   opacity: 0.5;
   flex-shrink: 0;
@@ -233,7 +233,7 @@
 }
 
 .mediavideo-title {
-  font-size: var(--global-font-size-14px);
+  font-size: var(--global-text-medium);
   font-weight: 600;
   color: var(--global-color-text);
   margin-bottom: 8px;
@@ -243,16 +243,16 @@
 .mediavideo-info {
   display: flex;
   gap: 16px;
-  font-size: var(--global-font-size-12px);
+  font-size: var(--global-text-small);
   color: var(--global-color-text-muted);
   margin-bottom: 8px;
 }
 
 .mediavideo-caption {
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   color: var(--global-color-text-secondary);
   background: var(--global-color-surface);
-  border-radius: 8px;
+  border-radius: var(--global-radius-small);
   padding: 10px 14px;
   margin-top: 12px;
   white-space: pre-wrap;
@@ -350,7 +350,7 @@ body:has(.mediavideo-container.is-fullscreen) {
     gap: 8px;
   }
   .mediavideo-time {
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
   }
   .mediavideo-controls-right {
     gap: 8px;
@@ -419,14 +419,14 @@ body:has(.mediavideo-container.is-fullscreen) {
 }
 
 .mediavideo-codec-notice strong {
-  font-size: var(--global-font-size-15px);
+  font-size: var(--global-text-large);
   font-weight: 600;
 }
 
 .mediavideo-codec-notice p {
   margin: 0;
   max-width: 420px;
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.82);
 }
@@ -446,9 +446,9 @@ body:has(.mediavideo-container.is-fullscreen) {
   padding: 8px 14px;
   background: var(--global-color-accent);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--global-radius-small);
   color: var(--global-color-on-accent);
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s;
@@ -481,7 +481,7 @@ body:has(.mediavideo-container.is-fullscreen) {
   background: var(--global-color-surface);
   color: var(--global-color-text);
   border: 1px solid var(--global-color-border);
-  border-radius: 20px;
+  border-radius: var(--global-radius-xlarge);
   padding: 20px;
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.3);
 }
@@ -491,7 +491,7 @@ body:has(.mediavideo-container.is-fullscreen) {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
-  font-size: var(--global-font-size-15px);
+  font-size: var(--global-text-large);
   font-weight: 600;
 }
 
@@ -504,7 +504,7 @@ body:has(.mediavideo-container.is-fullscreen) {
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 50%;
+  border-radius: 50%;;
   color: var(--global-color-text);
   cursor: pointer;
 }
@@ -529,9 +529,9 @@ body:has(.mediavideo-container.is-fullscreen) {
   padding: 10px 12px;
   background: transparent;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--global-radius-small);
   color: var(--global-color-text) !important;
-  font-size: var(--global-font-size-13px);
+  font-size: var(--global-text-medium);
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -545,7 +545,7 @@ body:has(.mediavideo-container.is-fullscreen) {
 
 .mediavideo-ext-note {
   margin: 6px 4px 0;
-  font-size: var(--global-font-size-12px);
+  font-size: var(--global-text-small);
   line-height: 1.45;
   color: var(--global-color-text-muted);
 }
@@ -559,7 +559,7 @@ body:has(.mediavideo-container.is-fullscreen) {
     padding: 12px 16px;
   }
   .mediavideo-codec-notice p {
-    font-size: var(--global-font-size-12px);
+    font-size: var(--global-text-small);
   }
 }
 

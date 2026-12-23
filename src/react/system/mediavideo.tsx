@@ -715,7 +715,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         {(codecIssue || (error && isVideo)) && (
           <div className="mediavideo-codec-notice" onClick={(e) => e.stopPropagation()}>
             <div className="mediavideo-codec-inner">
-              <AlertTriangle size={30} />
+              <AlertTriangle size={32} />
               <strong>Video can't be displayed</strong>
               <p>
                 This file's video codec (e.g. HEVC/H.265 in MKV, or other unsupported codecs) isn't supported by your browser. Download it or watch it in another app.
@@ -733,7 +733,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         {isLoading && !codecIssue && !error && <Loading />}
 
         <button className={`mediavideo-center-play ${controlsVisible && !isLoading && !codecIssue && !error ? 'visible' : ''}`} onClick={handlePlayPause}>
-          {isPlaying ? <Pause size={30} fill="currentColor" /> : <Play size={30} fill="currentColor" />}
+          {isPlaying ? <Pause size={32} fill="currentColor" /> : <Play size={32} fill="currentColor" />}
         </button>
 
         {showControls && !error && !codecIssue && (
@@ -759,10 +759,10 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
               <div className="mediavideo-controls-right">
                 <button className="mediavideo-control-btn mediavideo-btn-transparent" onClick={handleToggleMute}>
-                  {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+                  {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
                 </button>
                 <button className="mediavideo-control-btn mediavideo-btn-transparent" onClick={handleFullscreenBtn}>
-                  <Maximize2 size={18} />
+                  <Maximize2 size={16} />
                 </button>
               </div>
             </div>

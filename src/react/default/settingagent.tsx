@@ -182,7 +182,7 @@ const SettingAgent: React.FC<SettingAgentProps> = ({ onLoadingChange = ignoreLoa
     return (
       <section className="stack-item settings-service-section setting-agent-card global-card global-section global-card--padded" aria-label="AI Agent · OpenRouter" aria-busy="true">
         <div className="setting-agent-loading global-inline-row global-inline-row--gap-8" role="status" aria-label="Loading OpenRouter settings">
-          <LoaderCircle size={18} className="setting-agent-spinner" />
+          <LoaderCircle size={16} className="setting-agent-spinner" />
         </div>
       </section>
     );
@@ -195,11 +195,11 @@ const SettingAgent: React.FC<SettingAgentProps> = ({ onLoadingChange = ignoreLoa
       ) : (
         <>
           {settingsError && (
-            <p className="setting-agent-error global-inline-row global-inline-row--gap-8" role="alert"><AlertCircle size={15} /> OpenRouter settings warning: {settingsError}</p>
+            <p className="setting-agent-error global-inline-row global-inline-row--gap-8" role="alert"><AlertCircle size={16} /> OpenRouter settings warning: {settingsError}</p>
           )}
           {credentials && (
             <div className="su-profile-card setting-agent-safe-status global-inline-row global-inline-row--gap-8">
-              <ShieldCheck size={17} aria-hidden="true" />
+              <ShieldCheck size={16} aria-hidden="true" />
               <span>
                 OpenRouter key connected for this account
                 <small>{credentials.migrationRequired
@@ -280,8 +280,8 @@ const SettingAgent: React.FC<SettingAgentProps> = ({ onLoadingChange = ignoreLoa
                 aria-live={saveResult.status === "error" ? "assertive" : "polite"}
               >
                 {saveResult.status === "error"
-                  ? <AlertCircle size={15} aria-hidden="true" />
-                  : <CheckCircle size={15} aria-hidden="true" />}
+                  ? <AlertCircle size={16} aria-hidden="true" />
+                  : <CheckCircle size={16} aria-hidden="true" />}
                 <span>{saveResult.message}</span>
               </p>
             )}

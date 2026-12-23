@@ -35,14 +35,14 @@ const Home: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   const features = [
-    { icon: <FiSmartphone size={22} />, title: "Mobile First", description: "Optimized for high performance mobile hardware with a minimalist software footprint" },
-    { icon: <FiZap size={22} />, title: "Supported High Speed", description: "Experience lightning fast Hot Module Replacement for near instant development cycles" },
-    { icon: <FiCode size={22} />, title: "Clean Architecture", description: "Modular code structure using centralized routing and advanced directory mapping" },
-    { icon: <FiMaximize size={22} />, title: "Fully Responsive", description: "Seamless layout transitions engineered for Desktop Tablet and Android displays" },
-    { icon: <FiUser size={22} />, title: "User Friendly", description: "Expertly crafted for a seamless experience a website built entirely through AI assistance" },
-    { icon: <FiMoon size={22} />, title: "Adaptive Theming", description: "Auto detects system preferences to switch between elegant Dark and Light modes" },
-    { icon: <FiShield size={22} />, title: "Advanced Security", description: "Robust data protection featuring secure dashboard routes and token based validation" },
-    { icon: <FiCpu size={22} />, title: "Low Overhead", description: "Sustainably engineered to maximize performance while minimizing CPU and RAM usage" }
+    { icon: <FiSmartphone size={24} />, title: "Mobile First", description: "Optimized for high performance mobile hardware with a minimalist software footprint" },
+    { icon: <FiZap size={24} />, title: "Supported High Speed", description: "Experience lightning fast Hot Module Replacement for near instant development cycles" },
+    { icon: <FiCode size={24} />, title: "Clean Architecture", description: "Modular code structure using centralized routing and advanced directory mapping" },
+    { icon: <FiMaximize size={24} />, title: "Fully Responsive", description: "Seamless layout transitions engineered for Desktop Tablet and Android displays" },
+    { icon: <FiUser size={24} />, title: "User Friendly", description: "Expertly crafted for a seamless experience a website built entirely through AI assistance" },
+    { icon: <FiMoon size={24} />, title: "Adaptive Theming", description: "Auto detects system preferences to switch between elegant Dark and Light modes" },
+    { icon: <FiShield size={24} />, title: "Advanced Security", description: "Robust data protection featuring secure dashboard routes and token based validation" },
+    { icon: <FiCpu size={24} />, title: "Low Overhead", description: "Sustainably engineered to maximize performance while minimizing CPU and RAM usage" }
   ];
 
   return (
@@ -77,7 +77,7 @@ const Home: React.FC = () => {
           ))}
 
           <FeatureCard 
-            icon={<FiLink size={22} />} 
+            icon={<FiLink size={24} />} 
             title="Quick Connect"
             description="Securely authenticate through official identity providers in a single tap"
           >

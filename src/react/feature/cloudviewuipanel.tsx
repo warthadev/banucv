@@ -51,7 +51,7 @@ export const DetailPanel: React.FC<{ file: CloudViewPanelFile | null; metadata?:
         <div className="cloudview-detail-header"><span>Properties</span></div>
         <div className="cloudview-detail-icon">
           <div className="cloudview-detail-icon-wrap" style={{ background: '#f59e0b20', color: '#f59e0b' }}>
-            <Folder size={36} />
+            <Folder size={32} />
           </div>
           <p className="cloudview-detail-fname">{sanitizedName}</p>
           <span className="cloudview-detail-ftype">Folder</span>
@@ -67,7 +67,7 @@ export const DetailPanel: React.FC<{ file: CloudViewPanelFile | null; metadata?:
       <div className="cloudview-detail-header"><span>Properties</span></div>
       <div className="cloudview-detail-icon">
         <div className="cloudview-detail-icon-wrap" style={{ background: getColor(file.media_type) + '20', color: getColor(file.media_type) }}>
-          <FileIcon type={file.media_type} size={36} />
+          <FileIcon type={file.media_type} size={32} />
         </div>
         <p className="cloudview-detail-fname">{sanitizedName}</p>
         <span className="cloudview-detail-ftype">{getLabel(file.media_type)}</span>
@@ -290,7 +290,7 @@ export const FilesPanel: React.FC<{
           {searchQuery && <button className="cloudview-search-clear" onClick={() => onSearchChange('')}>✕</button>}
         </div>
         <span className="cloudview-panel-count">{files.length} items</span>
-        {totalSize > 0 && <span className="cloudview-panel-size"><HardDrive size={13} />{formatBytes(totalSize)}</span>}
+        {totalSize > 0 && <span className="cloudview-panel-size"><HardDrive size={14} />{formatBytes(totalSize)}</span>}
         <div className="cloudview-toolbar-actions">
           {sourceType === 'telegram' ? (
             <button className="cloudview-toolbar-btn" onClick={onRefresh}><RefreshCw size={isMobile ? 14 : 15} /></button>
@@ -357,7 +357,7 @@ export const FilesPanel: React.FC<{
               <span className="cloudview-frow-main global-inline-row global-inline-row--gap-12">
                 {selecting && renderSelectionCheckbox(file, wide ? 18 : 22)}
                 <span className="cloudview-frow-icon">
-                  {isFolderItem ? <Folder size={18} /> : <FileIcon type={file.media_type} size={18} />}
+                  {isFolderItem ? <Folder size={16} /> : <FileIcon type={file.media_type} size={16} />}
                 </span>
                 <span className="cloudview-frow-text">
                   <span className="cloudview-frow-name">{sanitizeText(file.name)}</span>
@@ -417,7 +417,7 @@ export const FilesPanel: React.FC<{
                       sourceType === 'hf_dataset' && file._coverThumbUrl ? (
                         <>
                           <ThumbnailImage url={file._coverThumbUrl} alt={sanitizedName} type={file._coverType === 'video' ? 'video' : 'image'} iconType="folder" token={hfToken} fileSize={file._coverSize || 0} fileName={file._coverName || ''} fallbackUrl={file._coverStreamUrl} />
-                          <span className="cloudview-thumb-folder-mark"><Folder size={12} /></span>
+                          <span className="cloudview-thumb-folder-mark"><Folder size={14} /></span>
                         </>
                       ) : (
                         <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={isMobile ? 24 : 32} /></div>
@@ -520,7 +520,7 @@ export const FilesPanel: React.FC<{
                       sourceType === 'hf_dataset' && file._coverThumbUrl ? (
                         <>
                           <ThumbnailImage url={file._coverThumbUrl} alt={sanitizedName} type={file._coverType === 'video' ? 'video' : 'image'} iconType="folder" token={hfToken} fileSize={file._coverSize || 0} fileName={file._coverName || ''} fallbackUrl={file._coverStreamUrl} />
-                          <span className="cloudview-thumb-folder-mark"><Folder size={12} /></span>
+                          <span className="cloudview-thumb-folder-mark"><Folder size={14} /></span>
                         </>
                       ) : (
                         <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={isMobile ? 24 : 32} /></div>
@@ -634,7 +634,7 @@ export const FilesPanel: React.FC<{
                       sourceType === 'hf_dataset' && file._coverThumbUrl ? (
                         <>
                           <ThumbnailImage url={file._coverThumbUrl} alt={sanitizedName} type={file._coverType === 'video' ? 'video' : 'image'} iconType="folder" token={hfToken} fileSize={file._coverSize || 0} fileName={file._coverName || ''} fallbackUrl={file._coverStreamUrl} />
-                          <span className="cloudview-thumb-folder-mark"><Folder size={12} /></span>
+                          <span className="cloudview-thumb-folder-mark"><Folder size={14} /></span>
                         </>
                       ) : (
                         <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={isMobile ? 24 : 32} /></div>
@@ -704,7 +704,7 @@ export const PlayerPanel: React.FC<{
           <div className="cloudview-preview-icon" style={{ color: '#f59e0b' }}>
             <Folder size={56} />
           </div>
-          <p style={{ fontWeight: 600, fontSize: 'var(--global-font-size-18px)' }}>{sanitizeText(selectedFile.name)}</p>
+          <p style={{ fontWeight: 600, fontSize: 'var(--global-text-large)' }}>{sanitizeText(selectedFile.name)}</p>
           <span>Folder</span>
         </div>
       </div>
@@ -737,7 +737,7 @@ export const PlayerPanel: React.FC<{
           <div className="cloudview-preview-icon" style={{ color: getColor(selectedFile.media_type) }}>
             <ImageIcon size={56} />
           </div>
-          <p style={{ fontWeight: 600, fontSize: 'var(--global-font-size-18px)' }}>{sanitizeText(selectedFile.name)}</p>
+          <p style={{ fontWeight: 600, fontSize: 'var(--global-text-large)' }}>{sanitizeText(selectedFile.name)}</p>
           <span>Open the file from the image list to view it in slideshow</span>
         </div>
       </div>
@@ -783,7 +783,7 @@ export const PlayerPanel: React.FC<{
         <p>Preview not available</p>
         <span>{getLabel(selectedFile.media_type)}</span>
         {fileMetadata?.subtitleTracks && fileMetadata.subtitleTracks.length > 0 && (
-          <span style={{ fontSize: 'var(--global-font-size-12px)', color: 'var(--global-color-text-muted)' }}>
+          <span style={{ fontSize: 'var(--global-text-small)', color: 'var(--global-color-text-muted)' }}>
             Subtitles: {fileMetadata.subtitleTracks.map(t => sanitizeText(t.language)).join(', ')}
           </span>
         )}

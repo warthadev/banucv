@@ -46,7 +46,7 @@ const Navbar: React.FC = () => {
                       to={link.to} 
                       className={`nav-item-link ${isActive ? 'active-page' : ''}`}
                     >
-                      <link.icon size={18} /> 
+                      <link.icon size={16} /> 
                       <span className="link-text-visible">{link.label}</span>
                     </Link>
                   </li>
@@ -126,7 +126,7 @@ const Navbar: React.FC = () => {
                         className={`dropdown-link ${isActive ? 'active-page' : ''}`}
                         role="menuitem"
                       >
-                        <link.icon size={18} /> 
+                        <link.icon size={16} /> 
                         <span>{link.label}</span>
                       </Link>
                     </li>

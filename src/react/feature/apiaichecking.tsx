@@ -109,7 +109,7 @@ const AICheck: React.FC = () => {
                       exit={{ y: -20, opacity: 0 }}
                       className="aic-fetch-content global-inline-row global-inline-row--gap-8"
                     >
-                      <Loader2 className="animate-spin" size={18} />
+                      <Loader2 className="animate-spin" size={16} />
                       <motion.span
                         animate={{ opacity: [0.5, 1, 0.5] }}
                         transition={{ repeat: Infinity, duration: 1.5 }}
@@ -125,7 +125,7 @@ const AICheck: React.FC = () => {
                       exit={{ y: -20, opacity: 0 }}
                       className="aic-fetch-content global-inline-row global-inline-row--gap-8"
                     >
-                      <Play size={18} />
+                      <Play size={16} />
                       <span>Fetch Models</span>
                     </motion.div>
                   )}
@@ -140,7 +140,7 @@ const AICheck: React.FC = () => {
                   onClick={handleCopy} 
                   className={`aic-copy-btn ${copied ? "copied" : ""}`}
                 >
-                  {copied ? <Check size={18} /> : <Copy size={18} />}
+                  {copied ? <Check size={16} /> : <Copy size={16} />}
                   <span>{copied ? "Done" : "Copy"}</span>
                 </motion.button>
               )}
@@ -182,7 +182,7 @@ const AICheck: React.FC = () => {
                     <div className="aic-methods">
                       {model.supported_generation_methods?.map((method: string) => (
                         <span key={method} className="aic-method-chip">
-                          <Terminal size={10} />
+                          <Terminal size={14} />
                           {method}
                         </span>
                       ))}

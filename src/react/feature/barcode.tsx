@@ -162,7 +162,7 @@ const BarcodePage: React.FC = () => {
             disabled={finalValue === " "}
             whileTap={btnTapVariants}
           >
-            <Download size={18} className="barcode-download-icon" />
+            <Download size={16} className="barcode-download-icon" />
             Download HD PNG
           </motion.button>
         </motion.div>

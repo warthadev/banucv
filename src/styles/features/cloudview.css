@@ -5868,3 +5868,11 @@
     background: var(--global-color-surface);
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-count {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+}

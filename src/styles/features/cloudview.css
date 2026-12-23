@@ -5307,3 +5307,9 @@
     display: none;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudroot-bar {
+    padding-top: clamp(36px, 6vw, 64px);
+  }
+}

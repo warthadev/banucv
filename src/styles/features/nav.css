@@ -40,7 +40,7 @@
 }
 
 .nav-header--dashboard .nav-container-main {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 
 .nav-logo {

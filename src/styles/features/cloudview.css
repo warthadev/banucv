@@ -6190,3 +6190,31 @@
     border-top: none !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+  }
+
+  .cloudview-frow {
+    padding: 10px 16px !important;
+    min-height: 64px !important;
+  }
+
+  .cloudview-frow-chip {
+    display: none !important;
+  }
+
+  .cloudview-frow-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cloudview-frow-size {
+    color: var(--global-color-text-secondary) !important;
+  }
+}

@@ -392,7 +392,7 @@ export const FilesPanel: React.FC<{
               )}
               <span className="cloudview-frow-end">
                 <span className="cloudview-frow-size">{fileSize}</span>
-                {!showCols && !selecting && <ChevronRight size={16} className="cloudview-frow-chevron" />}
+                {!showCols && !selecting && isFolderItem && <ChevronRight size={16} className="cloudview-frow-chevron" />}
               </span>
             </motion.div>
           );

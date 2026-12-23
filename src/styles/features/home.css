@@ -334,3 +334,45 @@
     padding: 18px 12px;
   }
 }
+
+.home-card {
+  padding: 34px 0;
+}
+
+.home-card:hover {
+  background: transparent;
+  padding-left: 0;
+}
+
+.home-card::before {
+  left: auto;
+  right: 0;
+  top: 34px;
+}
+
+.card-icon-wrapper {
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.home-card:hover .card-icon-wrapper {
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .home-card {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 26px 0;
+  }
+
+  .home-card:hover {
+    padding-left: 0;
+  }
+
+  .home-card::before {
+    top: 26px;
+  }
+}

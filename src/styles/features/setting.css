@@ -1504,3 +1504,11 @@
   border: none;
   box-shadow: var(--global-shadow-popover);
 }
+
+.settings-header {
+  z-index: 100;
+}
+
+.settings-menu-list {
+  z-index: 1000;
+}

@@ -1766,3 +1766,7 @@
 .dash-tool-row:focus-within {
   border: 1px solid var(--global-color-text-secondary);
 }
+
+.dash-tool-row {
+  border-radius: 10px;
+}

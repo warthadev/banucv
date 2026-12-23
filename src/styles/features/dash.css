@@ -1064,3 +1064,10 @@
   color: var(--global-color-text-secondary);
   max-width: 580px;
 }
+
+.dash-tools .dash-tools-head .dash-tools-subtitle {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-size: var(--global-text-large) !important;
+  line-height: 1.7 !important;
+  color: var(--global-color-text-secondary) !important;
+}

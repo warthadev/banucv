@@ -1,7 +1,7 @@
 // src/pages/settingmemory.tsx
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
-import { AlertCircle, Brain, CheckCircle, LoaderCircle, Plus, Save, Trash2 } from "lucide-react";
+import { AlertCircle, Brain, CheckCircle, LoaderCircle, Plus, Trash2 } from "lucide-react";
 import { getAuth } from "@lib/firebase";
 import {
   addAgentMemory,
@@ -188,7 +188,7 @@ const SettingMemory: React.FC<SettingMemoryProps> = ({ onLoadingChange = ignoreL
               onClick={() => void handleSaveInstructions()}
               disabled={savingInstructions}
             >
-              {savingInstructions ? <LoaderCircle size={16} className="setting-agent-spinner" /> : <Save size={16} aria-hidden="true" />}
+              {savingInstructions ? <LoaderCircle size={16} className="setting-agent-spinner" /> : null}
               {savingInstructions ? "Saving…" : "Save instructions"}
             </button>
           </div>

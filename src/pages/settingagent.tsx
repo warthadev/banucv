@@ -1,7 +1,7 @@
 // src/pages/settingagent.tsx
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
-import { AlertCircle, Check, CheckCircle, Copy, Eye, EyeOff, LoaderCircle, Save, ShieldCheck } from "lucide-react";
+import { AlertCircle, Check, CheckCircle, Copy, Eye, EyeOff, LoaderCircle, ShieldCheck } from "lucide-react";
 import { getAuth } from "@lib/firebase";
 import { loadOpenRouterCredentials, saveOpenRouterCredentials, type OpenRouterCredentials } from "@lib/routerhelper";
 import useAgentModels, { ROUTER_CREDENTIAL_UPDATED_EVENT } from "@hooks/useagentmodels";
@@ -209,14 +209,14 @@ const SettingAgent: React.FC<SettingAgentProps> = ({ onLoadingChange = ignoreLoa
             </div>
           )}
 
-          <div className="setting-agent-form">
-            <label className="setting-agent-label" htmlFor="setting-openrouter-key">
-              OpenRouter API key
+          <div className="su-input-group">
+            <label className="su-input-label" htmlFor="setting-openrouter-key">
+              OPENROUTER API KEY
             </label>
-            <div className="su-list-item setting-agent-key-control">
+            <div className="su-input-wrapper settings-token-input-wrapper">
               <input
                 id="setting-openrouter-key"
-                className="setting-agent-input setting-agent-key-input"
+                className="setting-agent-input setting-sensitive-input"
                 type={showKey ? "text" : "password"}
                 name="openrouter-api-key"
                 value={apiKey}
@@ -232,7 +232,7 @@ const SettingAgent: React.FC<SettingAgentProps> = ({ onLoadingChange = ignoreLoa
                 required={!credentials}
               />
               <button
-                className="setting-agent-reveal-btn global-icon-button"
+                className="setting-eye-btn setting-agent-reveal-btn global-icon-button"
                 type="button"
                 onClick={() => setShowKey((current) => !current)}
                 aria-label={showKey ? "Hide saved OpenRouter API key" : "Reveal saved OpenRouter API key"}
@@ -242,14 +242,14 @@ const SettingAgent: React.FC<SettingAgentProps> = ({ onLoadingChange = ignoreLoa
                 {showKey ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
               </button>
               <button
-                className="su-copy-btn setting-agent-copy-btn global-icon-button"
+                className="su-copy-btn setting-agent-copy-btn settings-token-copy-button global-icon-button"
                 type="button"
                 onClick={() => void handleCopyApiKey()}
                 disabled={!apiKey}
                 aria-label={copyStatus === "copied" ? "OpenRouter API key copied to clipboard" : "Copy displayed OpenRouter API key"}
                 title="Copy API key"
               >
-                {copyStatus === "copied" ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                {copyStatus === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
               </button>
             </div>
             {copyStatus && (
@@ -270,7 +270,7 @@ const SettingAgent: React.FC<SettingAgentProps> = ({ onLoadingChange = ignoreLoa
               onClick={() => void handleSave()}
               disabled={saving}
             >
-              {saving ? <LoaderCircle size={16} className="setting-agent-spinner" /> : <Save size={16} aria-hidden="true" />}
+              {saving ? <LoaderCircle size={16} className="setting-agent-spinner" /> : null}
               {saving ? "Saving…" : "Save"}
             </button>
             {saveResult && (

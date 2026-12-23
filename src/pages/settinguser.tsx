@@ -5,7 +5,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import type { User } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import {
-  AlertCircle, CheckCircle, LoaderCircle, Save,
+  AlertCircle, CheckCircle, LoaderCircle,
   Mail, Calendar, MapPin, Smartphone, Globe, Clock, 
   Activity, Monitor, Phone, Cpu, Navigation, Wifi,
   Cloud, Copy, Eye, EyeOff, Check, KeyRound, ShieldCheck
@@ -659,7 +659,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
           onClick={() => void handleSave()}
           disabled={githubSaving || loading || !currentUser}
         >
-          {githubSaving ? <LoaderCircle size={16} className="setting-agent-spinner" /> : <Save size={16} aria-hidden="true" />}
+          {githubSaving ? <LoaderCircle size={16} className="setting-agent-spinner" /> : null}
           {githubSaving ? "Saving…" : "Save"}
         </button>
         {saveResult && (
@@ -746,7 +746,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
           {kaggleError && <p className="setting-agent-error global-inline-row global-inline-row--gap-8" role="alert"><AlertCircle size={16} />{kaggleError}</p>}
           <div className="settings-section-actions">
             <button className="setting-agent-primary settings-section-save-btn" type="button" onClick={() => void handleSaveKaggle()} disabled={kaggleSaving || kaggleLoading || !authReady || !currentUser}>
-              {kaggleSaving ? <LoaderCircle size={16} className="setting-agent-spinner" /> : <Save size={16} aria-hidden="true" />}
+              {kaggleSaving ? <LoaderCircle size={16} className="setting-agent-spinner" /> : null}
               {kaggleSaving ? "Saving…" : "Save"}
             </button>
             {kaggleMessage && <p className="settings-save-feedback" role="status"><CheckCircle size={16} aria-hidden="true" /><span>{kaggleMessage}</span></p>}
@@ -939,7 +939,7 @@ const SettingUser: React.FC<SettingUserProps> = ({ onLoadingChange }) => {
           onClick={() => void handleSaveCloudManager()}
           disabled={cloudSaving || loading || !currentUser || Boolean(error)}
         >
-          {cloudSaving ? <LoaderCircle size={16} className="setting-agent-spinner" /> : <Save size={16} aria-hidden="true" />}
+          {cloudSaving ? <LoaderCircle size={16} className="setting-agent-spinner" /> : null}
           {cloudSaving ? "Saving…" : "Save"}
         </button>
         {cloudSaveResult && (

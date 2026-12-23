@@ -1524,3 +1524,33 @@
 .volume-slider::-moz-range-thumb {
   opacity: 0;
 }
+
+.settings-page-container p,
+.settings-page-container span,
+.settings-page-container label,
+.settings-page-container input,
+.settings-page-container textarea,
+.settings-page-container select {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.settings-page-container .header-subtitle {
+  font-size: var(--global-text-large);
+  line-height: 1.7;
+}
+
+.settings-page-container .section-label,
+.settings-page-container .setting-agent-label,
+.settings-page-container .su-input-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.settings-page-container h2,
+.settings-page-container h3 {
+  font-size: 18px;
+  font-weight: 700;
+}

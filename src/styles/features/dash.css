@@ -1760,3 +1760,9 @@
 .dash-tools-filters {
   margin-top: 0;
 }
+
+.dash-tool-row:hover,
+.dash-tool-row:active,
+.dash-tool-row:focus-within {
+  border: 1px solid var(--global-color-text-secondary);
+}

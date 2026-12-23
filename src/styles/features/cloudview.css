@@ -5695,3 +5695,7 @@
   border: 1px solid var(--global-color-text-secondary) !important;
   background: var(--global-color-surface);
 }
+
+.cloudview-back-btn {
+  display: none;
+}

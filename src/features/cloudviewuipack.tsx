@@ -288,20 +288,20 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             <button className="cloudview-toolbar-btn" type="button" aria-label="Back" onClick={() => { if (currentPath && onGoBack) onGoBack(); else if (hfSelectedRepo && onBackToRepos) onBackToRepos(); else if (selectedChat) handleBackToChats(); else handleBackToRoot(); }}><ChevronLeft size={24} /></button>
             <button className="cloudview-toolbar-btn" type="button" aria-label="Menu" onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}</button>
             <AnimatePresence>{mobileMenuOpen && <><motion.div className="cloudview-mobile-menu-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={() => setMobileMenuOpen(false)} /><motion.div className="cloudview-mobile-menu" initial={{ x: -300 }} animate={{ x: 0 }} exit={{ x: -300 }} transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}>
-            <button className="cloudview-toolbar-btn" type="button" aria-label="Add folder" style={{ order: 4 }} onClick={() => window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: 'create' }))}><FolderPlus size={24} /><span>Add folder</span></button>
+            {(isInsideRepo || selectedChat) && <><button className="cloudview-toolbar-btn" type="button" aria-label="Add folder" style={{ order: 4 }} onClick={() => { setMobileMenuOpen(false); window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: sourceType === 'telegram' || isPublicView ? 'refresh' : 'create' })); }}><FolderPlus size={24} /><span>Add folder</span></button>
             <button className="cloudview-toolbar-btn" type="button" aria-label="Sort" style={{ order: 5 }} onClick={() => { setMobileMenuOpen(false); window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: 'sort' })); }}><ArrowUpDown size={24} /><span>Sort</span></button>
             <button className="cloudview-toolbar-btn" type="button" aria-label="View" style={{ order: 6 }} onClick={() => window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: 'view' }))}>{viewMode === 'list' ? <List size={24} /> : viewMode === 'grid' ? <LayoutGrid size={24} /> : viewMode === 'poster' ? <RectangleVertical size={24} /> : <ImageIcon size={24} />}<span>View</span></button>
-            <span className="cloudview-mobile-count">
+            </>}<span className="cloudview-mobile-count">
               {mobileView === 'chats' ? (sourceType === 'telegram' ? `${dialogs.length} chats` : `${hfRepos.length} repos`) : `${sortedFiles.length} items${totalSize > 0 ? ` · ${formatBytes(totalSize)}` : ''}`}
             </span>
-            <button className="cloudview-toolbar-btn" onClick={handleBackToRoot} title="Home" style={{ order: 1 }}><Home size={24} /><span>Home</span></button>
+            <button className="cloudview-toolbar-btn" onClick={() => { setMobileMenuOpen(false); handleBackToRoot(); }} title="Home" style={{ order: 1 }}><Home size={24} /><span>Home</span></button>
             {sourceType === 'hf_dataset' && !isPublicView && !isInsideRepo ? (
-              <button className="cloudview-toolbar-btn" onClick={onAddRepo} title="Add repository" style={{ order: 2 }}><Plus size={24} /><span>Add repository</span></button>
+              <button className="cloudview-toolbar-btn" onClick={() => { setMobileMenuOpen(false); onAddRepo?.(); }} title="Add repository" style={{ order: 2 }}><Plus size={24} /><span>Add repository</span></button>
             ) : sourceType === 'telegram' ? (
-              <button className="cloudview-toolbar-btn" onClick={fetchDialogs} style={{ order: 2 }}><RefreshCw size={24} /><span>Refresh</span></button>
+              <button className="cloudview-toolbar-btn" onClick={() => { setMobileMenuOpen(false); fetchDialogs(); }} style={{ order: 2 }}><RefreshCw size={24} /><span>Refresh</span></button>
             ) : null}
-            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ order: 3 }}><Search size={24} /><span>Search repository</span></button>}
-            {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ order: 7 }}><LogOut size={24} /><span>Logout</span></button>}
+            {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={() => { setMobileMenuOpen(false); handleOpenHFSearch(); }} title="Search Hugging Face" style={{ order: 3 }}><Search size={24} /><span>Search repository</span></button>}
+            {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={() => { setMobileMenuOpen(false); handleLogout(); }} style={{ order: 7 }}><LogOut size={24} /><span>Logout</span></button>}
             </motion.div></>}</AnimatePresence>
           </div>
         </header>

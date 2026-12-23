@@ -5705,3 +5705,11 @@
     display: inline-flex;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-header button,
+  .cloudview-toolbar-btn,
+  .cloudview-frow-icon {
+    border-radius: 16px !important;
+  }
+}

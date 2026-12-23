@@ -5784,3 +5784,10 @@
     padding-bottom: 18px !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-header {
+    padding-top: 16px !important;
+    padding-bottom: 12px !important;
+  }
+}

@@ -5932,3 +5932,12 @@
     box-shadow: none;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 999;
+  }
+}

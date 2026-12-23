@@ -1848,3 +1848,7 @@
 .dash-tools-search {
   gap: 14px;
 }
+
+.dash-tools-toolbar {
+  padding-bottom: 8px;
+}

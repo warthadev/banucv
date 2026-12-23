@@ -1717,3 +1717,13 @@
 .dash-tool-head {
   margin-bottom: 12px;
 }
+
+.dash-tool-head {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+.dash-tool-name {
+  text-align: left;
+}

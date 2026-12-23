@@ -5674,3 +5674,17 @@
   height: 44px;
   border-radius: 16px;
 }
+
+.cloudview-mobile-header button,
+.cloudview-titlebar button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--global-color-text-secondary);
+  border-radius: 16px;
+}
+
+.cloudview-mobile-header button .lucide,
+.cloudview-titlebar button .lucide {
+  width: 24px;
+  height: 24px;
+}

@@ -879,3 +879,7 @@
   color: var(--global-color-text);
   border-color: var(--global-color-text-secondary);
 }
+
+.dash-tools-title {
+  font-size: clamp(44px, 7vw, 76px);
+}

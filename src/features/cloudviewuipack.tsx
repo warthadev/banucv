@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Hash, Users, Home, Plus, Search, RefreshCw, LogOut,
-  AlertCircle, Check, PanelLeftOpen, PanelLeftClose, Info, ChevronRight
+  AlertCircle, Check, PanelLeftOpen, PanelLeftClose, Info, ChevronRight, Menu, X
 } from 'lucide-react';
 import Loading from '@ui/loading';
 import { HFSearchModal } from '@ui/hfsearchmodal';
@@ -153,6 +153,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
   const [uncontrolledSidebarWidth, setUncontrolledSidebarWidth] = useState(sidebarWidth || 220);
   const internalSidebarWidth = sidebarWidth ?? uncontrolledSidebarWidth;
   const [hfSearchOpen, setHfSearchOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const scrollAllToTop = useCallback(() => {
     window.scrollTo(0, 0);
@@ -271,7 +272,9 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
           <div className="cloudview-mobile-header-left" style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 0, overflow: 'hidden' }}>{renderBreadcrumb(true)}</div>
           </div>
-          <div className="cloudview-mobile-header-right" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          <div className="cloudview-mobile-header-right" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, position: 'relative' }}>
+            <button className="cloudview-toolbar-btn" type="button" aria-label="Menu" onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}</button>
+            {mobileMenuOpen && <div className="cloudview-mobile-menu">
             <span className="cloudview-mobile-count" style={{ fontSize: 'var(--global-text-small)', color: 'var(--global-color-text-muted)', whiteSpace: 'nowrap' }}>
               {sourceType === 'telegram' ? (mobileView === 'chats' ? `${dialogs.length} chats` : '') : (mobileView === 'chats' ? `${hfRepos.length} repos` : '')}
             </span>
@@ -283,6 +286,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             ) : null}
             {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Search size={16} /></button>}
             {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><LogOut size={16} /></button>}
+            </div>}
           </div>
         </header>
 

@@ -5713,3 +5713,10 @@
     border-radius: 16px !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-header {
+    padding: clamp(36px, 6vw, 64px) 16px 18px;
+    gap: 12px;
+  }
+}

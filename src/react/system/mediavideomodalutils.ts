@@ -99,12 +99,57 @@ const fetchToBlobWithName = async (
 };
 
 
+const clickDownloadLink = (href: string, filename: string) => {
+  const a = document.createElement('a');
+  a.href = href;
+  a.download = cleanFilename(filename);
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+};
+
+const isHfDownloadUrl = (url: string): boolean => {
+  try {
+    const host = new URL(url, window.location.href).hostname.toLowerCase();
+    return host === 'huggingface.co' || host === 'hf.co';
+  } catch {
+    return false;
+  }
+};
+
 export const downloadMediaWithName = async (
   item: { name?: string; url: string },
   token?: string,
   signal?: AbortSignal
 ): Promise<void> => {
   const filename = resolveDownloadFilename(item);
+  const API_BASE = getActiveBase();
+  try {
+    if (isHfDownloadUrl(item.url)) {
+      const res = await fetch(`${API_BASE}/proxy/download-link`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: item.url, token: token || '', filename }),
+        signal,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data?.path) throw new Error('NO_PATH');
+      clickDownloadLink(`${API_BASE}${data.path}`, filename);
+      return;
+    }
+    if (!token) {
+      const params = new URLSearchParams();
+      params.set('url', item.url);
+      params.set('filename', filename);
+      clickDownloadLink(`${API_BASE}/proxy/download?${params.toString()}`, filename);
+      return;
+    }
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') throw err;
+    console.warn('[download] direct download gagal, fallback blob:', err);
+  }
   await fetchToBlobWithName(item.url, token, filename, signal);
 };
 

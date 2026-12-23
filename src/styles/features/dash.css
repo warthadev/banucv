@@ -1004,3 +1004,8 @@
 .dash-tools-title {
   font-size: clamp(28px, 4vw, 36px);
 }
+
+.dash-tools-title,
+.dash-tool-name {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

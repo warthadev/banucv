@@ -429,7 +429,6 @@ export const FilesPanel: React.FC<{
                       sourceType === 'hf_dataset' && file._coverThumbUrl ? (
                         <>
                           <ThumbnailImage url={file._coverThumbUrl} alt={sanitizedName} type={file._coverType === 'video' ? 'video' : 'image'} iconType="folder" token={hfToken} fileSize={file._coverSize || 0} fileName={file._coverName || ''} fallbackUrl={file._coverStreamUrl} />
-                          <span className="cloudview-thumb-folder-mark"><Folder size={14} /></span>
                         </>
                       ) : (
                         <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={isMobile ? 24 : 32} /></div>
@@ -532,7 +531,6 @@ export const FilesPanel: React.FC<{
                       sourceType === 'hf_dataset' && file._coverThumbUrl ? (
                         <>
                           <ThumbnailImage url={file._coverThumbUrl} alt={sanitizedName} type={file._coverType === 'video' ? 'video' : 'image'} iconType="folder" token={hfToken} fileSize={file._coverSize || 0} fileName={file._coverName || ''} fallbackUrl={file._coverStreamUrl} />
-                          <span className="cloudview-thumb-folder-mark"><Folder size={14} /></span>
                         </>
                       ) : (
                         <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={isMobile ? 24 : 32} /></div>
@@ -646,7 +644,6 @@ export const FilesPanel: React.FC<{
                       sourceType === 'hf_dataset' && file._coverThumbUrl ? (
                         <>
                           <ThumbnailImage url={file._coverThumbUrl} alt={sanitizedName} type={file._coverType === 'video' ? 'video' : 'image'} iconType="folder" token={hfToken} fileSize={file._coverSize || 0} fileName={file._coverName || ''} fallbackUrl={file._coverStreamUrl} />
-                          <span className="cloudview-thumb-folder-mark"><Folder size={14} /></span>
                         </>
                       ) : (
                         <div className="cloudview-thumb-fallback" style={{ background: '#f59e0b18', color: '#f59e0b' }}><Folder size={isMobile ? 24 : 32} /></div>

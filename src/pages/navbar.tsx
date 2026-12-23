@@ -21,7 +21,6 @@ const Navbar: React.FC = () => {
     closeMenu
   } = useNavbar();
 
-  const isDashboard = location.pathname === "/dashboard";
 
   const handleFullLogout = () => {
     setIsPlaying(false);

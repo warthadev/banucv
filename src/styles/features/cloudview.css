@@ -6093,3 +6093,20 @@
     height: 20px !important;
   }
 }
+
+.cloudview-breadcrumb,
+.cloudview-bc-item {
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.cloudview-breadcrumb {
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+}
+
+.cloudview-bc-file-name {
+  max-width: none !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}

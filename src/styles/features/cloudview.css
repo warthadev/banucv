@@ -5544,3 +5544,7 @@
   min-width: 0;
   width: auto;
 }
+
+.cva-phone-input {
+  background: transparent !important;
+}

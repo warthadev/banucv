@@ -5797,3 +5797,13 @@
     display: none;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-panel-toolbar {
+    gap: 8px;
+  }
+
+  .cloudview-toolbar-actions {
+    display: none !important;
+  }
+}

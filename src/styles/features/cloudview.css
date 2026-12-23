@@ -5207,3 +5207,35 @@
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+.cloudview-container,
+.cloudview-container * {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.cloudview-container h1,
+.cloudview-container h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.cloudview-container button {
+  border-radius: 16px;
+}
+
+.cloudview-file-grid-card,
+.cloudview-file-poster-card,
+.cloudview-file-thumb-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.dark .cloudview-file-grid-card,
+.dark .cloudview-file-poster-card,
+.dark .cloudview-file-thumb-card {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}

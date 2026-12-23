@@ -1733,3 +1733,13 @@
   border-radius: 16px;
   padding: 24px;
 }
+
+.dash-tools .dash-tool-row .dash-tool-head {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+.dash-tools .dash-tool-row .dash-tool-name {
+  margin-right: auto !important;
+  text-align: left !important;
+}

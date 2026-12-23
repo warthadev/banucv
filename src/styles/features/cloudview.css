@@ -6236,3 +6236,14 @@
 .cloudview-grid-card-body {
   background: linear-gradient(180deg, color-mix(in srgb, var(--global-color-card-accent) 22%, var(--global-color-surface)) 0%, var(--global-color-surface) 55%, var(--global-color-background) 100%) !important;
 }
+
+.cloudview-poster-info,
+.cloudview-thumb-info,
+.cloudview-grid-card-body {
+  background: var(--global-color-surface) !important;
+}
+
+.cloudview-poster-media,
+.cloudview-thumb-preview {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--global-color-card-accent) 28%, var(--global-color-surface)) 0%, var(--global-color-surface) 100%) !important;
+}

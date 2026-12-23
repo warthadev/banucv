@@ -86,7 +86,7 @@ const Dash: React.FC<{ mode?: "tools" | "support" }> = ({ mode = "tools" }) => {
       )}
 
       <footer className="home-footer" style={{ position: "relative", zIndex: 1 }}>
-        <p>© {currentYear} WarthaDev • Engineering with Passion</p>
+        <p>© {currentYear}{" "}WarthaDev • Engineering with Passion</p>
       </footer>
     </div>
   );

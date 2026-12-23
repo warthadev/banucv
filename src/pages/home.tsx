@@ -110,7 +110,7 @@ const Home: React.FC = () => {
       </main>
 
       <footer className="home-footer">
-        <p>© {currentYear} WarthaDev • Engineering with Passion</p>
+        <p>© {currentYear}{" "}WarthaDev • Engineering with Passion</p>
       </footer>
     </div>
   );

@@ -126,3 +126,27 @@
     width: 100%;
   }
 }
+
+.aic-hero-wrapper .home-title {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.aic-hero-wrapper .home-subtitle {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--global-text-large);
+  line-height: 1.7;
+  color: var(--global-color-text-secondary);
+}
+
+.aic-fetch-btn,
+.aic-copy-btn,
+.aic-error-card,
+.aic-hero-wrapper .home-card,
+.aic-method-chip,
+.card-icon-wrapper {
+  border-radius: 16px;
+}

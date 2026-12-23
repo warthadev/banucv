@@ -290,7 +290,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
               <button className="cloudview-toolbar-btn" onClick={fetchDialogs} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><RefreshCw size={16} /></button>
             ) : null}
             {showHFSearchBtn && <button className="cloudview-toolbar-btn" onClick={handleOpenHFSearch} title="Search Hugging Face" style={{ order: 2, padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Search size={16} /></button>}
-            {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><LogOut size={16} /></button>}
+            {clearSession && !isPublicView && <button className="cloudview-toolbar-btn" onClick={handleLogout} style={{ order: 6, padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><LogOut size={16} /></button>}
             </div>}
           </div>
         </header>

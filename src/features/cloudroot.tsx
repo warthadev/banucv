@@ -23,7 +23,6 @@ import { HFAccountModal } from '@ui/hfaccountmodal';
 import { TelegramIcon, HuggingFaceIcon } from '@ui/icon';
 import Loading from '@ui/loading';
 import { auth, db } from '@lib/firebase';
-import { getActiveBase } from '@lib/api';
 import { doc, updateDoc, arrayUnion } from 'firebase/firestore';
 import { toast } from 'sonner';
 

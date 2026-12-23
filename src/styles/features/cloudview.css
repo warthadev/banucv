@@ -6001,3 +6001,9 @@
     display: none !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-header {
+    border-bottom: none !important;
+  }
+}

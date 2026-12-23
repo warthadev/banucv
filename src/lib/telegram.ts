@@ -71,6 +71,7 @@ const typeColor: Record<string, string> = {
   poll: '#2980b9',
   document: '#7f8c8d',
   text: '#95a5a6',
+  folder: '#f59e0b',
 };
 
 export const getColor = (t: string): string => typeColor[t] || '#95a5a6';

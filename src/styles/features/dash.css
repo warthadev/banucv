@@ -1683,3 +1683,29 @@
     top: -8px;
   }
 }
+
+@media (max-width: 600px) {
+  .dash-tools-menu > button {
+    transition: transform 180ms ease, background-color 180ms ease;
+  }
+
+  .dash-tools-menu > button:active {
+    transform: scale(0.94);
+  }
+
+  .dash-tools-menu nav {
+    transform-origin: top right;
+    animation: dash-menu-in 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes dash-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}

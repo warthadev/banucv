@@ -124,7 +124,7 @@ const Quick: React.FC = () => {
   }, []);
 
   const clampPosition = useCallback((pos: { x: number; y: number }) => {
-    const btnSize = screenSize === 'mobile' ? 48 : 54;
+    const btnSize = 44;
     const padding = 10;
     const maxX = window.innerWidth - btnSize - padding;
     const maxY = window.innerHeight - btnSize - padding;
@@ -355,7 +355,7 @@ const Quick: React.FC = () => {
     return style;
   };
 
-  const btnSize = screenSize === 'mobile' ? 48 : 54;
+  const btnSize = 44;
   const padding = 10;
   const maxX = window.innerWidth - btnSize - padding;
   const maxY = window.innerHeight - btnSize - padding;

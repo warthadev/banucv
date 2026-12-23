@@ -346,3 +346,7 @@
     height: 16px;
   }
 }
+
+.quick-toggle-btn {
+  border-radius: 16px;
+}

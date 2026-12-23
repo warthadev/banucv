@@ -154,3 +154,97 @@
 .aic-hero-wrapper .home-title {
   text-align: center;
 }
+
+.aic-page {
+  min-height: 100dvh;
+  background: var(--global-color-background);
+  color: var(--global-color-text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.aic-main {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding: clamp(36px, 6vw, 64px) 20px 64px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+  .aic-main {
+    padding-inline: 40px;
+  }
+}
+
+.aic-title {
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.aic-subtitle {
+  font-size: var(--global-text-large);
+  line-height: 1.7;
+  color: var(--global-color-text-secondary);
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+
+.aic-fetch-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 800px) {
+  .aic-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aic-card {
+  border: 1px solid var(--global-color-text-secondary);
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--global-color-surface);
+}
+
+.aic-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.aic-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--global-color-text-secondary);
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.aic-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.aic-card-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--global-color-text-secondary);
+}

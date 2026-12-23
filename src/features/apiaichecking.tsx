@@ -81,16 +81,16 @@ const AICheck: React.FC = () => {
   };
 
   return (
-    <div className="home-container global-page">
-      <main className="home-hero">
+    <div className="aic-page">
+      <main className="aic-main">
         <motion.div
           variants={heroVariants}
           initial="initial"
           animate="animate"
           className="aic-hero-wrapper"
         >
-          <h1 className="home-title">OpenRouter Free Model Check</h1>
-          <p className="home-subtitle">Check the live free-model catalog available to this signed-in account&apos;s OpenRouter API key.</p>
+          <h1 className="aic-title">OpenRouter Free Model Check</h1>
+          <p className="aic-subtitle">Check the live free-model catalog available to this signed-in account&apos;s OpenRouter API key.</p>
 
           <div className="aic-controls">
             <div className="aic-actions">
@@ -107,7 +107,7 @@ const AICheck: React.FC = () => {
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: -20, opacity: 0 }}
-                      className="aic-fetch-content global-inline-row global-inline-row--gap-8"
+                      className="aic-fetch-content"
                     >
                       <Loader2 className="animate-spin" size={16} />
                       <motion.span
@@ -123,7 +123,7 @@ const AICheck: React.FC = () => {
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: -20, opacity: 0 }}
-                      className="aic-fetch-content global-inline-row global-inline-row--gap-8"
+                      className="aic-fetch-content"
                     >
                       <Play size={16} />
                       <span>Fetch Models</span>
@@ -153,13 +153,13 @@ const AICheck: React.FC = () => {
                 initial={{ opacity: 0, y: 10 }} 
                 animate={{ opacity: 1, y: 0 }} 
                 exit={{ opacity: 0, scale: 0.95 }} 
-                className="home-card aic-error-card global-card global-card--padded"
+                className="aic-card aic-error-card"
               >
-                <div className="card-header">
+                <div className="aic-card-head">
                   <AlertCircle color="#ff4d4d" size={20} />
-                  <h3 className="home-card-title" style={{ color: '#ff4d4d' }}>Failed</h3>
+                  <h3 className="aic-card-title" style={{ color: '#ff4d4d' }}>Failed</h3>
                 </div>
-                <p className="home-card-text">{errorMessage}</p>
+                <p className="aic-card-text">{errorMessage}</p>
               </motion.div>
             )}
 
@@ -169,15 +169,15 @@ const AICheck: React.FC = () => {
                 variants={listContainerVariants}
                 initial="hidden"
                 animate="visible"
-                className="home-grid global-responsive-grid"
+                className="aic-grid"
               >
                 {currentModels.map((model) => (
-                  <motion.div key={model.name} variants={listItemVariants} className="home-card global-card global-card--padded">
-                    <div className="card-header">
-                      <div className="card-icon-wrapper"><Cpu size={20} /></div>
-                      <h3 className="home-card-title">{model.name?.replace('models/', '') || ''}</h3>
+                  <motion.div key={model.name} variants={listItemVariants} className="aic-card">
+                    <div className="aic-card-head">
+                      <div className="aic-card-icon"><Cpu size={20} /></div>
+                      <h3 className="aic-card-title">{model.name?.replace('models/', '') || ''}</h3>
                     </div>
-                    <p className="home-card-text aic-model-desc">{model.description}</p>
+                    <p className="aic-card-text aic-model-desc">{model.description}</p>
                     
                     <div className="aic-methods">
                       {model.supported_generation_methods?.map((method: string) => (

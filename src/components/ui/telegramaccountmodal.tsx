@@ -299,7 +299,7 @@ export const TelegramAccountModal: React.FC<TelegramAccountModalProps> = ({
   }, []);
 
   const handleSendCode = useCallback(async () => {
-    const fullPhoneNumber = `${selectedCountry.code}${phoneNumber}`;
+    const fullPhoneNumber = `${selectedCountry.code}${phoneNumber.replace(/\D/g, "").replace(/^0+/, "")}`;
 
     if (!phoneNumber.trim()) {
       setError("Phone number required");
@@ -341,7 +341,7 @@ export const TelegramAccountModal: React.FC<TelegramAccountModalProps> = ({
   }, [selectedCountry.code, phoneNumber, isValidPhoneNumber]);
 
   const handleVerifyCode = useCallback(async () => {
-    const fullPhoneNumber = `${selectedCountry.code}${phoneNumber}`;
+    const fullPhoneNumber = `${selectedCountry.code}${phoneNumber.replace(/\D/g, "").replace(/^0+/, "")}`;
 
     if (!code.trim()) {
       setError("Verification code required");

@@ -375,3 +375,23 @@
   line-height: 1.65;
   color: var(--global-color-text-secondary);
 }
+
+.aic-search {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.aic-count {
+  margin: 16px 0 20px;
+  text-align: left;
+}
+
+.aic-card {
+  height: auto;
+  min-height: 0;
+  padding: 18px 20px;
+}
+
+.aic-card-head {
+  margin-bottom: 0;
+}

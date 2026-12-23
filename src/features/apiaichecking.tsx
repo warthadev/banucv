@@ -106,23 +106,6 @@ const AICheck: React.FC = () => {
                 className={`aic-fetch-btn ${status === "loading" || isFetching ? "loading" : ""}`}
                 whileTap={{ scale: 0.98 }}
               >
-                {models.length > 0 && (
-            <>
-              <label className="aic-search">
-                <span>Search models</span>
-                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by model name" />
-              </label>
-              <p className="aic-count">Showing {currentModels.length} of {models.length} models</p>
-            </>
-          )}
-
-          {models.length === 0 && status !== "error" && (
-            <div className="aic-empty">
-              <strong>No models loaded yet</strong>
-              <p>Fetch the catalog to see every free model available to this account, then search and copy the list.</p>
-            </div>
-          )}
-
           <AnimatePresence mode="wait">
                   {status === "loading" || isFetching ? (
                     <motion.div
@@ -164,7 +147,7 @@ const AICheck: React.FC = () => {
                   className={`aic-copy-btn ${copied ? "copied" : ""}`}
                 >
                   {copied ? <Check size={16} /> : <Copy size={16} />}
-                  <span>{copied ? "Done" : "Copy"}</span>
+                  <span>{copied ? "Copied" : "Copy model list"}</span>
                 </motion.button>
               )}
             </div>

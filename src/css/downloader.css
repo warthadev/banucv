@@ -134,7 +134,6 @@
 }
 
 .downloader-hf-inline .cloudview-transfer-select-menu {
-  height: min(240px, 45dvh);
   max-height: min(240px, 45dvh);
   overflow-y: auto !important;
   padding: 4px;

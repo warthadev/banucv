@@ -3320,7 +3320,6 @@
 }
 
 .cloudview-modal--transfer .cloudview-transfer-select-menu {
-  height: min(320px, 45dvh);
   max-height: min(320px, 45dvh);
   padding: 6px;
   border-radius: 10px;
@@ -3430,7 +3429,6 @@
   .cloudview-modal--transfer .cloudview-transfer-select-menu {
     top: auto;
     bottom: calc(100% + 4px);
-    height: min(320px, 45dvh);
     max-height: min(320px, 45dvh);
   }
 

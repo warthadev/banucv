@@ -402,7 +402,7 @@ export const ThumbnailImage: React.FC<ThumbnailImageProps> = ({ url, alt, type, 
   const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => { setLoading(false); setError(true); }, 8000);
+    const timer = setTimeout(() => { setLoading(false); setError(true); }, 30000);
     return () => clearTimeout(timer);
   }, [activeUrl]);
 

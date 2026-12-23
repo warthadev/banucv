@@ -1947,3 +1947,18 @@
   border: none !important;
   outline: none !important;
 }
+
+.dash-tool-row:hover,
+.dash-tool-row:active,
+.dash-tool-row:focus,
+.dash-tool-row:focus-within {
+  transform: none !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .dash-tool-row:hover,
+.dark .dash-tool-row:active,
+.dark .dash-tool-row:focus,
+.dark .dash-tool-row:focus-within {
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}

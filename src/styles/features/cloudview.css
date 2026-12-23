@@ -5821,3 +5821,10 @@
     font-size: clamp(20px, 5vw, 24px) !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-bc-current,
+  .cloudview-bc-file-name {
+    font-size: 18px !important;
+  }
+}

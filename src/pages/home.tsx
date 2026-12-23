@@ -64,9 +64,6 @@ const Home: React.FC = () => {
             <Link className="home-cta home-cta--primary" to="/login">Sign in</Link>
             <Link className="home-cta" to="/cloudview">Open Cloud Manager</Link>
           </div>
-            <div><strong>3</strong><span>Cloud sources</span></div>
-            <div><strong>24/7</strong><span>Always ready</span></div>
-          </div>
         </motion.div>
 
         <div className="home-section-head">

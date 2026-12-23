@@ -29,7 +29,7 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <header className={`nav-header${isDashboard ? " nav-header--static nav-header--dashboard" : ""}`}>
+    <header className="nav-header">
       <div className="nav-container-main">
         <Link to="/dashboard" className="nav-logo">
           <span>WARTHA SENSEI</span>

@@ -18,6 +18,7 @@ import {
   RenameRepoModal, DeleteRepoModal, AddRepoModal, SquashRepoModal, VisibilityRepoModal
 } from '@ui/repomodals';
 import { CHAT_ACCENT, sanitizeText } from '@lib/cloudviewuiconfig';
+import { formatBytes } from '@lib/global';
 
 const toTelegramId = (id: string | number): number => (typeof id === 'number' ? id : Number(id));
 
@@ -279,8 +280,8 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
             <button className="cloudview-toolbar-btn" type="button" aria-label="Add folder" onClick={() => window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: 'create' }))}><FolderPlus size={24} /></button>
             <button className="cloudview-toolbar-btn" type="button" aria-label="Sort" onClick={() => window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: 'sort' }))}><ArrowUpDown size={24} /></button>
             <button className="cloudview-toolbar-btn" type="button" aria-label="View" onClick={() => window.dispatchEvent(new CustomEvent('cloud-toolbar', { detail: 'view' }))}><LayoutGrid size={24} /></button>
-            <span className="cloudview-mobile-count" style={{ fontSize: 'var(--global-text-small)', color: 'var(--global-color-text-muted)', whiteSpace: 'nowrap' }}>
-              {sourceType === 'telegram' ? (mobileView === 'chats' ? `${dialogs.length} chats` : '') : (mobileView === 'chats' ? `${hfRepos.length} repos` : '')}
+            <span className="cloudview-mobile-count">
+              {mobileView === 'chats' ? (sourceType === 'telegram' ? `${dialogs.length} chats` : `${hfRepos.length} repos`) : `${sortedFiles.length} items${totalSize > 0 ? ` · ${formatBytes(totalSize)}` : ''}`}
             </span>
             <button className="cloudview-toolbar-btn" onClick={handleBackToRoot} title="Home" style={{ padding: '5px 8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', borderRadius: 'var(--global-radius-small)', color: 'var(--global-color-text-secondary)', cursor: 'pointer' }}><Home size={16} /></button>
             {sourceType === 'hf_dataset' && !isPublicView && !isInsideRepo ? (

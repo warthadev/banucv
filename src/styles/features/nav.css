@@ -331,3 +331,8 @@
 .nav-header--dashboard {
   background: linear-gradient(to bottom, var(--global-color-background) 78%, transparent) !important;
 }
+
+.nav-header--dashboard {
+  background: var(--global-color-background) !important;
+  padding-bottom: 12px;
+}

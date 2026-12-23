@@ -5924,3 +5924,11 @@
     margin-top: auto;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-mobile-menu .cloudview-toolbar-btn {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none;
+  }
+}

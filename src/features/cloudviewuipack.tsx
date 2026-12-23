@@ -424,7 +424,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
         </main>
         <AnimatePresence>
           {showDetail && selectedFile && (
-            <motion.aside className="cloudview-detail-pane" initial={{ width: 0, opacity: 0 }} animate={{ width: isTablet ? 220 : 260, opacity: 1 }} exit={{ width: 0, opacity: 0 }} transition={{ duration: 0.18 }} style={{ borderLeft: '1px solid var(--global-color-border)', background: 'var(--global-color-background)', overflow: 'hidden', flexShrink: 0 }}>
+            <motion.aside className="cloudview-detail-pane" initial={{ width: 0, opacity: 0 }} animate={{ width: isTablet ? 220 : 260, opacity: 1 }} exit={{ width: 0, opacity: 0 }} transition={{ duration: 0.18 }} style={{ background: 'var(--global-color-background)', overflow: 'hidden', flexShrink: 0 }}>
               <DetailPanel file={selectedFile} metadata={fileMetadata} />
             </motion.aside>
           )}

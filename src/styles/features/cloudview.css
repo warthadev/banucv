@@ -6175,3 +6175,11 @@
 .cloudview-detail-pane {
   border: none !important;
 }
+
+@media (min-width: 601px) {
+  .cloudview-detail-pane,
+  .cloudview-detail-panel,
+  .cloudview-panel {
+    border: none !important;
+  }
+}

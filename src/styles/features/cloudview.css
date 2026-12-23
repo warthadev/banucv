@@ -5506,3 +5506,10 @@
   font-size: 14px;
   border-radius: 16px;
 }
+
+.cva-country-btn,
+.cva-country-selector {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}

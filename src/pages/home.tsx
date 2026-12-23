@@ -59,13 +59,13 @@ const Home: React.FC = () => {
             Your gateway to my development world. Built for a seamless experience and ease of use.
             Sign in to unlock the full experience, with more projects constantly in the works.
           </p>
-          <div className="home-actions">
-            <Link className="home-cta home-cta--primary" to="/login">Sign in</Link>
-          </div>
           <div className="home-stats">
             <div><strong>9</strong><span>Tools in one place</span></div>
             <div><strong>3</strong><span>Cloud sources</span></div>
             <div><strong>24/7</strong><span>Always ready</span></div>
+          </div>
+          <div className="home-actions">
+            <Link className="home-cta home-cta--primary" to="/login">Sign in</Link>
           </div>
         </motion.div>
 

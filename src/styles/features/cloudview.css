@@ -5660,3 +5660,17 @@
     letter-spacing: -0.03em;
   }
 }
+
+.cloudview-container .lucide {
+  width: 20px;
+  height: 20px;
+}
+
+.cloudview-frow-icon,
+.cloudview-detail-icon-wrap,
+.cloudroot-card-icon,
+.cloudroot-option-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+}

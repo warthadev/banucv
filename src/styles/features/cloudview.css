@@ -6367,3 +6367,9 @@
     order: 99 !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar {
+    border-radius: 0 !important;
+  }
+}

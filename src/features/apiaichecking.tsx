@@ -3,7 +3,8 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Variants } from "framer-motion";
 import { heroVariants } from "@animations/home";
-import { Play, AlertCircle, Loader2, Cpu, Copy, Check, Terminal } from "lucide-react";
+import { Play, AlertCircle, Loader2, Copy, Check, Terminal, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { getAuth } from "@lib/firebase";
 import { AI_AGENT_API_BASE } from "@lib/api";
 
@@ -32,6 +33,7 @@ interface ModelInfo {
 
 const AICheck: React.FC = () => {
   const [models, setModels] = useState<ModelInfo[]>([]);
+  const navigate = useNavigate();
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [copied, setCopied] = useState(false);
@@ -89,6 +91,7 @@ const AICheck: React.FC = () => {
           animate="animate"
           className="aic-hero-wrapper"
         >
+          <button type="button" className="aic-close" aria-label="Back to Dashboard" onClick={() => navigate("/dashboard")}><X size={24} /></button>
           <h1 className="aic-title">OpenRouter Free Model Check</h1>
           <p className="aic-subtitle">Check the live free-model catalog available to this signed-in account&apos;s OpenRouter API key.</p>
 

@@ -261,3 +261,27 @@
 .aic-method-chip {
   border-radius: 16px;
 }
+
+.aic-title {
+  text-transform: uppercase;
+}
+
+.aic-hero-wrapper {
+  position: relative;
+}
+
+.aic-close {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--global-color-text-secondary);
+  border-radius: 16px;
+  background: var(--global-color-surface);
+  color: var(--global-color-text);
+  cursor: pointer;
+}

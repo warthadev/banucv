@@ -1425,3 +1425,15 @@
 .settings-page-container button {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+.settings-page-container .stack-item,
+.settings-page-container .setting-agent-card,
+.settings-page-container .su-device-card,
+.settings-page-container .memory-item,
+.settings-page-container input,
+.settings-page-container textarea,
+.settings-page-container select,
+.settings-page-container button,
+.settings-page-container .genre-chip {
+  border-radius: 16px;
+}

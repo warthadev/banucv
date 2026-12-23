@@ -580,3 +580,50 @@
 .home-container--dash:not(.home-container--support) {
   padding-bottom: 120px;
 }
+
+.home-container--dash:not(.home-container--support) .home-hero {
+  padding-top: 124px;
+}
+
+.dash-projects {
+  margin-top: 0;
+}
+
+.dash-projects .home-section-head h2 {
+  font-size: clamp(40px, 6vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.dash-projects .home-card-title {
+  font-size: clamp(24px, 3vw, 30px);
+}
+
+.dash-projects .card-icon-wrapper svg {
+  width: 24px;
+  height: 24px;
+}
+
+.dash-tool-open {
+  background: var(--global-color-text);
+  color: var(--global-color-background);
+  border-color: var(--global-color-text);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .home-container--dash:not(.home-container--support) .home-hero {
+    padding-top: 108px;
+  }
+
+  .dash-projects .home-card-text,
+  .dash-projects .dash-content-category,
+  .dash-tool-open {
+    grid-column: 1 / -1;
+  }
+
+  .dash-projects .home-card-text {
+    padding-right: 0;
+  }
+}

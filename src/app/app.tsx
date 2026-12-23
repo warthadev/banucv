@@ -94,7 +94,7 @@ const AppContent: React.FC = () => {
   }, [isSettingPage, playlistOpen, isPlaying, closePlaylist]);
   
   const hideGlobalUI = isLoginPage || (isDashboard && !hasVisited);
-  const hideFloatingMusic = isSettingPage || location.pathname === "/";
+  const hideFloatingMusic = isSettingPage || location.pathname === "/" || location.pathname === "/dashboard";
 
   return (
     <ThemeProvider>

@@ -1045,3 +1045,14 @@
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
+
+.dash-tools-title,
+.dash-tool-name {
+  color: var(--global-color-text);
+}
+
+.dash-tools-subtitle,
+.dash-tool-desc,
+.dash-tool-category {
+  color: var(--global-color-text-secondary);
+}

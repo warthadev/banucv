@@ -239,3 +239,17 @@
 .global-icon-xlarge { width: var(--global-icon-xlarge); height: var(--global-icon-xlarge); }
 .global-icon-display { width: var(--global-icon-display); height: var(--global-icon-display); }
 .lucide { stroke-width: 2; flex-shrink: 0; }
+
+.setting-eye-btn,
+.setting-agent-reveal-btn,
+.su-copy-btn,
+.setting-agent-copy-btn,
+.settings-token-copy-button,
+.github-modal-eye-btn,
+.cva-eye-btn,
+.code-copy-btn,
+.aiagent-copy-btn {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}

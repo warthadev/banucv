@@ -17,8 +17,8 @@ import { useCloudSource, generateUniqueName } from '@hook/usecloudsource';
 import { useCloudScreenSize } from '@hook/usecloudscreensize';
 import type { CloudSource } from '@config/cloudsource';
 import { getSourceStatusColor } from '@config/cloudsource';
-import { CloudModalTele } from './cloudmodaltele';
-import { CloudModalHF } from './cloudmodalhf';
+import { TelegramAccountModal } from '@system/telegramaccountmodal';
+import { HFAccountModal } from '@system/hfaccountmodal';
 import { TelegramIcon, HuggingFaceIcon } from '@control/icon';
 import Loading from '@control/loading';
 import { auth, db } from '@config/firebase';
@@ -324,14 +324,14 @@ const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) =
       </AnimatePresence>
 
       {showTeleModal && (
-        <CloudModalTele
+        <TelegramAccountModal
           isOpen={showTeleModal}
           onSave={handleTeleAuthSuccess}
           onClose={() => setShowTeleModal(false)}
         />
       )}
 
-      <CloudModalHF
+      <HFAccountModal
         isOpen={showHFModal}
         onSave={handleHFAuthSuccess}
         onClose={() => setShowHFModal(false)}

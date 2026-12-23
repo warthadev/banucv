@@ -3,7 +3,7 @@ import React, { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import GithubEditorPack from "./githubeditorpack";
-import { CreateModal, RenameModal, DeleteModal, GithubAuthModal } from "./githubeditormodal";
+import { GithubCreateModal, GithubRenameModal, GithubDeleteModal, GithubAuthModal } from "@system/githubeditormodals";
 
 import { useGithubEditor, type GithubEditingFile, type ItemTarget } from "@hook/usegithubeditor";
 
@@ -254,7 +254,7 @@ const GithubEditor: React.FC = () => {
             onLogoutGitHub={handleLogoutGitHub}
           />
 
-          <CreateModal
+          <GithubCreateModal
             isOpen={showCreateModal}
             selectedRepo={selectedRepo}
             itemType={newItemType}
@@ -273,7 +273,7 @@ const GithubEditor: React.FC = () => {
             onClose={() => { setShowCreateModal(false); setNewItemName(""); setNewItemContent(""); setNewRepoDesc(""); }}
           />
 
-          <RenameModal
+          <GithubRenameModal
             isOpen={showRenameModal}
             targetType={renameTarget?.type || ""}
             renameValue={renameValue}
@@ -283,7 +283,7 @@ const GithubEditor: React.FC = () => {
             onClose={() => { setShowRenameModal(false); setRenameTarget(null); setRenameValue(""); }}
           />
 
-          <DeleteModal
+          <GithubDeleteModal
             isOpen={showDeleteModal}
             deleteTarget={deleteTarget}
             isDeleting={isDeletingState}

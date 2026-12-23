@@ -14,8 +14,8 @@ import type { UniversalFormat } from '@hook/usedluniversal';
 import { formatBytes } from '@config/utils';
 import { db, getAuth } from '@config/firebase';
 import { loadKaggleCredentials, saveKaggleCredentials } from '@config/kagglecredentials';
-import { CloudModalHF } from './cloudmodalhf';
-import { CloudModalKaggle } from './cloudmodalkaggle';
+import { HFAccountModal } from '@system/hfaccountmodal';
+import { KaggleAccountModal } from '@system/kaggleaccountmodal';
 
 type LogType = 'system' | 'critical' | 'success';
 type CredentialStep = 'loading' | 'signed-out' | 'huggingface' | 'kaggle' | 'ready' | 'error';
@@ -411,12 +411,12 @@ const Downloader: React.FC = () => {
         </main>
         {currentUser && (
           <>
-            <CloudModalHF
+            <HFAccountModal
               isOpen={credentialStep === 'huggingface'}
               onSave={handleSaveHuggingFace}
               onClose={() => {}}
             />
-            <CloudModalKaggle
+            <KaggleAccountModal
               isOpen={credentialStep === 'kaggle'}
               onSave={handleSaveKaggle}
               onClose={() => {}}

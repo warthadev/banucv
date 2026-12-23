@@ -15,7 +15,7 @@ import { saveKaggleCredentials } from "@config/kagglecredentials";
 import { detectAgentLanguage, detectUserContext, describeAgentTool, getAgentProcessStrings } from "@config/agentlanguage";
 import { canSendAgentModel, shouldShowRouterAuthModal } from "@config/agentauthflow";
 import { isLocalAgentModel, isRetryableAgentAvailabilityError, resolveAgentModelRoute, shouldRetryWithNextAgentModel } from "@config/agentrouting";
-import { CloudModalKaggle } from "./cloudmodalkaggle";
+import { KaggleAccountModal } from "@system/kaggleaccountmodal";
 import { buildModelScopedHistory, formatAgentFileContext, getAgentRequestModels, getAgentMessagesStorageKey, getAgentPreferencesStorageKey, parseAgentModeSettings, type AgentMode } from "@config/agentmodes";
 import { parseAgentFile, shouldStageFileOnKaggle } from "@config/agentfileparser";
 import { useAudio } from "@hook/useaudio";
@@ -29,7 +29,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { confirmHostAction, type HostActionPreview } from "@config/agentworkspace";
 import { UiBlock, isUiJson, extractUiJson, parsePartialUi } from "./agentuiblocks";
 import { ImageCropper, type CroppedImage } from "./agentimagecropper";
-import { RouterAuthModal } from "./routerauthmodal";
+import { RouterAuthModal } from "@system/routerauthmodal";
 
 const PROCESS_OUTPUT_KEEP = 1500;
 const PROCESS_STEPS_KEEP = 60;
@@ -2734,7 +2734,7 @@ const AIAgent: React.FC = () => {
               </section>
             </div>
           )}
-          <CloudModalKaggle
+          <KaggleAccountModal
             isOpen={isKaggleModalOpen}
             isLoading={isSavingKaggleCredentials}
             onSave={handleSaveKaggleCredentials}

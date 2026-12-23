@@ -1,4 +1,4 @@
-// src/react/feature/cloudmodaltele.tsx
+// src/react/system/telegramaccountmodal.tsx
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Smartphone, Key, AlertCircle, Eye, EyeOff, ChevronDown, X, ArrowLeft } from "lucide-react";
@@ -8,7 +8,7 @@ import { doc, updateDoc, arrayUnion } from "firebase/firestore";
 import { TelegramIcon } from "@control/icon";
 import { getActiveBase } from "@config/api";
 
-interface CloudModalTeleProps {
+interface TelegramAccountModalProps {
   isOpen: boolean;
   onSave: (sessionString: string, phoneNumber: string, platform: string) => Promise<void>;
   onClose: () => void;
@@ -177,7 +177,7 @@ const saveSessionToFirestore = async (session: string, accountName: string): Pro
   });
 };
 
-export const CloudModalTele: React.FC<CloudModalTeleProps> = ({
+export const TelegramAccountModal: React.FC<TelegramAccountModalProps> = ({
   isOpen,
   onSave,
   onClose,

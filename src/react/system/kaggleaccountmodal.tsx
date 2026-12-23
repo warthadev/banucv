@@ -1,17 +1,17 @@
-// src/react/feature/cloudmodalkaggle.tsx
+// src/react/system/kaggleaccountmodal.tsx
 import React, { useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Key, User, AlertCircle, Eye, EyeOff, X } from "lucide-react";
 import { modalVariants, overlayVariants } from "@animation/githubeditor";
 
-interface CloudModalKaggleProps {
+interface KaggleAccountModalProps {
   isOpen: boolean;
   onSave: (username: string, apiToken: string) => Promise<void>;
   onClose: () => void;
   isLoading?: boolean;
 }
 
-export const CloudModalKaggle: React.FC<CloudModalKaggleProps> = ({
+export const KaggleAccountModal: React.FC<KaggleAccountModalProps> = ({
   isOpen,
   onSave,
   onClose,

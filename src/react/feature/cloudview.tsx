@@ -19,7 +19,7 @@ import type { HFRepo } from '@config/huggingface';
 import { CloudViewPack } from './cloudviewuipack';
 import { MediaVideoModal } from '@system/mediavideomodal';
 import { downloadMediaWithName } from '@system/mediavideomodalutils';
-import { CloudModalTele } from './cloudmodaltele';
+import { TelegramAccountModal } from '@system/telegramaccountmodal';
 import CloudRoot from './cloudroot';
 import MediaImage, { type SlideItem } from '../system/mediaimage';
 import type { PlaylistTrack } from '../system/mediaaudio';
@@ -2674,7 +2674,7 @@ const CloudView: React.FC = () => {
 
   if (activeSourceType === 'telegram') {
     if (!activeSourceSession) {
-      return <CloudModalTele isOpen={true} onSave={handleAuthSuccess} onClose={() => {}} />;
+      return <TelegramAccountModal isOpen={true} onSave={handleAuthSuccess} onClose={() => {}} />;
     }
 
     return (

@@ -6,7 +6,7 @@ import {
   AlertCircle, Check, PanelLeftOpen, PanelLeftClose, Info, ChevronRight
 } from 'lucide-react';
 import Loading from '@control/loading';
-import { CloudModalHFSearch } from './cloudmodalhfsrch';
+import { HFSearchModal } from '@system/hfsearchmodal';
 import type { HFSearchRepo } from '@config/huggingface';
 import CloudModalSelection from './cloudmodalselection';
 import type { CloudViewPackProps } from '@config/cloudviewtypes';
@@ -16,7 +16,7 @@ import { FilesPanel, PlayerPanel, DetailPanel } from './cloudviewuipanel';
 import { RepoSelectionActionBar } from './cloudviewuitoolbar';
 import {
   RenameRepoModal, DeleteRepoModal, AddRepoModal, SquashRepoModal, VisibilityRepoModal
-} from './cloudviewuimodal';
+} from '@system/repomodals';
 import { CHAT_ACCENT, sanitizeText } from '@config/cloudviewuiconfig';
 
 const toTelegramId = (id: string | number): number => (typeof id === 'number' ? id : Number(id));
@@ -368,7 +368,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
         </main>
         {renderNotifications()}
         {renderModals()}
-        <CloudModalHFSearch isOpen={hfSearchOpen} onClose={handleCloseHFSearch} onSelectRepo={handleSelectPublicRepo} token={hfToken} />
+        <HFSearchModal isOpen={hfSearchOpen} onClose={handleCloseHFSearch} onSelectRepo={handleSelectPublicRepo} token={hfToken} />
       </div>
     );
   }
@@ -412,7 +412,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
       </div>
       {renderNotifications()}
       {renderModals()}
-      <CloudModalHFSearch isOpen={hfSearchOpen} onClose={handleCloseHFSearch} onSelectRepo={handleSelectPublicRepo} token={hfToken} />
+      <HFSearchModal isOpen={hfSearchOpen} onClose={handleCloseHFSearch} onSelectRepo={handleSelectPublicRepo} token={hfToken} />
     </div>
   );
 };

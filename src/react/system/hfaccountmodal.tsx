@@ -1,4 +1,4 @@
-// src/react/feature/cloudmodalhf.tsx
+// src/react/system/hfaccountmodal.tsx
 import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Key, User, AlertCircle, Eye, EyeOff, X } from "lucide-react";
@@ -7,7 +7,7 @@ import { auth, db } from "@config/firebase";
 import { doc, updateDoc, arrayUnion } from "firebase/firestore";
 import { HuggingFaceIcon } from "@control/icon";
 
-interface CloudModalHFProps {
+interface HFAccountModalProps {
   isOpen: boolean;
   onSave: (username: string, token: string) => Promise<void>;
   onClose: () => void;
@@ -35,7 +35,7 @@ const saveHFToFirestore = async (username: string, token: string): Promise<void>
   });
 };
 
-export const CloudModalHF: React.FC<CloudModalHFProps> = ({
+export const HFAccountModal: React.FC<HFAccountModalProps> = ({
   isOpen,
   onSave,
   onClose,

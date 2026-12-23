@@ -1,4 +1,4 @@
-// src/react/feature/cloudmodalhfsrch.tsx
+// src/react/system/hfsearchmodal.tsx
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, Loader2, User, Folder, Lock, ChevronRight, AlertCircle } from "lucide-react";
@@ -6,7 +6,7 @@ import { modalVariants, overlayVariants } from "@animation/githubeditor";
 import { HF_API_BASE, type HFSearchRepo, type HFSearchUser } from "@config/huggingface";
 ;
 
-interface CloudModalHFSearchProps {
+interface HFSearchModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectRepo: (repo: HFSearchRepo) => void;
@@ -49,7 +49,7 @@ const buildHeaders = (token?: string): HeadersInit => {
   return headers;
 };
 
-export const CloudModalHFSearch: React.FC<CloudModalHFSearchProps> = ({
+export const HFSearchModal: React.FC<HFSearchModalProps> = ({
   isOpen,
   onClose,
   onSelectRepo,

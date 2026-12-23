@@ -1,11 +1,11 @@
-// src/react/feature/githubeditormodal.tsx
+// src/react/system/githubeditormodals.tsx
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FileText, Folder, Loader2, AlertTriangle, Key, User, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { GithubIcon } from "@control/icon";
 import { modalVariants, overlayVariants } from "@animation/githubeditor";
 
-interface CreateModalProps {
+interface GithubCreateModalProps {
   isOpen: boolean;
   selectedRepo: string | null;
   itemType: "file" | "folder";
@@ -24,7 +24,7 @@ interface CreateModalProps {
   onClose: () => void;
 }
 
-interface RenameModalProps {
+interface GithubRenameModalProps {
   isOpen: boolean;
   targetType: string;
   renameValue: string;
@@ -34,7 +34,7 @@ interface RenameModalProps {
   onClose: () => void;
 }
 
-interface DeleteModalProps {
+interface GithubDeleteModalProps {
   isOpen: boolean;
   deleteTarget: { type: string; name: string } | null;
   isDeleting: boolean;
@@ -49,7 +49,7 @@ interface GithubAuthModalProps {
   isLoading?: boolean;
 }
 
-export const CreateModal: React.FC<CreateModalProps> = ({
+export const GithubCreateModal: React.FC<GithubCreateModalProps> = ({
   isOpen,
   selectedRepo,
   itemType,
@@ -144,7 +144,7 @@ export const CreateModal: React.FC<CreateModalProps> = ({
   );
 };
 
-export const RenameModal: React.FC<RenameModalProps> = ({
+export const GithubRenameModal: React.FC<GithubRenameModalProps> = ({
   isOpen,
   targetType,
   renameValue,
@@ -180,7 +180,7 @@ export const RenameModal: React.FC<RenameModalProps> = ({
   );
 };
 
-export const DeleteModal: React.FC<DeleteModalProps> = ({ isOpen, deleteTarget, isDeleting, onDelete, onClose }) => {
+export const GithubDeleteModal: React.FC<GithubDeleteModalProps> = ({ isOpen, deleteTarget, isDeleting, onDelete, onClose }) => {
   if (!deleteTarget) return null;
   const isRepo = deleteTarget.type === "repo";
   const warningMsg = isRepo ? "This deletes the entire repository!" : "This cannot be undone.";

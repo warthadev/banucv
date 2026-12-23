@@ -5,8 +5,7 @@ import {
   FiSmartphone, FiCode, FiShield, FiLink, 
   FiZap, FiCpu, FiMaximize, FiMoon, FiUser
 } from "react-icons/fi";
-import { GithubIcon, GoogleIcon, YahooIcon } from "@ui/icon";
-import { heroVariants, gridVariants, cardVariants, socialIconVariants } from "@animations/home";
+import { heroVariants, gridVariants, cardVariants } from "@animations/home";
 import { Link } from "react-router-dom";
 
 
@@ -96,11 +95,6 @@ const Home: React.FC = () => {
             title="Quick Connect"
             description="Securely authenticate through official identity providers in a single tap"
           >
-            <div className="social-wrapper">
-              <motion.div variants={socialIconVariants} whileHover="hover" whileTap="tap"><YahooIcon /></motion.div>
-              <motion.div variants={socialIconVariants} whileHover="hover" whileTap="tap"><GithubIcon /></motion.div>
-              <motion.div variants={socialIconVariants} whileHover="hover" whileTap="tap"><GoogleIcon /></motion.div>
-            </div>
           </FeatureCard>
         </motion.div>
       </main>

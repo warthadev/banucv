@@ -500,3 +500,7 @@
     border-top: none;
   }
 }
+
+.home-card::before {
+  content: none;
+}

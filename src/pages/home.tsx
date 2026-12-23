@@ -1,5 +1,5 @@
 // src/pages/home.tsx
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { 
   FiSmartphone, FiCode, FiShield, FiLink, 
@@ -8,6 +8,8 @@ import {
 import { heroVariants, gridVariants, cardVariants, socialIconVariants } from "@animations/home";
 import { GithubIcon, GoogleIcon, YahooIcon } from "@ui/icon";
 import { Link } from "react-router-dom";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "@lib/firebase";
 
 
 interface FeatureCardProps {
@@ -33,6 +35,9 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description, chi
 
 const Home: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => onAuthStateChanged(auth, (user) => setSignedIn(Boolean(user))), []);
 
   const features = [
     { icon: <FiSmartphone size={20} />, title: "Mobile First", description: "Optimized for high performance mobile hardware with a minimalist software footprint" },
@@ -65,7 +70,7 @@ const Home: React.FC = () => {
             <div><strong>24/7</strong><span>Always ready</span></div>
           </div>
           <div className="home-actions">
-            <Link className="home-cta home-cta--primary" to="/login">Sign in</Link>
+            <Link className="home-cta home-cta--primary" to={signedIn ? "/dashboard" : "/login"}>{signedIn ? "Open Dashboard" : "Sign in"}</Link>
           </div>
         </motion.div>
 

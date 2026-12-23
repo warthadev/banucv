@@ -1071,3 +1071,14 @@
   line-height: 1.7 !important;
   color: var(--global-color-text-secondary) !important;
 }
+
+.home-container--dash:not(.home-container--support) {
+  padding-bottom: 0;
+}
+
+.home-container--dash .home-footer {
+  width: min(100%, 1150px);
+  margin-inline: auto;
+  padding: 32px var(--global-layout-gutter);
+  text-align: center;
+}

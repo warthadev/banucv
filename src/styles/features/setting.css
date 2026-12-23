@@ -1437,3 +1437,8 @@
 .settings-page-container .genre-chip {
   border-radius: 16px;
 }
+
+.settings-menu {
+  top: 50%;
+  transform: translateY(-50%);
+}

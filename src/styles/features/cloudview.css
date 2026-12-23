@@ -5385,3 +5385,8 @@
 .dark .cloudroot-option-desc {
   color: var(--global-color-text-secondary);
 }
+
+.dark .cloudroot-modal-cancel {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--global-color-text);
+}

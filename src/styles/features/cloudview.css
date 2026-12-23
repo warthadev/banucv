@@ -6489,3 +6489,9 @@
     opacity: 1 !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar-btn:disabled {
+    display: none !important;
+  }
+}

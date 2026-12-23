@@ -316,3 +316,14 @@
   text-shadow: none;
   filter: none;
 }
+
+.nav-header--dashboard {
+  padding: 12px 12px 0;
+  border-bottom: none;
+}
+
+.nav-header--dashboard .nav-container-main {
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--global-radius-pill);
+}

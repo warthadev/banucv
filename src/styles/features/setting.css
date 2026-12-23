@@ -1591,3 +1591,8 @@
 .settings-header {
   padding-top: clamp(36px, 6vw, 64px);
 }
+
+.settings-menu {
+  top: calc(clamp(36px, 6vw, 64px) - 8px);
+  transform: none;
+}

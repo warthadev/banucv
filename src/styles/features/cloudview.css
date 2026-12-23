@@ -6045,3 +6045,27 @@
     border: none;
   }
 }
+
+@media (min-width: 601px) {
+  .cloudview-bc-item {
+    display: flex !important;
+    font-size: var(--global-text-medium);
+    padding: 3px 6px;
+    border: none;
+    border-radius: var(--global-radius-small);
+  }
+
+  .cloudview-bc-current {
+    font-size: var(--global-text-medium) !important;
+    font-weight: 500;
+  }
+
+  .cloudview-bc-file-name {
+    font-size: inherit !important;
+    font-weight: inherit;
+  }
+
+  .cloudview-bc-sep {
+    display: block !important;
+  }
+}

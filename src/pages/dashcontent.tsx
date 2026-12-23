@@ -22,6 +22,8 @@ import {
   Gauge,
   Boxes,
   GitBranch,
+  Menu,
+  X,
 } from "lucide-react";
 import { GithubIcon } from "@ui/icon";
 
@@ -479,6 +481,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
   const navigate = useNavigate();
   const [toolQuery, setToolQuery] = useState("");
   const [toolCategory, setToolCategory] = useState("All");
+  const [menuOpen, setMenuOpen] = useState(false);
   const toolCategories = useMemo(() => ["All", ...Array.from(new Set(projectItems.map((item) => item.category)))], []);
   const visibleTools = useMemo(() => projectItems.filter((item) => {
     const matchesCategory = toolCategory === "All" || item.category === toolCategory;
@@ -586,6 +589,16 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
         variants={itemVariants}
       >
         <header className="dash-tools-head">
+          <div className="dash-tools-menu">
+            <button type="button" aria-label="Menu" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
+            {menuOpen && (
+              <nav>
+                <button type="button" onClick={() => navigate("/")}>Home</button>
+                <button type="button" onClick={() => navigate("/donation")}>Support</button>
+                <button type="button" onClick={() => navigate("/setting")}>Setting</button>
+              </nav>
+            )}
+          </div>
           <motion.h2
             className="dash-tools-title"
             variants={titleVariants}

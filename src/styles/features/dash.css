@@ -1586,3 +1586,56 @@
   width: 100%;
   min-width: 0;
 }
+
+.dash-tools-head {
+  position: relative;
+}
+
+.dash-tools-menu {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .dash-tools-menu {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 20;
+  }
+
+  .dash-tools-menu > button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: var(--global-color-text);
+    cursor: pointer;
+  }
+
+  .dash-tools-menu nav {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    min-width: 180px;
+    padding: 8px;
+    border: 1px solid var(--global-color-border);
+    border-radius: 12px;
+    background: var(--global-color-surface);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .dash-tools-menu nav button {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--global-color-text);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+}

@@ -85,26 +85,26 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
     setCreateFolderValue = () => {},
     onCreateFolderConfirm = () => {},
     onCreateFolderClose = () => {},
-    transferModalOpen = false,
-    transferTargets = [],
-    transferSourceAccountId = null,
-    transferSourceAccountLabel = '',
-    transferSourceRepoId = '',
-    transferSourceRepoType = 'dataset',
-    transferAccounts = [],
-    transferReposByAccount = {},
-    transferReposLoading = false,
-    transferReposError = null,
-    onTransferFetchRepos = () => {},
-    transferDestFoldersByRepo = {},
-    transferDestFoldersLoading = false,
-    transferDestFoldersError = null,
-    onTransferFetchDestFolders = () => {},
-    transferDisabledPaths = [],
-    onTransferConfirm = () => {},
-    onTransferClose = () => {},
-    transferMode = 'move',
-    transferIsPublicSource = false,
+    moveCopyModalOpen = false,
+    moveCopyTargets = [],
+    moveCopySourceAccountId = null,
+    moveCopySourceAccountLabel = '',
+    moveCopySourceRepoId = '',
+    moveCopySourceRepoType = 'dataset',
+    moveCopyAccounts = [],
+    moveCopyReposByAccount = {},
+    moveCopyReposLoading = false,
+    moveCopyReposError = null,
+    onMoveCopyFetchRepos = () => {},
+    moveCopyDestFoldersByRepo = {},
+    moveCopyDestFoldersLoading = false,
+    moveCopyDestFoldersError = null,
+    onMoveCopyFetchDestFolders = () => {},
+    moveCopyDisabledPaths = [],
+    onMoveCopyConfirm = () => {},
+    onMoveCopyClose = () => {},
+    moveCopyMode = 'move',
+    moveCopyIsPublicSource = false,
     repoSelectionMode = false,
     selectedRepoIds = new Set(),
     onEnterRepoSelection = () => {},
@@ -241,15 +241,15 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
           onRenameConfirm={onRenameConfirm} onRenameClose={onRenameClose} deleteOpen={deleteModalOpen} deleteTargets={deleteTargets}
           onDeleteConfirm={onDeleteConfirm} onDeleteClose={onDeleteClose} createFolderOpen={createFolderModalOpen}
           createFolderValue={createFolderValue} createFolderCurrentPath={currentPath} setCreateFolderValue={setCreateFolderValue}
-          onCreateFolderConfirm={onCreateFolderConfirm} onCreateFolderClose={onCreateFolderClose} transferOpen={transferModalOpen}
-          transferTargets={transferTargets} transferSourceAccountId={transferSourceAccountId} transferSourceAccountLabel={transferSourceAccountLabel}
-          transferSourceRepoId={transferSourceRepoId} transferSourceRepoType={transferSourceRepoType} transferAccounts={transferAccounts}
-          transferReposByAccount={transferReposByAccount} transferReposLoading={transferReposLoading} transferReposError={transferReposError}
-          onTransferFetchRepos={onTransferFetchRepos} transferDestFoldersByRepo={transferDestFoldersByRepo}
-          transferDestFoldersLoading={transferDestFoldersLoading} transferDestFoldersError={transferDestFoldersError}
-          onTransferFetchDestFolders={onTransferFetchDestFolders} transferDisabledPaths={transferDisabledPaths}
-          onTransferConfirm={onTransferConfirm} onTransferClose={onTransferClose} transferMode={transferMode}
-          isPublicSource={transferIsPublicSource} loading={bulkActionLoading}
+          onCreateFolderConfirm={onCreateFolderConfirm} onCreateFolderClose={onCreateFolderClose} moveCopyOpen={moveCopyModalOpen}
+          moveCopyTargets={moveCopyTargets} moveCopySourceAccountId={moveCopySourceAccountId} moveCopySourceAccountLabel={moveCopySourceAccountLabel}
+          moveCopySourceRepoId={moveCopySourceRepoId} moveCopySourceRepoType={moveCopySourceRepoType} moveCopyAccounts={moveCopyAccounts}
+          moveCopyReposByAccount={moveCopyReposByAccount} moveCopyReposLoading={moveCopyReposLoading} moveCopyReposError={moveCopyReposError}
+          onMoveCopyFetchRepos={onMoveCopyFetchRepos} moveCopyDestFoldersByRepo={moveCopyDestFoldersByRepo}
+          moveCopyDestFoldersLoading={moveCopyDestFoldersLoading} moveCopyDestFoldersError={moveCopyDestFoldersError}
+          onMoveCopyFetchDestFolders={onMoveCopyFetchDestFolders} moveCopyDisabledPaths={moveCopyDisabledPaths}
+          onMoveCopyConfirm={onMoveCopyConfirm} onMoveCopyClose={onMoveCopyClose} moveCopyMode={moveCopyMode}
+          isPublicSource={moveCopyIsPublicSource} loading={bulkActionLoading}
         />
         <RenameRepoModal open={renameRepoModalOpen} value={renameRepoValue} target={renameRepoTarget} onChangeValue={setRenameRepoValue} onConfirm={onRenameRepoConfirm} onClose={onRenameRepoClose} loading={bulkActionLoading} />
         <DeleteRepoModal open={deleteRepoModalOpen} targets={deleteRepoTargets} onConfirm={onDeleteRepoConfirm} onClose={onDeleteRepoClose} loading={bulkActionLoading} />
@@ -258,7 +258,7 @@ export const CloudViewPack: React.FC<CloudViewPackProps> = (props) => {
         <VisibilityRepoModal open={visibilityRepoModalOpen} target={visibilityRepoTarget} onConfirm={onVisibilityRepoConfirm} onClose={onVisibilityRepoClose} loading={bulkActionLoading} />
       </>
     );
-  }, [sourceType, renameModalOpen, renameValue, renameTarget, setRenameValue, onRenameConfirm, onRenameClose, deleteModalOpen, deleteTargets, onDeleteConfirm, onDeleteClose, createFolderModalOpen, createFolderValue, currentPath, setCreateFolderValue, onCreateFolderConfirm, onCreateFolderClose, transferModalOpen, transferMode, transferTargets, transferSourceAccountId, transferSourceAccountLabel, transferSourceRepoId, transferSourceRepoType, transferAccounts, transferReposByAccount, transferReposLoading, transferReposError, onTransferFetchRepos, transferDestFoldersByRepo, transferDestFoldersLoading, transferDestFoldersError, onTransferFetchDestFolders, transferDisabledPaths, onTransferConfirm, onTransferClose, bulkActionLoading, transferIsPublicSource, renameRepoModalOpen, renameRepoValue, renameRepoTarget, setRenameRepoValue, onRenameRepoConfirm, onRenameRepoClose, deleteRepoModalOpen, deleteRepoTargets, onDeleteRepoConfirm, onDeleteRepoClose, visibilityRepoModalOpen, visibilityRepoTarget, onVisibilityRepoConfirm, onVisibilityRepoClose, squashRepoModalOpen, squashRepoTargets, onSquashRepoConfirm, onSquashRepoClose, addRepoModalOpen, onAddRepoConfirm, onAddRepoClose]);
+  }, [sourceType, renameModalOpen, renameValue, renameTarget, setRenameValue, onRenameConfirm, onRenameClose, deleteModalOpen, deleteTargets, onDeleteConfirm, onDeleteClose, createFolderModalOpen, createFolderValue, currentPath, setCreateFolderValue, onCreateFolderConfirm, onCreateFolderClose, moveCopyModalOpen, moveCopyMode, moveCopyTargets, moveCopySourceAccountId, moveCopySourceAccountLabel, moveCopySourceRepoId, moveCopySourceRepoType, moveCopyAccounts, moveCopyReposByAccount, moveCopyReposLoading, moveCopyReposError, onMoveCopyFetchRepos, moveCopyDestFoldersByRepo, moveCopyDestFoldersLoading, moveCopyDestFoldersError, onMoveCopyFetchDestFolders, moveCopyDisabledPaths, onMoveCopyConfirm, onMoveCopyClose, bulkActionLoading, moveCopyIsPublicSource, renameRepoModalOpen, renameRepoValue, renameRepoTarget, setRenameRepoValue, onRenameRepoConfirm, onRenameRepoClose, deleteRepoModalOpen, deleteRepoTargets, onDeleteRepoConfirm, onDeleteRepoClose, visibilityRepoModalOpen, visibilityRepoTarget, onVisibilityRepoConfirm, onVisibilityRepoClose, squashRepoModalOpen, squashRepoTargets, onSquashRepoConfirm, onSquashRepoClose, addRepoModalOpen, onAddRepoConfirm, onAddRepoClose]);
 
   if (isMobile) {
     if (loading && dialogs.length === 0 && !selectedChat) return <Loading />;

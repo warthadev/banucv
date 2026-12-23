@@ -209,22 +209,22 @@ const AddRepoModalContent: React.FC<AddRepoModalProps> = ({ open, onConfirm, onC
               </p>
             )}
 
-            <div className="cloudview-transfer-field">
-              <label className="cloudview-transfer-label">Type</label>
-              <div className="cloudview-transfer-custom-select" ref={typeRef}>
+            <div className="cloudview-movecopy-field">
+              <label className="cloudview-movecopy-label">Type</label>
+              <div className="cloudview-movecopy-custom-select" ref={typeRef}>
                 <button
                   type="button"
-                  className="cloudview-transfer-select-trigger"
+                  className="cloudview-movecopy-select-trigger"
                   onClick={() => { if (!loading) { setTypeMenuOpen(v => !v); setVisMenuOpen(false); } }}
                   disabled={loading}
                 >
                   <span>{typeLabels[type]}</span>
-                  <ChevronDown size={16} className={`cloudview-transfer-select-chevron ${typeMenuOpen ? 'open' : ''}`} />
+                  <ChevronDown size={16} className={`cloudview-movecopy-select-chevron ${typeMenuOpen ? 'open' : ''}`} />
                 </button>
                 <AnimatePresence>
                   {typeMenuOpen && (
                     <motion.div
-                      className="cloudview-transfer-select-menu global-popover"
+                      className="cloudview-movecopy-select-menu global-popover"
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
@@ -234,7 +234,7 @@ const AddRepoModalContent: React.FC<AddRepoModalProps> = ({ open, onConfirm, onC
                         <button
                           key={t}
                           type="button"
-                          className={`cloudview-transfer-select-item ${type === t ? 'active' : ''}`}
+                          className={`cloudview-movecopy-select-item ${type === t ? 'active' : ''}`}
                           onClick={() => { setType(t); setTypeMenuOpen(false); }}
                         >
                           {typeLabels[t]}
@@ -246,22 +246,22 @@ const AddRepoModalContent: React.FC<AddRepoModalProps> = ({ open, onConfirm, onC
               </div>
             </div>
 
-            <div className="cloudview-transfer-field">
-              <label className="cloudview-transfer-label">Visibility</label>
-              <div className="cloudview-transfer-custom-select" ref={visRef}>
+            <div className="cloudview-movecopy-field">
+              <label className="cloudview-movecopy-label">Visibility</label>
+              <div className="cloudview-movecopy-custom-select" ref={visRef}>
                 <button
                   type="button"
-                  className="cloudview-transfer-select-trigger"
+                  className="cloudview-movecopy-select-trigger"
                   onClick={() => { if (!loading) { setVisMenuOpen(v => !v); setTypeMenuOpen(false); } }}
                   disabled={loading}
                 >
                   <span>{isPrivate ? 'Private' : 'Public'}</span>
-                  <ChevronDown size={16} className={`cloudview-transfer-select-chevron ${visMenuOpen ? 'open' : ''}`} />
+                  <ChevronDown size={16} className={`cloudview-movecopy-select-chevron ${visMenuOpen ? 'open' : ''}`} />
                 </button>
                 <AnimatePresence>
                   {visMenuOpen && (
                     <motion.div
-                      className="cloudview-transfer-select-menu global-popover"
+                      className="cloudview-movecopy-select-menu global-popover"
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
@@ -269,14 +269,14 @@ const AddRepoModalContent: React.FC<AddRepoModalProps> = ({ open, onConfirm, onC
                     >
                       <button
                         type="button"
-                        className={`cloudview-transfer-select-item ${isPrivate ? 'active' : ''}`}
+                        className={`cloudview-movecopy-select-item ${isPrivate ? 'active' : ''}`}
                         onClick={() => { setIsPrivate(true); setVisMenuOpen(false); }}
                       >
                         Private
                       </button>
                       <button
                         type="button"
-                        className={`cloudview-transfer-select-item ${!isPrivate ? 'active' : ''}`}
+                        className={`cloudview-movecopy-select-item ${!isPrivate ? 'active' : ''}`}
                         onClick={() => { setIsPrivate(false); setVisMenuOpen(false); }}
                       >
                         Public

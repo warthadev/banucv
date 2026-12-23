@@ -2,7 +2,7 @@
 import type React from 'react';
 import type { HFRepo, HFSearchRepo } from '@config/huggingface';
 import type { SortDir, SortField, TelegramChat, TelegramFile, TelegramFileMetadata, ViewMode } from '@config/telegram';
-import type { TransferAccount, TransferRepo } from '@feature/cloudmodalselection';
+import type { MoveCopyAccount, MoveCopyRepo } from '@feature/cloudmodalselection';
 
 export type CloudViewFile = Omit<TelegramFile, 'id'> & {
   id: string | number;
@@ -162,31 +162,31 @@ export interface CloudViewPackProps {
   setCreateFolderValue?: (v: string) => void;
   onCreateFolderConfirm?: () => void;
   onCreateFolderClose?: () => void;
-  transferModalOpen?: boolean;
-  transferTargets?: CloudViewFile[];
-  transferSourceAccountId?: string | null;
-  transferSourceAccountLabel?: string;
-  transferSourceRepoId?: string;
-  transferSourceRepoType?: 'dataset' | 'model' | 'space';
-  transferAccounts?: TransferAccount[];
-  transferReposByAccount?: Record<string, TransferRepo[]>;
-  transferReposLoading?: boolean;
-  transferReposError?: string | null;
-  onTransferFetchRepos?: (accountId: string) => void;
-  transferDestFoldersByRepo?: Record<string, { label: string; path: string }[]>;
-  transferDestFoldersLoading?: boolean;
-  transferDestFoldersError?: string | null;
-  onTransferFetchDestFolders?: (accountId: string, repoId: string) => void;
-  transferDisabledPaths?: string[];
-  onTransferConfirm?: (params: {
+  moveCopyModalOpen?: boolean;
+  moveCopyTargets?: CloudViewFile[];
+  moveCopySourceAccountId?: string | null;
+  moveCopySourceAccountLabel?: string;
+  moveCopySourceRepoId?: string;
+  moveCopySourceRepoType?: 'dataset' | 'model' | 'space';
+  moveCopyAccounts?: MoveCopyAccount[];
+  moveCopyReposByAccount?: Record<string, MoveCopyRepo[]>;
+  moveCopyReposLoading?: boolean;
+  moveCopyReposError?: string | null;
+  onMoveCopyFetchRepos?: (accountId: string) => void;
+  moveCopyDestFoldersByRepo?: Record<string, { label: string; path: string }[]>;
+  moveCopyDestFoldersLoading?: boolean;
+  moveCopyDestFoldersError?: string | null;
+  onMoveCopyFetchDestFolders?: (accountId: string, repoId: string) => void;
+  moveCopyDisabledPaths?: string[];
+  onMoveCopyConfirm?: (params: {
     dstAccountId: string;
     dstRepoId: string;
     dstRepoType: 'dataset' | 'model' | 'space';
     dstPathPrefix: string;
   }) => void;
-  onTransferClose?: () => void;
-  transferMode?: 'move' | 'copy';
-  transferIsPublicSource?: boolean;
+  onMoveCopyClose?: () => void;
+  moveCopyMode?: 'move' | 'copy';
+  moveCopyIsPublicSource?: boolean;
   repoSelectionMode?: boolean;
   selectedRepoIds?: Set<string>;
   onEnterRepoSelection?: (repo: HFRepo) => void;

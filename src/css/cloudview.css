@@ -728,17 +728,17 @@
 .cloudview-modal--add-repo {
   overflow: visible;
 }
-.cloudview-modal--transfer {
+.cloudview-modal--movecopy {
   max-width: 480px;
   max-height: calc(100vh - 40px);
   max-height: calc(100dvh - 40px);
   overflow: visible;
 }
-.cloudview-modal--transfer .cloudview-transfer-field:has(.cloudview-modal-folder-list) {
+.cloudview-modal--movecopy .cloudview-movecopy-field:has(.cloudview-modal-folder-list) {
   flex: 0 1 auto;
   min-height: 150px;
 }
-.cloudview-modal--transfer .cloudview-modal-folder-list {
+.cloudview-modal--movecopy .cloudview-modal-folder-list {
   flex: 1 1 auto;
   min-height: 0;
 }
@@ -997,7 +997,7 @@
   cursor: not-allowed;
 }
 
-.cloudview-transfer-source {
+.cloudview-movecopy-source {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1006,14 +1006,14 @@
   border: 1px solid var(--global-color-border);
   border-radius: 10px;
 }
-.cloudview-transfer-source-label {
+.cloudview-movecopy-source-label {
   font-size: var(--global-font-size-11px);
   font-weight: 600;
   color: var(--global-color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.cloudview-transfer-source-value {
+.cloudview-movecopy-source-value {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1021,7 +1021,7 @@
   color: var(--global-color-text);
   font-weight: 500;
 }
-.cloudview-transfer-source-repo {
+.cloudview-movecopy-source-repo {
   font-size: var(--global-font-size-11px);
   color: var(--global-color-text-muted);
   font-family: inherit;
@@ -1032,18 +1032,18 @@
   max-width: 60%;
 }
 
-.cloudview-transfer-field {
+.cloudview-movecopy-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
-.cloudview-transfer-label {
+.cloudview-movecopy-label {
   font-size: var(--global-font-size-12px);
   font-weight: 600;
   color: var(--global-color-text);
 }
 
-.cloudview-transfer-notice {
+.cloudview-movecopy-notice {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -1055,7 +1055,7 @@
   color: var(--global-color-text-secondary);
   line-height: 1.5;
 }
-.cloudview-transfer-notice svg {
+.cloudview-movecopy-notice svg {
   flex-shrink: 0;
   margin-top: 2px;
   color: var(--global-color-accent);
@@ -2714,7 +2714,7 @@
     font-size: var(--global-font-size-13px);
   }
 
-  .cloudview-transfer-source-repo {
+  .cloudview-movecopy-source-repo {
     max-width: 50%;
   }
 
@@ -3206,12 +3206,12 @@
   stroke: var(--global-color-text) !important;
 }
 
-.cloudview-transfer-custom-select {
+.cloudview-movecopy-custom-select {
   position: relative;
   width: 100%;
 }
 
-.cloudview-transfer-select-trigger {
+.cloudview-movecopy-select-trigger {
   width: 100%;
   display: flex;
   align-items: center;
@@ -3232,16 +3232,16 @@
   text-align: left;
 }
 
-.cloudview-transfer-select-trigger:hover:not(:disabled) {
+.cloudview-movecopy-select-trigger:hover:not(:disabled) {
   border-color: var(--global-color-accent);
 }
 
-.cloudview-transfer-select-trigger:disabled {
+.cloudview-movecopy-select-trigger:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.cloudview-transfer-select-trigger span {
+.cloudview-movecopy-select-trigger span {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -3251,21 +3251,21 @@
   font-weight: 400;
 }
 
-.cloudview-transfer-select-trigger span.placeholder {
+.cloudview-movecopy-select-trigger span.placeholder {
   color: var(--global-color-text);
 }
 
-.cloudview-transfer-select-chevron {
+.cloudview-movecopy-select-chevron {
   flex-shrink: 0;
   color: var(--global-color-text);
   transition: transform 0.2s ease;
 }
 
-.cloudview-transfer-select-chevron.open {
+.cloudview-movecopy-select-chevron.open {
   transform: rotate(180deg);
 }
 
-.cloudview-transfer-select-menu {
+.cloudview-movecopy-select-menu {
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
@@ -3292,7 +3292,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.cloudview-transfer-select-item {
+.cloudview-movecopy-select-item {
   display: flex;
   align-items: center;
   width: 100%;
@@ -3309,34 +3309,34 @@
   font-weight: 400;
 }
 
-.cloudview-transfer-select-item:hover {
+.cloudview-movecopy-select-item:hover {
   background: var(--global-color-accent-alpha);
 }
 
-.cloudview-transfer-select-item.active {
+.cloudview-movecopy-select-item.active {
   background: var(--global-color-accent-alpha);
   color: var(--global-color-text);
   font-weight: 400;
 }
 
-.cloudview-modal--transfer .cloudview-transfer-select-menu {
+.cloudview-modal--movecopy .cloudview-movecopy-select-menu {
   max-height: min(320px, 45dvh);
   padding: 6px;
   border-radius: 10px;
 }
 
-.cloudview-modal--transfer .cloudview-transfer-select-item {
+.cloudview-modal--movecopy .cloudview-movecopy-select-item {
   padding: 6px 10px;
   border-radius: 6px;
 }
 
-.cloudview-modal--transfer .cloudview-modal-desc,
-.cloudview-modal--transfer .cloudview-transfer-notice {
+.cloudview-modal--movecopy .cloudview-modal-desc,
+.cloudview-modal--movecopy .cloudview-movecopy-notice {
   color: var(--global-color-text);
 }
 
 @media (min-width: 1024px) and (min-height: 561px) {
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     column-gap: 20px;
@@ -3345,23 +3345,23 @@
     max-width: 760px;
     transition: max-width 0.25s ease;
   }
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) > * {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) > * {
     grid-column: 1;
     min-width: 0;
   }
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) > .cloudview-modal-title,
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) > .cloudview-modal-desc,
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) > .cloudview-transfer-notice,
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) > .cloudview-modal-actions {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) > .cloudview-modal-title,
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) > .cloudview-modal-desc,
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) > .cloudview-movecopy-notice,
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) > .cloudview-modal-actions {
     grid-column: 1 / -1;
   }
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) > .cloudview-transfer-field:has(.cloudview-modal-folder-list) {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) > .cloudview-movecopy-field:has(.cloudview-modal-folder-list) {
     grid-column: 2;
     grid-row: 3 / span 3;
     height: 0;
     min-height: 100%;
   }
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) .cloudview-modal-folder-list {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) .cloudview-modal-folder-list {
     flex: 1 1 0;
     min-height: 180px;
     max-height: none;
@@ -3373,7 +3373,7 @@
     padding: clamp(6px, 2dvh, 12px);
   }
 
-  .cloudview-modal--transfer {
+  .cloudview-modal--movecopy {
     --tf-pad: clamp(12px, 4.5dvh, 22px);
     --tf-gap: clamp(6px, 2.4dvh, 12px);
     display: grid;
@@ -3389,86 +3389,86 @@
     border-radius: 16px;
     transition: max-width 0.25s ease;
   }
-  .cloudview-modal--transfer > * {
+  .cloudview-modal--movecopy > * {
     grid-column: 1;
     margin: 0;
     min-width: 0;
   }
-  .cloudview-modal--transfer .cloudview-modal-title {
+  .cloudview-modal--movecopy .cloudview-modal-title {
     text-align: left;
     font-size: var(--global-font-size-1rem);
   }
-  .cloudview-modal--transfer .cloudview-modal-desc {
+  .cloudview-modal--movecopy .cloudview-modal-desc {
     text-align: left;
     font-size: var(--global-font-size-12px);
     line-height: 1.3;
   }
-  .cloudview-modal--transfer .cloudview-transfer-source {
+  .cloudview-modal--movecopy .cloudview-movecopy-source {
     flex-direction: row;
     align-items: center;
     gap: 10px;
     padding: clamp(6px, 1.8dvh, 10px) 10px;
   }
-  .cloudview-modal--transfer .cloudview-transfer-source-value {
+  .cloudview-modal--movecopy .cloudview-movecopy-source-value {
     flex: 1;
     min-width: 0;
   }
-  .cloudview-modal--transfer .cloudview-transfer-field {
+  .cloudview-modal--movecopy .cloudview-movecopy-field {
     gap: clamp(4px, 1.2dvh, 6px);
   }
-  .cloudview-modal--transfer .cloudview-transfer-select-trigger {
+  .cloudview-modal--movecopy .cloudview-movecopy-select-trigger {
     padding: clamp(8px, 2.2dvh, 11px) 12px;
   }
-  .cloudview-modal--transfer .cloudview-transfer-notice {
+  .cloudview-modal--movecopy .cloudview-movecopy-notice {
     padding: 6px 10px;
   }
-  .cloudview-modal--transfer .cloudview-modal-btn {
+  .cloudview-modal--movecopy .cloudview-modal-btn {
     padding-top: clamp(7px, 1.8dvh, 10px);
     padding-bottom: clamp(7px, 1.8dvh, 10px);
   }
-  .cloudview-modal--transfer .cloudview-transfer-select-menu {
+  .cloudview-modal--movecopy .cloudview-movecopy-select-menu {
     top: auto;
     bottom: calc(100% + 4px);
     max-height: min(320px, 45dvh);
   }
 
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) .cloudview-transfer-source + .cloudview-transfer-field .cloudview-transfer-select-menu {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) .cloudview-movecopy-source + .cloudview-movecopy-field .cloudview-movecopy-select-menu {
     top: calc(100% + 4px);
     bottom: auto;
   }
 
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     grid-template-rows: auto auto auto auto 1fr auto auto;
     max-width: 720px;
     min-height: min(calc(100dvh - 12px), 340px);
   }
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) .cloudview-modal-title { grid-row: 1; }
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) .cloudview-modal-desc { grid-row: 2; }
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) .cloudview-transfer-source { grid-row: 3; }
-  .cloudview-modal--transfer .cloudview-transfer-field:has(.cloudview-modal-folder-list) {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) .cloudview-modal-title { grid-row: 1; }
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) .cloudview-modal-desc { grid-row: 2; }
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) .cloudview-movecopy-source { grid-row: 3; }
+  .cloudview-modal--movecopy .cloudview-movecopy-field:has(.cloudview-modal-folder-list) {
     grid-column: 2;
     grid-row: 1 / span 5;
     height: 0;
     min-height: 100%;
   }
-  .cloudview-modal--transfer .cloudview-modal-folder-list {
+  .cloudview-modal--movecopy .cloudview-modal-folder-list {
     flex: 1 1 0;
     min-height: 0;
     max-height: none;
   }
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) .cloudview-transfer-notice {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) .cloudview-movecopy-notice {
     grid-column: 1 / -1;
     grid-row: 6;
   }
-  .cloudview-modal--transfer:has(.cloudview-modal-folder-list) .cloudview-modal-actions {
+  .cloudview-modal--movecopy:has(.cloudview-modal-folder-list) .cloudview-modal-actions {
     grid-column: 1 / -1;
     grid-row: 7;
   }
 }
 
 @media (max-height: 420px) and (min-width: 560px) {
-  .cloudview-modal--transfer .cloudview-transfer-notice {
+  .cloudview-modal--movecopy .cloudview-movecopy-notice {
     display: none;
   }
 }

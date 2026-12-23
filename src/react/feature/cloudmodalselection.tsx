@@ -392,28 +392,28 @@ const CreateFolderModal: React.FC<CreateFolderModalProps> = ({
   );
 };
 
-export interface TransferAccount {
+export interface MoveCopyAccount {
   id: string;
   label: string;
   username: string;
   token: string;
 }
 
-export interface TransferRepo {
+export interface MoveCopyRepo {
   id: string;
   label: string;
   type: 'dataset' | 'model' | 'space';
 }
 
-interface TransferModalProps {
+interface MoveCopyModalProps {
   open: boolean;
   targets: SelectionTarget[];
   sourceAccountId: string | null;
   sourceAccountLabel: string;
   sourceRepoId: string;
   sourceRepoType: 'dataset' | 'model' | 'space';
-  accounts: TransferAccount[];
-  reposByAccount: Record<string, TransferRepo[]>;
+  accounts: MoveCopyAccount[];
+  reposByAccount: Record<string, MoveCopyRepo[]>;
   reposLoading: boolean;
   reposError: string | null;
   fetchReposForAccount: (accountId: string) => void;
@@ -434,7 +434,7 @@ interface TransferModalProps {
   isPublicSource?: boolean;
 }
 
-const TransferModal: React.FC<TransferModalProps> = ({
+const MoveCopyModal: React.FC<MoveCopyModalProps> = ({
   open, targets, sourceAccountId, sourceAccountLabel, sourceRepoId, sourceRepoType,
   accounts, reposByAccount, reposLoading, reposError, fetchReposForAccount,
   destFoldersByRepo, destFoldersLoading, destFoldersError, fetchDestFolders,
@@ -506,7 +506,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
     if (!repos && !reposLoading) fetchReposForAccount(resolvedAccountId);
   }, [resolvedAccountId, reposByAccount, reposLoading, fetchReposForAccount, open]);
 
-  const currentRepos = useMemo<TransferRepo[]>(() => {
+  const currentRepos = useMemo<MoveCopyRepo[]>(() => {
     if (!resolvedAccountId) return [];
     const repos = reposByAccount[resolvedAccountId] || [];
     if (
@@ -538,7 +538,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
     setExpandedPaths(new Set());
   }, []);
 
-  const selectRepo = useCallback((repo: TransferRepo) => {
+  const selectRepo = useCallback((repo: MoveCopyRepo) => {
     setSelectedRepoIdState(repo.id);
     setSelectedRepoTypeState(repo.type);
     setSelectedDestFolder('');
@@ -660,7 +660,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
             onClick={onClose}
           >
             <motion.div
-              className="cloudview-modal cloudview-modal--transfer global-modal"
+              className="cloudview-modal cloudview-modal--movecopy global-modal"
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -675,26 +675,26 @@ const TransferModal: React.FC<TransferModalProps> = ({
                 {isSameRepoAsSource ? ' within this repository' : ' to another repository or account'}
               </p>
 
-              <div className="cloudview-transfer-source">
-                <div className="cloudview-transfer-source-label">From</div>
-                <div className="cloudview-transfer-source-value">
+              <div className="cloudview-movecopy-source">
+                <div className="cloudview-movecopy-source-label">From</div>
+                <div className="cloudview-movecopy-source-value">
                   <HuggingFaceIcon size={16} />
                   <span>{sanitizeText(sourceAccountLabel)}</span>
-                  <span className="cloudview-transfer-source-repo">{sanitizeText(sourceRepoId)}</span>
+                  <span className="cloudview-movecopy-source-repo">{sanitizeText(sourceRepoId)}</span>
                 </div>
               </div>
 
-              <div className="cloudview-transfer-field">
-                <label className="cloudview-transfer-label">Destination Account</label>
+              <div className="cloudview-movecopy-field">
+                <label className="cloudview-movecopy-label">Destination Account</label>
                 {availableAccounts.length === 0 ? (
                   <div className="cloudview-modal-empty" style={{ padding: '10px' }}>
                     No Hugging Face accounts available. Add one in Cloud Manager.
                   </div>
                 ) : (
-                  <div className="cloudview-transfer-custom-select" ref={accountDropdownRef}>
+                  <div className="cloudview-movecopy-custom-select" ref={accountDropdownRef}>
                     <button
                       type="button"
-                      className="cloudview-transfer-select-trigger"
+                      className="cloudview-movecopy-select-trigger"
                       onClick={() => !loading && setAccountDropdownOpen(!accountDropdownOpen)}
                       disabled={loading}
                     >
@@ -705,12 +705,12 @@ const TransferModal: React.FC<TransferModalProps> = ({
                             ? selectedAccount.label
                             : 'Select account...')}
                       </span>
-                      <ChevronDown size={16} className={`cloudview-transfer-select-chevron ${accountDropdownOpen ? 'open' : ''}`} />
+                      <ChevronDown size={16} className={`cloudview-movecopy-select-chevron ${accountDropdownOpen ? 'open' : ''}`} />
                     </button>
                     <AnimatePresence>
                       {accountDropdownOpen && (
                         <motion.div
-                          className="cloudview-transfer-select-menu global-popover"
+                          className="cloudview-movecopy-select-menu global-popover"
                           initial={{ opacity: 0, y: -4 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
@@ -720,7 +720,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
                             <button
                               key="__same__"
                               type="button"
-                              className={`cloudview-transfer-select-item ${isSameAccountSelection ? 'active' : ''}`}
+                              className={`cloudview-movecopy-select-item ${isSameAccountSelection ? 'active' : ''}`}
                               onClick={() => {
                                 selectAccount(SAME_ACCOUNT_ID);
                                 setAccountDropdownOpen(false);
@@ -733,7 +733,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
                             <button
                               key={acc.id}
                               type="button"
-                              className={`cloudview-transfer-select-item ${selectedAccountId === acc.id ? 'active' : ''}`}
+                              className={`cloudview-movecopy-select-item ${selectedAccountId === acc.id ? 'active' : ''}`}
                               onClick={() => {
                                 selectAccount(acc.id);
                                 setAccountDropdownOpen(false);
@@ -753,7 +753,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
                 {selectedAccountId && (
                   <motion.div
                     key="repo-field"
-                    className="cloudview-transfer-field"
+                    className="cloudview-movecopy-field"
                     initial={{ opacity: 0, height: 0, overflow: 'hidden' }}
                     animate={{
                       opacity: 1,
@@ -766,7 +766,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
                       opacity: { duration: 0.18, ease: 'easeOut' },
                     }}
                   >
-                    <label className="cloudview-transfer-label">Destination Repository</label>
+                    <label className="cloudview-movecopy-label">Destination Repository</label>
                     {reposLoading && currentRepos.length === 0 ? (
                       <div className="cloudview-modal-empty" style={{ padding: '10px' }}>
                         <Loader2 className="spin" size={16} />
@@ -781,10 +781,10 @@ const TransferModal: React.FC<TransferModalProps> = ({
                         No repositories found
                       </div>
                     ) : (
-                      <div className="cloudview-transfer-custom-select" ref={repoDropdownRef}>
+                      <div className="cloudview-movecopy-custom-select" ref={repoDropdownRef}>
                         <button
                           type="button"
-                          className="cloudview-transfer-select-trigger"
+                          className="cloudview-movecopy-select-trigger"
                           onClick={() => !repoDropdownDisabled && setRepoDropdownOpen(!repoDropdownOpen)}
                           disabled={repoDropdownDisabled}
                         >
@@ -793,12 +793,12 @@ const TransferModal: React.FC<TransferModalProps> = ({
                               ? selectedRepo.label
                               : 'Select repository...'}
                           </span>
-                          <ChevronDown size={16} className={`cloudview-transfer-select-chevron ${repoDropdownOpen ? 'open' : ''}`} />
+                          <ChevronDown size={16} className={`cloudview-movecopy-select-chevron ${repoDropdownOpen ? 'open' : ''}`} />
                         </button>
                         <AnimatePresence>
                           {repoDropdownOpen && (
                             <motion.div
-                              className="cloudview-transfer-select-menu global-popover"
+                              className="cloudview-movecopy-select-menu global-popover"
                               initial={{ opacity: 0, y: -4 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -4 }}
@@ -808,7 +808,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
                                 <button
                                   key={repo.id}
                                   type="button"
-                                  className={`cloudview-transfer-select-item ${selectedRepoId === repo.id ? 'active' : ''}`}
+                                  className={`cloudview-movecopy-select-item ${selectedRepoId === repo.id ? 'active' : ''}`}
                                   onClick={() => {
                                     selectRepo(repo);
                                     setRepoDropdownOpen(false);
@@ -830,7 +830,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
                 {shouldShowFolderPicker && (
                   <motion.div
                     key="folder-field"
-                    className="cloudview-transfer-field"
+                    className="cloudview-movecopy-field"
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
@@ -840,7 +840,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
                     }}
                     style={{ overflow: 'hidden' }}
                   >
-                    <label className="cloudview-transfer-label">Destination Folder</label>
+                    <label className="cloudview-movecopy-label">Destination Folder</label>
 
                     {!destFoldersLoading && !destFoldersError && currentDestFolders.length > 1 && (
                       <div className="cloudview-modal-search-wrap">
@@ -945,7 +945,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
                 )}
               </AnimatePresence>
 
-              <div className="cloudview-transfer-notice">
+              <div className="cloudview-movecopy-notice">
                 <AlertCircle size={14} />
                 <span>
                   {isCopy
@@ -1049,30 +1049,30 @@ interface CloudModalSelectionProps {
   onCreateFolderConfirm: () => void;
   onCreateFolderClose: () => void;
 
-  transferOpen: boolean;
-  transferTargets: SelectionTarget[];
-  transferSourceAccountId: string | null;
-  transferSourceAccountLabel: string;
-  transferSourceRepoId: string;
-  transferSourceRepoType: 'dataset' | 'model' | 'space';
-  transferAccounts: TransferAccount[];
-  transferReposByAccount: Record<string, TransferRepo[]>;
-  transferReposLoading: boolean;
-  transferReposError: string | null;
-  onTransferFetchRepos: (accountId: string) => void;
-  transferDestFoldersByRepo: Record<string, { label: string; path: string }[]>;
-  transferDestFoldersLoading: boolean;
-  transferDestFoldersError: string | null;
-  onTransferFetchDestFolders: (accountId: string, repoId: string) => void;
-  transferDisabledPaths?: string[];
-  onTransferConfirm: (params: {
+  moveCopyOpen: boolean;
+  moveCopyTargets: SelectionTarget[];
+  moveCopySourceAccountId: string | null;
+  moveCopySourceAccountLabel: string;
+  moveCopySourceRepoId: string;
+  moveCopySourceRepoType: 'dataset' | 'model' | 'space';
+  moveCopyAccounts: MoveCopyAccount[];
+  moveCopyReposByAccount: Record<string, MoveCopyRepo[]>;
+  moveCopyReposLoading: boolean;
+  moveCopyReposError: string | null;
+  onMoveCopyFetchRepos: (accountId: string) => void;
+  moveCopyDestFoldersByRepo: Record<string, { label: string; path: string }[]>;
+  moveCopyDestFoldersLoading: boolean;
+  moveCopyDestFoldersError: string | null;
+  onMoveCopyFetchDestFolders: (accountId: string, repoId: string) => void;
+  moveCopyDisabledPaths?: string[];
+  onMoveCopyConfirm: (params: {
     dstAccountId: string;
     dstRepoId: string;
     dstRepoType: 'dataset' | 'model' | 'space';
     dstPathPrefix: string;
   }) => void;
-  onTransferClose: () => void;
-  transferMode?: 'move' | 'copy';
+  onMoveCopyClose: () => void;
+  moveCopyMode?: 'move' | 'copy';
   isPublicSource?: boolean;
 
   loading: boolean;
@@ -1106,28 +1106,28 @@ const CloudModalSelection: React.FC<CloudModalSelectionProps> = (props) => {
         onClose={props.onCreateFolderClose}
         loading={props.loading}
       />
-      {props.transferOpen && (
-      <TransferModal
-        key={`${props.transferSourceAccountId || ''}:${props.transferSourceRepoId}:${props.transferSourceRepoType}:${props.isPublicSource ? 'public' : 'private'}`}
-        open={props.transferOpen}
-        targets={props.transferTargets}
-        sourceAccountId={props.transferSourceAccountId}
-        sourceAccountLabel={props.transferSourceAccountLabel}
-        sourceRepoId={props.transferSourceRepoId}
-        sourceRepoType={props.transferSourceRepoType}
-        accounts={props.transferAccounts}
-        reposByAccount={props.transferReposByAccount}
-        reposLoading={props.transferReposLoading}
-        reposError={props.transferReposError}
-        fetchReposForAccount={props.onTransferFetchRepos}
-        destFoldersByRepo={props.transferDestFoldersByRepo}
-        destFoldersLoading={props.transferDestFoldersLoading}
-        destFoldersError={props.transferDestFoldersError}
-        fetchDestFolders={props.onTransferFetchDestFolders}
-        disabledPaths={props.transferDisabledPaths || []}
-        onConfirm={props.onTransferConfirm}
-        onClose={props.onTransferClose}
-        mode={props.transferMode || 'move'}
+      {props.moveCopyOpen && (
+      <MoveCopyModal
+        key={`${props.moveCopySourceAccountId || ''}:${props.moveCopySourceRepoId}:${props.moveCopySourceRepoType}:${props.isPublicSource ? 'public' : 'private'}`}
+        open={props.moveCopyOpen}
+        targets={props.moveCopyTargets}
+        sourceAccountId={props.moveCopySourceAccountId}
+        sourceAccountLabel={props.moveCopySourceAccountLabel}
+        sourceRepoId={props.moveCopySourceRepoId}
+        sourceRepoType={props.moveCopySourceRepoType}
+        accounts={props.moveCopyAccounts}
+        reposByAccount={props.moveCopyReposByAccount}
+        reposLoading={props.moveCopyReposLoading}
+        reposError={props.moveCopyReposError}
+        fetchReposForAccount={props.onMoveCopyFetchRepos}
+        destFoldersByRepo={props.moveCopyDestFoldersByRepo}
+        destFoldersLoading={props.moveCopyDestFoldersLoading}
+        destFoldersError={props.moveCopyDestFoldersError}
+        fetchDestFolders={props.onMoveCopyFetchDestFolders}
+        disabledPaths={props.moveCopyDisabledPaths || []}
+        onConfirm={props.onMoveCopyConfirm}
+        onClose={props.onMoveCopyClose}
+        mode={props.moveCopyMode || 'move'}
         loading={props.loading}
         isPublicSource={props.isPublicSource || false}
       />

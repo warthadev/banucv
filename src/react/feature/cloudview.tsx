@@ -29,7 +29,7 @@ import { getAuth, getDb } from '@config/firebase';
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import Loading from '@control/loading';
 import { SAME_ACCOUNT_ID } from './cloudmodalselection';
-import type { TransferAccount, TransferRepo } from './cloudmodalselection';
+import type { MoveCopyAccount, MoveCopyRepo } from './cloudmodalselection';
 
 const getCloudViewErrorMessage = (error: unknown, fallback: string): string =>
   error instanceof Error ? error.message : fallback;
@@ -150,21 +150,21 @@ const CloudView: React.FC = () => {
   const [createFolderModalOpen, setCreateFolderModalOpen] = useState(false);
   const [createFolderValue, setCreateFolderValue] = useState('');
 
-  const [transferModalOpen, setTransferModalOpen] = useState(false);
-  const [transferMode, setTransferMode] = useState<'move' | 'copy'>('move');
-  const [transferTargets, setTransferTargets] = useState<CloudViewFile[]>([]);
-  const [transferAccounts, setTransferAccounts] = useState<TransferAccount[]>([]);
-  const [transferReposByAccount, setTransferReposByAccount] = useState<
-    Record<string, TransferRepo[]>
+  const [moveCopyModalOpen, setMoveCopyModalOpen] = useState(false);
+  const [moveCopyMode, setMoveCopyMode] = useState<'move' | 'copy'>('move');
+  const [moveCopyTargets, setMoveCopyTargets] = useState<CloudViewFile[]>([]);
+  const [moveCopyAccounts, setMoveCopyAccounts] = useState<MoveCopyAccount[]>([]);
+  const [moveCopyReposByAccount, setMoveCopyReposByAccount] = useState<
+    Record<string, MoveCopyRepo[]>
   >({});
-  const [transferReposLoading, setTransferReposLoading] = useState(false);
-  const [transferReposError, setTransferReposError] = useState<string | null>(null);
+  const [moveCopyReposLoading, setMoveCopyReposLoading] = useState(false);
+  const [moveCopyReposError, setMoveCopyReposError] = useState<string | null>(null);
 
-  const [transferDestFoldersByRepo, setTransferDestFoldersByRepo] = useState<
+  const [moveCopyDestFoldersByRepo, setMoveCopyDestFoldersByRepo] = useState<
     Record<string, { label: string; path: string }[]>
   >({});
-  const [transferDestFoldersLoading, setTransferDestFoldersLoading] = useState(false);
-  const [transferDestFoldersError, setTransferDestFoldersError] = useState<string | null>(null);
+  const [moveCopyDestFoldersLoading, setMoveCopyDestFoldersLoading] = useState(false);
+  const [moveCopyDestFoldersError, setMoveCopyDestFoldersError] = useState<string | null>(null);
 
   const [repoSelectionModeState, setRepoSelectionModeState] = useState(false);
   const [selectedRepoIdsState, setSelectedRepoIdsState] = useState<Set<string>>(new Set());
@@ -196,8 +196,8 @@ const CloudView: React.FC = () => {
   const hfDatesVersionRef = useRef<Record<string, number>>({});
   const hfFileRestoreDoneRef = useRef<boolean>(!reduxSelectedFileId);
   const hfAdaptedItemsRef = useRef<CloudViewFile[]>([]);
-  const transferReposCacheRef = useRef<Record<string, TransferRepo[]>>({});
-  const transferDestFoldersCacheRef = useRef<Record<string, { label: string; path: string }[]>>({});
+  const moveCopyReposCacheRef = useRef<Record<string, MoveCopyRepo[]>>({});
+  const moveCopyDestFoldersCacheRef = useRef<Record<string, { label: string; path: string }[]>>({});
 
   const isNavigatingFromHistoryRef = useRef<boolean>(false);
   const pendingRestoreRef = useRef<NavSnapshot | null>(null);
@@ -264,7 +264,7 @@ const CloudView: React.FC = () => {
     deleteModalOpen ||
     renameModalOpen ||
     createFolderModalOpen ||
-    transferModalOpen ||
+    moveCopyModalOpen ||
     repoSelectionMode ||
     deleteRepoModalOpen ||
     renameRepoModalOpen ||
@@ -278,7 +278,7 @@ const CloudView: React.FC = () => {
     deleteModalOpen,
     renameModalOpen,
     createFolderModalOpen,
-    transferModalOpen,
+    moveCopyModalOpen,
     repoSelectionMode,
     deleteRepoModalOpen,
     renameRepoModalOpen,
@@ -421,8 +421,8 @@ const CloudView: React.FC = () => {
         folderLoadedRef.current = '';
         isFetchingRef.current = false;
         hfAdaptedItemsRef.current = [];
-        transferReposCacheRef.current = {};
-        transferDestFoldersCacheRef.current = {};
+        moveCopyReposCacheRef.current = {};
+        moveCopyDestFoldersCacheRef.current = {};
         setIsHfInitialLoading(true);
         setHfHasLoadedOnce(false);
         setSelectionMode(false);
@@ -509,8 +509,8 @@ const CloudView: React.FC = () => {
     folderLoadedRef.current = '';
     isFetchingRef.current = false;
     hfAdaptedItemsRef.current = [];
-    transferReposCacheRef.current = {};
-    transferDestFoldersCacheRef.current = {};
+    moveCopyReposCacheRef.current = {};
+    moveCopyDestFoldersCacheRef.current = {};
     setIsHfInitialLoading(true);
     setHfHasLoadedOnce(false);
     setSelectionMode(false);
@@ -538,7 +538,7 @@ const CloudView: React.FC = () => {
         setDeleteModalOpen(false);
         setRenameModalOpen(false);
         setCreateFolderModalOpen(false);
-        setTransferModalOpen(false);
+        setMoveCopyModalOpen(false);
         setRepoSelectionMode(false);
         setDeleteRepoModalOpen(false);
         setRenameRepoModalOpen(false);
@@ -700,7 +700,7 @@ const CloudView: React.FC = () => {
     }
   }, []);
 
-  const loadAllHFAccounts = useCallback(async (): Promise<TransferAccount[]> => {
+  const loadAllHFAccounts = useCallback(async (): Promise<MoveCopyAccount[]> => {
     try {
       const auth = await getAuth();
       const user = auth.currentUser;
@@ -715,7 +715,7 @@ const CloudView: React.FC = () => {
       const hfUsernames: string[] = data.hfUsernames || [];
       const hfTokens: string[] = data.hfTokens || [];
 
-      const accounts: TransferAccount[] = [];
+      const accounts: MoveCopyAccount[] = [];
       for (let i = 0; i < hfUsernames.length; i++) {
         const username = hfUsernames[i];
         const token = hfTokens[i];
@@ -911,8 +911,8 @@ const CloudView: React.FC = () => {
     folderLoadedRef.current = '';
     isFetchingRef.current = false;
     hfAdaptedItemsRef.current = [];
-    transferReposCacheRef.current = {};
-    transferDestFoldersCacheRef.current = {};
+    moveCopyReposCacheRef.current = {};
+    moveCopyDestFoldersCacheRef.current = {};
     setIsHfInitialLoading(true);
     setHfHasLoadedOnce(false);
     setSelectionMode(false);
@@ -956,8 +956,8 @@ const CloudView: React.FC = () => {
       folderLoadedRef.current = '';
       isFetchingRef.current = false;
       hfAdaptedItemsRef.current = [];
-      transferReposCacheRef.current = {};
-      transferDestFoldersCacheRef.current = {};
+      moveCopyReposCacheRef.current = {};
+      moveCopyDestFoldersCacheRef.current = {};
       setIsHfInitialLoading(true);
       setHfHasLoadedOnce(false);
       setSelectionMode(false);
@@ -1035,8 +1035,8 @@ const CloudView: React.FC = () => {
     folderLoadedRef.current = '';
     isFetchingRef.current = false;
     hfAdaptedItemsRef.current = [];
-    transferReposCacheRef.current = {};
-    transferDestFoldersCacheRef.current = {};
+    moveCopyReposCacheRef.current = {};
+    moveCopyDestFoldersCacheRef.current = {};
     setSelectionMode(false);
     setRepoSelectionMode(false);
     setSelectedRepo('');
@@ -1114,8 +1114,8 @@ const CloudView: React.FC = () => {
     folderLoadedRef.current = '';
     isFetchingRef.current = false;
     hfAdaptedItemsRef.current = [];
-    transferReposCacheRef.current = {};
-    transferDestFoldersCacheRef.current = {};
+    moveCopyReposCacheRef.current = {};
+    moveCopyDestFoldersCacheRef.current = {};
     setSelectionMode(false);
     setRepoSelectionMode(false);
 
@@ -1531,7 +1531,7 @@ const CloudView: React.FC = () => {
       .filter(Boolean);
   }, [selectedItems]);
 
-  const transferDisabledPaths = moveDisabledPaths;
+  const moveCopyDisabledPaths = moveDisabledPaths;
 
   const canRename = useMemo(() => {
     if (selectedItems.length !== 1) return false;
@@ -1703,7 +1703,7 @@ const CloudView: React.FC = () => {
     setRenameValue('');
   }, []);
 
-  const openTransferFlow = useCallback(
+  const openMoveCopyFlow = useCallback(
     async (mode: 'move' | 'copy') => {
       if (selectedItems.length === 0) return;
       const accounts = await loadAllHFAccounts();
@@ -1711,27 +1711,27 @@ const CloudView: React.FC = () => {
         setBulkError('No Hugging Face account connected. Add one in Cloud Manager first.');
         return;
       }
-      setTransferMode(mode);
-      setTransferAccounts(accounts);
-      setTransferReposByAccount({});
-      setTransferReposError(null);
-      setTransferDestFoldersByRepo({});
-      setTransferDestFoldersError(null);
-      transferReposCacheRef.current = {};
-      transferDestFoldersCacheRef.current = {};
-      setTransferTargets(selectedItems);
-      setTransferModalOpen(true);
+      setMoveCopyMode(mode);
+      setMoveCopyAccounts(accounts);
+      setMoveCopyReposByAccount({});
+      setMoveCopyReposError(null);
+      setMoveCopyDestFoldersByRepo({});
+      setMoveCopyDestFoldersError(null);
+      moveCopyReposCacheRef.current = {};
+      moveCopyDestFoldersCacheRef.current = {};
+      setMoveCopyTargets(selectedItems);
+      setMoveCopyModalOpen(true);
     },
     [selectedItems, loadAllHFAccounts, isPublicView]
   );
 
   const openMoveModal = useCallback(() => {
-    void openTransferFlow('move');
-  }, [openTransferFlow]);
+    void openMoveCopyFlow('move');
+  }, [openMoveCopyFlow]);
 
   const openCopyModal = useCallback(() => {
-    void openTransferFlow('copy');
-  }, [openTransferFlow]);
+    void openMoveCopyFlow('copy');
+  }, [openMoveCopyFlow]);
 
   const openDeleteModal = useCallback(() => {
     if (selectedItems.length === 0) return;
@@ -1882,22 +1882,22 @@ const CloudView: React.FC = () => {
     refreshHFFilesNow,
   ]);
 
-  const closeTransferModal = useCallback(() => {
-    setTransferModalOpen(false);
-    setTransferTargets([]);
-    setTransferReposByAccount({});
-    setTransferReposError(null);
-    setTransferDestFoldersByRepo({});
-    setTransferDestFoldersError(null);
-    transferReposCacheRef.current = {};
-    transferDestFoldersCacheRef.current = {};
+  const closeMoveCopyModal = useCallback(() => {
+    setMoveCopyModalOpen(false);
+    setMoveCopyTargets([]);
+    setMoveCopyReposByAccount({});
+    setMoveCopyReposError(null);
+    setMoveCopyDestFoldersByRepo({});
+    setMoveCopyDestFoldersError(null);
+    moveCopyReposCacheRef.current = {};
+    moveCopyDestFoldersCacheRef.current = {};
   }, []);
 
   const fetchReposForAccount = useCallback(
     async (accountId: string) => {
-      const cached = transferReposCacheRef.current[accountId];
+      const cached = moveCopyReposCacheRef.current[accountId];
       if (cached) {
-        setTransferReposByAccount((prev) => ({ ...prev, [accountId]: cached }));
+        setMoveCopyReposByAccount((prev) => ({ ...prev, [accountId]: cached }));
         return;
       }
 
@@ -1906,23 +1906,23 @@ const CloudView: React.FC = () => {
 
       if (accountId === SAME_ACCOUNT_ID) {
         if (!activeSourceDatasetId || !activeSourceHfToken) {
-          setTransferReposError('Source account not available');
+          setMoveCopyReposError('Source account not available');
           return;
         }
         accountUsername = activeSourceDatasetId;
         accountToken = activeSourceHfToken;
       } else {
-        const account = transferAccounts.find((a) => a.id === accountId);
+        const account = moveCopyAccounts.find((a) => a.id === accountId);
         if (!account) {
-          setTransferReposError('Account not found');
+          setMoveCopyReposError('Account not found');
           return;
         }
         accountUsername = account.username;
         accountToken = account.token;
       }
 
-      setTransferReposLoading(true);
-      setTransferReposError(null);
+      setMoveCopyReposLoading(true);
+      setMoveCopyReposError(null);
 
       try {
         const res = await fetch(
@@ -1950,7 +1950,7 @@ const CloudView: React.FC = () => {
         );
         const spaces: CloudRepositoryResponse[] = spacesRes.ok ? await spacesRes.json() : [];
 
-        const repos: TransferRepo[] = [];
+        const repos: MoveCopyRepo[] = [];
 
         if (Array.isArray(datasets)) {
           for (const ds of datasets) {
@@ -1980,23 +1980,23 @@ const CloudView: React.FC = () => {
           }
         }
 
-        transferReposCacheRef.current[accountId] = repos;
-        setTransferReposByAccount((prev) => ({ ...prev, [accountId]: repos }));
+        moveCopyReposCacheRef.current[accountId] = repos;
+        setMoveCopyReposByAccount((prev) => ({ ...prev, [accountId]: repos }));
       } catch (err: unknown) {
-        setTransferReposError(getApiError(err, 'Failed to load repositories'));
+        setMoveCopyReposError(getApiError(err, 'Failed to load repositories'));
       } finally {
-        setTransferReposLoading(false);
+        setMoveCopyReposLoading(false);
       }
     },
-    [transferAccounts, activeSourceDatasetId, activeSourceHfToken]
+    [moveCopyAccounts, activeSourceDatasetId, activeSourceHfToken]
   );
 
-  const fetchDestFoldersForTransfer = useCallback(
+  const fetchDestFoldersForMoveCopy = useCallback(
     async (accountId: string, repoId: string) => {
       const cacheKey = `${accountId}:${repoId}`;
-      const cached = transferDestFoldersCacheRef.current[cacheKey];
+      const cached = moveCopyDestFoldersCacheRef.current[cacheKey];
       if (cached) {
-        setTransferDestFoldersByRepo((prev) => ({ ...prev, [cacheKey]: cached }));
+        setMoveCopyDestFoldersByRepo((prev) => ({ ...prev, [cacheKey]: cached }));
         return;
       }
 
@@ -2005,29 +2005,29 @@ const CloudView: React.FC = () => {
 
       if (accountId === SAME_ACCOUNT_ID) {
         if (!activeSourceHfToken) {
-          setTransferDestFoldersError('Source token not available');
+          setMoveCopyDestFoldersError('Source token not available');
           return;
         }
         accountToken = activeSourceHfToken;
-        const repo = (transferReposByAccount[SAME_ACCOUNT_ID] || []).find((r) => r.id === repoId);
+        const repo = (moveCopyReposByAccount[SAME_ACCOUNT_ID] || []).find((r) => r.id === repoId);
         repoType =
           repo?.type ||
           (repoId === selectedRepo
             ? (selectedRepoType as 'dataset' | 'model' | 'space')
             : 'dataset');
       } else {
-        const account = transferAccounts.find((a) => a.id === accountId);
+        const account = moveCopyAccounts.find((a) => a.id === accountId);
         if (!account) {
-          setTransferDestFoldersError('Account not found');
+          setMoveCopyDestFoldersError('Account not found');
           return;
         }
         accountToken = account.token;
-        const repo = (transferReposByAccount[accountId] || []).find((r) => r.id === repoId);
+        const repo = (moveCopyReposByAccount[accountId] || []).find((r) => r.id === repoId);
         repoType = repo?.type || 'dataset';
       }
 
-      setTransferDestFoldersLoading(true);
-      setTransferDestFoldersError(null);
+      setMoveCopyDestFoldersLoading(true);
+      setMoveCopyDestFoldersError(null);
 
       try {
         const result = await hfBackendListFolders(repoId, repoType, accountToken);
@@ -2042,24 +2042,24 @@ const CloudView: React.FC = () => {
               options.push({ label: `/${clean}`, path: clean });
             }
           });
-          transferDestFoldersCacheRef.current[cacheKey] = options;
-          setTransferDestFoldersByRepo((prev) => ({ ...prev, [cacheKey]: options }));
+          moveCopyDestFoldersCacheRef.current[cacheKey] = options;
+          setMoveCopyDestFoldersByRepo((prev) => ({ ...prev, [cacheKey]: options }));
         } else {
-          setTransferDestFoldersError(result.error || 'Failed to load folders');
+          setMoveCopyDestFoldersError(result.error || 'Failed to load folders');
           const fallback = [{ label: 'Root (/)', path: '' }];
-          transferDestFoldersCacheRef.current[cacheKey] = fallback;
-          setTransferDestFoldersByRepo((prev) => ({ ...prev, [cacheKey]: fallback }));
+          moveCopyDestFoldersCacheRef.current[cacheKey] = fallback;
+          setMoveCopyDestFoldersByRepo((prev) => ({ ...prev, [cacheKey]: fallback }));
         }
       } catch (err: unknown) {
-        setTransferDestFoldersError(getApiError(err, 'Failed to load folders'));
+        setMoveCopyDestFoldersError(getApiError(err, 'Failed to load folders'));
         const fallback = [{ label: 'Root (/)', path: '' }];
-        transferDestFoldersCacheRef.current[cacheKey] = fallback;
-        setTransferDestFoldersByRepo((prev) => ({ ...prev, [cacheKey]: fallback }));
+        moveCopyDestFoldersCacheRef.current[cacheKey] = fallback;
+        setMoveCopyDestFoldersByRepo((prev) => ({ ...prev, [cacheKey]: fallback }));
       } finally {
-        setTransferDestFoldersLoading(false);
+        setMoveCopyDestFoldersLoading(false);
       }
     },
-    [transferAccounts, transferReposByAccount, activeSourceHfToken, selectedRepo, selectedRepoType]
+    [moveCopyAccounts, moveCopyReposByAccount, activeSourceHfToken, selectedRepo, selectedRepoType]
   );
 
   const executeRename = useCallback(async () => {
@@ -2244,21 +2244,21 @@ const CloudView: React.FC = () => {
     }
   }, [deleteTargets, getBulkContext, closeDeleteModal, exitSelectionMode, refreshHFFilesNow]);
 
-  const executeTransfer = useCallback(
+  const executeMoveCopy = useCallback(
     async (params: {
       dstAccountId: string;
       dstRepoId: string;
       dstRepoType: 'dataset' | 'model' | 'space';
       dstPathPrefix: string;
     }) => {
-      if (transferTargets.length === 0) {
-        closeTransferModal();
+      if (moveCopyTargets.length === 0) {
+        closeMoveCopyModal();
         return;
       }
 
       if (!selectedRepo || !selectedRepoType) {
         setBulkError('No source repository selected');
-        closeTransferModal();
+        closeMoveCopyModal();
         return;
       }
 
@@ -2266,10 +2266,10 @@ const CloudView: React.FC = () => {
       if (params.dstAccountId === SAME_ACCOUNT_ID) {
         dstToken = activeSourceHfToken || '';
       } else {
-        const dstAccount = transferAccounts.find((a) => a.id === params.dstAccountId);
+        const dstAccount = moveCopyAccounts.find((a) => a.id === params.dstAccountId);
         if (!dstAccount) {
           setBulkError('Destination account not found');
-          closeTransferModal();
+          closeMoveCopyModal();
           return;
         }
         dstToken = dstAccount.token;
@@ -2277,23 +2277,23 @@ const CloudView: React.FC = () => {
 
       if (!dstToken) {
         setBulkError('No destination token available');
-        closeTransferModal();
+        closeMoveCopyModal();
         return;
       }
 
-      const srcTokenForTransfer = isPublicView ? '' : activeSourceHfToken || '';
+      const srcTokenForMoveCopy = isPublicView ? '' : activeSourceHfToken || '';
 
       setBulkActionLoading(true);
 
       try {
-        const srcPaths = transferTargets
+        const srcPaths = moveCopyTargets
           .map((t) => {
             if (t._isFolder) return t._fullPath || t.name;
             return t._path || t.name;
           })
           .filter(Boolean);
 
-        const srcThumbPaths = transferTargets
+        const srcThumbPaths = moveCopyTargets
           .map((t) => {
             if (t._isFolder) {
               return `${THUMB_PREFIX}${t._fullPath || t.name}`;
@@ -2305,8 +2305,8 @@ const CloudView: React.FC = () => {
           .filter(Boolean) as string[];
 
         if (srcPaths.length === 0) {
-          setBulkError('No source paths to transfer');
-          closeTransferModal();
+          setBulkError('No source paths to moveCopy');
+          closeMoveCopyModal();
           setBulkActionLoading(false);
           return;
         }
@@ -2314,11 +2314,11 @@ const CloudView: React.FC = () => {
         const dstAccount =
           params.dstAccountId === SAME_ACCOUNT_ID
             ? null
-            : transferAccounts.find((a) => a.id === params.dstAccountId);
+            : moveCopyAccounts.find((a) => a.id === params.dstAccountId);
         const isSameAccount =
           params.dstAccountId === SAME_ACCOUNT_ID ||
           (!!dstAccount && !!activeSourceHfToken && dstAccount.token === activeSourceHfToken);
-        const isCopyMode = transferMode === 'copy';
+        const isCopyMode = moveCopyMode === 'copy';
         const isSameRepo =
           !isCopyMode &&
           isSameAccount &&
@@ -2333,7 +2333,7 @@ const CloudView: React.FC = () => {
             srcPaths,
             params.dstPathPrefix || '',
             currentPath || '',
-            srcTokenForTransfer || ''
+            srcTokenForMoveCopy || ''
           );
 
           if (moveResult.ok && srcThumbPaths.length > 0) {
@@ -2343,7 +2343,7 @@ const CloudView: React.FC = () => {
               srcThumbPaths,
               params.dstPathPrefix ? `${THUMB_PREFIX}${params.dstPathPrefix}` : THUMB_PREFIX,
               currentPath ? `${THUMB_PREFIX}${currentPath}` : THUMB_PREFIX,
-              srcTokenForTransfer || ''
+              srcTokenForMoveCopy || ''
             );
           }
 
@@ -2357,7 +2357,7 @@ const CloudView: React.FC = () => {
                 `Moved ${countMoved} item${countMoved > 1 ? 's' : ''} to "${params.dstPathPrefix || '/'}"`
               );
             }
-            closeTransferModal();
+            closeMoveCopyModal();
             exitSelectionMode();
             refreshHFFilesNow();
           } else {
@@ -2374,7 +2374,7 @@ const CloudView: React.FC = () => {
           dst_repo_type: params.dstRepoType,
           dst_path_prefix: params.dstPathPrefix || '',
           src_base_path: currentPath || '',
-          src_token: srcTokenForTransfer || '',
+          src_token: srcTokenForMoveCopy || '',
           dst_token: dstToken,
           delete_source: !isCopyMode && !isPublicView,
         });
@@ -2390,7 +2390,7 @@ const CloudView: React.FC = () => {
               ? `${THUMB_PREFIX}${params.dstPathPrefix}`
               : THUMB_PREFIX,
             src_base_path: currentPath ? `${THUMB_PREFIX}${currentPath}` : THUMB_PREFIX,
-            src_token: srcTokenForTransfer || '',
+            src_token: srcTokenForMoveCopy || '',
             dst_token: dstToken,
             delete_source: !isCopyMode && !isPublicView,
           });
@@ -2413,29 +2413,29 @@ const CloudView: React.FC = () => {
             setBulkSuccess(`Moved ${countCopied} item(s) to ${params.dstRepoId}`);
           }
 
-          closeTransferModal();
+          closeMoveCopyModal();
           exitSelectionMode();
           refreshHFFilesNow();
         } else {
           setBulkError(result.error || (isCopyMode ? 'Copy failed' : 'Move failed'));
         }
       } catch (err: unknown) {
-        setBulkError(getCloudViewErrorMessage(err, (transferMode === 'copy' ? 'Copy failed' : 'Move failed')));
+        setBulkError(getCloudViewErrorMessage(err, (moveCopyMode === 'copy' ? 'Copy failed' : 'Move failed')));
       } finally {
         setBulkActionLoading(false);
       }
     },
     [
-      transferTargets,
+      moveCopyTargets,
       activeSourceHfToken,
       selectedRepo,
       selectedRepoType,
-      transferAccounts,
-      closeTransferModal,
+      moveCopyAccounts,
+      closeMoveCopyModal,
       exitSelectionMode,
       refreshHFFilesNow,
       currentPath,
-      transferMode,
+      moveCopyMode,
       isPublicView,
     ]
   );
@@ -3069,26 +3069,26 @@ const CloudView: React.FC = () => {
           setCreateFolderValue={setCreateFolderValue}
           onCreateFolderConfirm={executeCreateFolder}
           onCreateFolderClose={closeCreateFolderModal}
-          transferModalOpen={transferModalOpen}
-          transferTargets={transferTargets}
-          transferSourceAccountId={activeSourceDatasetId}
-          transferSourceAccountLabel={activeSourceDatasetId || ''}
-          transferSourceRepoId={selectedRepo}
-          transferSourceRepoType={(selectedRepoType || 'dataset') as 'dataset' | 'model' | 'space'}
-          transferAccounts={transferAccounts}
-          transferReposByAccount={transferReposByAccount}
-          transferReposLoading={transferReposLoading}
-          transferReposError={transferReposError}
-          onTransferFetchRepos={fetchReposForAccount}
-          transferDestFoldersByRepo={transferDestFoldersByRepo}
-          transferDestFoldersLoading={transferDestFoldersLoading}
-          transferDestFoldersError={transferDestFoldersError}
-          onTransferFetchDestFolders={fetchDestFoldersForTransfer}
-          transferDisabledPaths={transferDisabledPaths}
-          onTransferConfirm={executeTransfer}
-          onTransferClose={closeTransferModal}
-          transferMode={transferMode}
-          transferIsPublicSource={isPublicView}
+          moveCopyModalOpen={moveCopyModalOpen}
+          moveCopyTargets={moveCopyTargets}
+          moveCopySourceAccountId={activeSourceDatasetId}
+          moveCopySourceAccountLabel={activeSourceDatasetId || ''}
+          moveCopySourceRepoId={selectedRepo}
+          moveCopySourceRepoType={(selectedRepoType || 'dataset') as 'dataset' | 'model' | 'space'}
+          moveCopyAccounts={moveCopyAccounts}
+          moveCopyReposByAccount={moveCopyReposByAccount}
+          moveCopyReposLoading={moveCopyReposLoading}
+          moveCopyReposError={moveCopyReposError}
+          onMoveCopyFetchRepos={fetchReposForAccount}
+          moveCopyDestFoldersByRepo={moveCopyDestFoldersByRepo}
+          moveCopyDestFoldersLoading={moveCopyDestFoldersLoading}
+          moveCopyDestFoldersError={moveCopyDestFoldersError}
+          onMoveCopyFetchDestFolders={fetchDestFoldersForMoveCopy}
+          moveCopyDisabledPaths={moveCopyDisabledPaths}
+          onMoveCopyConfirm={executeMoveCopy}
+          onMoveCopyClose={closeMoveCopyModal}
+          moveCopyMode={moveCopyMode}
+          moveCopyIsPublicSource={isPublicView}
           repoSelectionMode={isPublicView ? false : repoSelectionMode}
           selectedRepoIds={isPublicView ? new Set() : selectedRepoIds}
           onEnterRepoSelection={isPublicView ? () => {} : enterRepoSelectionMode}

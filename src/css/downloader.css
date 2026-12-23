@@ -28,7 +28,7 @@
   }
 }
 
-.downloader-save-target .cloudview-transfer-select-trigger {
+.downloader-save-target .cloudview-movecopy-select-trigger {
   font-size: var(--global-font-size-14px);
   width: 100%;
   min-height: 100%;
@@ -56,7 +56,7 @@
   }
 }
 
-.downloader-save-menu .cloudview-transfer-select-menu {
+.downloader-save-menu .cloudview-movecopy-select-menu {
   position: relative;
   top: auto;
   left: auto;
@@ -98,7 +98,7 @@
   text-align: left;
 }
 
-.downloader-hf-inline .cloudview-transfer-select-trigger {
+.downloader-hf-inline .cloudview-movecopy-select-trigger {
   font-size: var(--global-font-size-14px);
   padding: 8px 10px;
   border-radius: 10px;
@@ -106,17 +106,17 @@
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.downloader-hf-inline .cloudview-transfer-select-trigger span {
+.downloader-hf-inline .cloudview-movecopy-select-trigger span {
   text-align: left;
   font-weight: 400;
 }
 
-.downloader-hf-inline .cloudview-transfer-select-chevron {
+.downloader-hf-inline .cloudview-movecopy-select-chevron {
   width: 14px;
   height: 14px;
 }
 
-.downloader-hf-inline .cloudview-transfer-select-item {
+.downloader-hf-inline .cloudview-movecopy-select-item {
   font-size: var(--global-font-size-14px);
   padding: 8px 10px;
   text-align: left;
@@ -124,7 +124,7 @@
   color: var(--global-color-text);
 }
 
-.downloader-hf-inline .cloudview-transfer-select-item.active {
+.downloader-hf-inline .cloudview-movecopy-select-item.active {
   font-weight: 400;
   color: var(--global-color-text);
 }
@@ -133,14 +133,14 @@
   border-radius: 10px;
 }
 
-.downloader-hf-inline .cloudview-transfer-select-menu {
+.downloader-hf-inline .cloudview-movecopy-select-menu {
   max-height: min(240px, 45dvh);
   overflow-y: auto !important;
   padding: 4px;
   border-radius: 10px;
 }
 
-.downloader-hf-inline .cloudview-transfer-select-item {
+.downloader-hf-inline .cloudview-movecopy-select-item {
   padding: 5px 8px;
   min-height: 28px;
   box-sizing: border-box;

@@ -433,19 +433,19 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
   };
 
   return (
-    <div className="cloudview-transfer-custom-select downloader-save-target" ref={saveDropdownRef}>
+    <div className="cloudview-movecopy-custom-select downloader-save-target" ref={saveDropdownRef}>
       <button
         type="button"
-        className="cloudview-transfer-select-trigger"
+        className="cloudview-movecopy-select-trigger"
         onClick={handleDropdownToggle}
       >
         <span>Save to Hugging Face</span>
-        <ChevronDown size={16} className={`cloudview-transfer-select-chevron${dropdownOpen ? ' open' : ''}`} />
+        <ChevronDown size={16} className={`cloudview-movecopy-select-chevron${dropdownOpen ? ' open' : ''}`} />
       </button>
       <AnimatePresence initial={false}>
         {dropdownOpen && (
           <motion.div
-            className="cloudview-transfer-select-menu downloader-save-menu global-popover"
+            className="cloudview-movecopy-select-menu downloader-save-menu global-popover"
             variants={autoHeightMotion}
             initial="initial"
             animate="animate"
@@ -479,21 +479,21 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                   >
                     <div className="downloader-hf-inline-field">
                       <label className="downloader-hf-inline-label">Account</label>
-                      <div className="cloudview-transfer-custom-select" ref={accountDropdownRef}>
+                      <div className="cloudview-movecopy-custom-select" ref={accountDropdownRef}>
                         <button
                           type="button"
-                          className="cloudview-transfer-select-trigger"
+                          className="cloudview-movecopy-select-trigger"
                           onClick={() => setAccountDropdownOpen(v => !v)}
                         >
                           <span className={selection.accountId ? '' : 'placeholder'}>
                             {selectedAccount ? selectedAccount.label : 'Select account...'}
                           </span>
-                          <ChevronDown size={14} className={`cloudview-transfer-select-chevron${accountDropdownOpen ? ' open' : ''}`} />
+                          <ChevronDown size={14} className={`cloudview-movecopy-select-chevron${accountDropdownOpen ? ' open' : ''}`} />
                         </button>
                         <AnimatePresence initial={false}>
                           {accountDropdownOpen && (
                             <motion.div
-                              className="cloudview-transfer-select-menu global-popover"
+                              className="cloudview-movecopy-select-menu global-popover"
                               initial={{ opacity: 0 }}
                               animate={{ opacity: 1 }}
                               exit={{ opacity: 0 }}
@@ -503,7 +503,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                                 <button
                                   key={acc.id}
                                   type="button"
-                                  className={`cloudview-transfer-select-item${selection.accountId === acc.id ? ' active' : ''}`}
+                                  className={`cloudview-movecopy-select-item${selection.accountId === acc.id ? ' active' : ''}`}
                                   onClick={() => handleAccountSelect(acc.id)}
                                 >
                                   {acc.label}
@@ -542,21 +542,21 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                               No repositories
                             </div>
                           ) : (
-                            <div className="cloudview-transfer-custom-select" ref={repoDropdownRef}>
+                            <div className="cloudview-movecopy-custom-select" ref={repoDropdownRef}>
                               <button
                                 type="button"
-                                className="cloudview-transfer-select-trigger"
+                                className="cloudview-movecopy-select-trigger"
                                 onClick={() => setRepoDropdownOpen(v => !v)}
                               >
                                 <span className={selection.repoId ? '' : 'placeholder'}>
                                   {selectedRepo ? selectedRepo.label : 'Select repository...'}
                                 </span>
-                                <ChevronDown size={14} className={`cloudview-transfer-select-chevron${repoDropdownOpen ? ' open' : ''}`} />
+                                <ChevronDown size={14} className={`cloudview-movecopy-select-chevron${repoDropdownOpen ? ' open' : ''}`} />
                               </button>
                               <AnimatePresence initial={false}>
                                 {repoDropdownOpen && (
                                   <motion.div
-                                    className="cloudview-transfer-select-menu global-popover"
+                                    className="cloudview-movecopy-select-menu global-popover"
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
@@ -566,7 +566,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                                       <button
                                         key={repo.id}
                                         type="button"
-                                        className={`cloudview-transfer-select-item${selection.repoId === repo.id ? ' active' : ''}`}
+                                        className={`cloudview-movecopy-select-item${selection.repoId === repo.id ? ' active' : ''}`}
                                         onClick={() => handleRepoSelect(repo)}
                                       >
                                         {repo.label}

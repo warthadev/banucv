@@ -1900,3 +1900,11 @@
   background: var(--global-color-background);
   opacity: 1;
 }
+
+.dash-tools-menu nav {
+  background-color: var(--global-color-background-alpha);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: none;
+  box-shadow: var(--global-shadow-popover);
+}

@@ -1709,3 +1709,11 @@
     }
   }
 }
+
+.dash-tool-icon {
+  display: none;
+}
+
+.dash-tool-head {
+  margin-bottom: 12px;
+}

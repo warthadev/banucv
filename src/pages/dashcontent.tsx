@@ -648,7 +648,6 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
                 </div>
                 <div className="dash-tool-body">
 
-                  <span className="dash-tool-category">
                     {item.category}
                   </span>
 

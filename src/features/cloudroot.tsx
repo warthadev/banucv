@@ -1,8 +1,9 @@
 // src/features/cloudroot.tsx
-import React, { useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Plus, RefreshCw, LogOut, ChevronRight, Inbox, AlertTriangle, Cloud
+  Plus, RefreshCw, LogOut, ChevronRight, Inbox, AlertTriangle, Cloud, Menu, X
 } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import {
@@ -33,6 +34,19 @@ interface CloudRootProps {
 
 const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = () => setMenuOpen(false);
+    document.addEventListener("click", close);
+    window.addEventListener("scroll", close, { passive: true });
+    return () => {
+      document.removeEventListener("click", close);
+      window.removeEventListener("scroll", close);
+    };
+  }, [menuOpen]);
   const {
     sources,
     loading,
@@ -179,6 +193,19 @@ const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) =
       <button className="cloudview-toolbar-btn" onClick={handleRefreshAll} disabled={refreshing} title="Refresh all sources">
         <RefreshCw size={16} className={refreshing ? 'cloudroot-spin' : undefined} />
       </button>
+      <span className="cloudroot-menu">
+        <button className="cloudview-toolbar-btn" type="button" aria-label="Menu" onClick={(event) => { event.stopPropagation(); setMenuOpen((open) => !open); }}>
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+        {menuOpen && (
+          <span className="cloudroot-menu-list">
+            <button type="button" onClick={() => navigate("/")}>Home</button>
+            <button type="button" onClick={() => navigate("/dashboard")}>Dashboard</button>
+            <button type="button" onClick={() => navigate("/donation")}>Support</button>
+            <button type="button" onClick={() => navigate("/setting")}>Setting</button>
+          </span>
+        )}
+      </span>
       {clearSession && (
         <button className="cloudview-toolbar-btn" onClick={clearSession} title="Logout">
           <LogOut size={16} />

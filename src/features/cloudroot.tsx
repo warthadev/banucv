@@ -154,7 +154,7 @@ const CloudRoot: React.FC<CloudRootProps> = ({ onSelectSource, clearSession }) =
       <button className="cloudview-toolbar-btn" onClick={() => setShowAddModal(true)} title="Add source">
         <Plus size={16} />
       </button>
-      <button className="cloudview-toolbar-btn" type="button" aria-label="Dashboard" title="Dashboard" onClick={() => navigate("/dashboard")}>
+      <button className="cloudview-toolbar-btn cloudroot-dashboard-btn" type="button" aria-label="Dashboard" title="Dashboard" onClick={() => navigate("/dashboard")}>
         <LayoutDashboard size={24} />
       </button>
       {clearSession && (

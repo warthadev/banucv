@@ -5317,3 +5317,9 @@
 .cloudroot-bar {
   border-bottom: none;
 }
+
+@media (min-width: 601px) {
+  .cloudroot-dashboard-btn {
+    display: none;
+  }
+}

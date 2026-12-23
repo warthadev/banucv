@@ -27,8 +27,6 @@ button, a, div, svg {
   -webkit-tap-highlight-color: transparent;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
-
 :root {
   --font-family-ui: 'Inter', system-ui, -apple-system, sans-serif;
   --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;

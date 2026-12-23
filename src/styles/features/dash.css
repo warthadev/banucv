@@ -1251,3 +1251,11 @@
     grid-column: 2;
   }
 }
+
+.dash-tool-open {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}

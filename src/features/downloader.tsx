@@ -438,6 +438,7 @@ const Downloader: React.FC = () => {
               {isBusy && <span className="downloader-spinner" />}
               {torrentStarting || uStarting ? 'Processing...' : 'Extract'}
             </button>
+            <a className="downloader-btn-close" href="/dashboard">Close</a>
           </div>
 
           <div className={`downloader-body${isMobile ? ' mobile' : ''}`}>

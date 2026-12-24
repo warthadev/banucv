@@ -796,3 +796,5 @@
 
 .downloader-page .downloader-torrent-selection-actions .cloudview-selection-bar-btn{width:auto!important;min-width:max-content!important;max-width:none!important;padding:0 12px!important;display:inline-flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important}
 .downloader-page .downloader-torrent-selection-actions{display:flex!important;gap:8px!important;height:auto!important;max-height:none!important}
+
+.downloader-btn-close{display:flex;align-items:center;justify-content:center;height:48px;border-radius:16px;border:1px solid var(--global-color-border);color:var(--global-color-text);text-decoration:none;font-weight:700}

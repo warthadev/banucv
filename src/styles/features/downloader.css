@@ -798,3 +798,5 @@
 .downloader-page .cloudview-selection-bar-btn svg{width:18px!important;height:18px!important}
 
 .downloader-page .downloader-save-trigger,.downloader-page .downloader-extract-btn{height:32px!important;min-height:32px!important;max-height:32px!important}
+
+.downloader-page .downloader-format-row,.downloader-page .downloader-format-option{height:32px!important;min-height:32px!important;max-height:32px!important;padding-top:0!important;padding-bottom:0!important}

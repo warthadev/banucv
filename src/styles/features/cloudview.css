@@ -6614,3 +6614,14 @@
     border-radius: 10px !important;
   }
 }
+
+@media (min-width: 601px) {
+  .cloudview-selection-bar-btn,
+  .cloudview-selection-bar-cancel {
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 7px 14px !important;
+  }
+}

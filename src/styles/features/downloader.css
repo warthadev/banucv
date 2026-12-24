@@ -838,3 +838,8 @@
   width: fit-content !important;
   max-width: calc(100% - 32px) !important;
 }
+
+.downloader-body-inner *,
+.downloader-results-wrap * {
+  border-radius: 16px !important;
+}

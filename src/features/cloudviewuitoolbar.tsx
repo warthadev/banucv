@@ -94,7 +94,7 @@ export const SelectionActionBar: React.FC<SelectionActionBarProps> = ({
   const isAudioPlaylist = slideshowKind === 'audio';
   const slideshowLabel = isAudioPlaylist ? 'Playlist' : 'Slideshow';
   const [closing, setClosing] = useState(false);
-  const handleCancel = () => { setClosing(true); setTimeout(onCancel, 360); };
+  const handleCancel = () => { setClosing(true); setTimeout(onCancel, 720); };
   const slideshowTitle = isAudioPlaylist
     ? (canSlideshow ? 'Open playlist' : 'Select at least 1 audio file')
     : (canSlideshow ? 'Open slideshow' : 'Select at least 1 image (images only)');

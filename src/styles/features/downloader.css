@@ -783,3 +783,6 @@
 
 .downloader-console-header{overflow:visible!important;padding-bottom:2px!important}
 .downloader-console-header .cloudview-selection-bar-btn{overflow:visible!important;box-sizing:border-box!important}
+
+.downloader-console-header{padding-bottom:8px!important;margin-bottom:0!important}
+.downloader-console-header .cloudview-selection-bar-btn{margin-bottom:2px!important}

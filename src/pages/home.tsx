@@ -52,7 +52,7 @@ const Home: React.FC = () => {
 
   return (
     <div className="home-container global-page">
-      <main className="home-hero">
+      <motion.main className="home-hero" variants={heroVariants} initial="initial" animate="animate">
         <motion.div
           variants={heroVariants}
           initial="initial"
@@ -106,7 +106,7 @@ const Home: React.FC = () => {
             </div>
           </FeatureCard>
         </motion.div>
-      </main>
+      </motion.main>
 
       <footer className="home-footer">
         <p>© {currentYear}{" "}WarthaDev • Engineering with Passion</p>

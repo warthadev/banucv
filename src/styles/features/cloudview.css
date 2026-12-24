@@ -6527,3 +6527,16 @@
     gap: 8px !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar-btn,
+  .cloudview-selection-bar-cancel {
+    opacity: 1 !important;
+  }
+
+  .cloudview-selection-bar-btn:active,
+  .cloudview-selection-bar-cancel:active {
+    opacity: 1 !important;
+    background: var(--global-color-surface) !important;
+  }
+}

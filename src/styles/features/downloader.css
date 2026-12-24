@@ -876,3 +876,7 @@
   height: 22px !important;
   flex: none !important;
 }
+
+.downloader-body-inner .cloudview-selection-bar-btn {
+  border-radius: 16px !important;
+}

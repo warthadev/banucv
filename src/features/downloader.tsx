@@ -431,6 +431,8 @@ const Downloader: React.FC = () => {
     <div className="home-container global-page">
       <main className="home-hero">
         <div className="downloader-body-inner">
+          <h1 className="downloader-title">Downloader</h1>
+          <p className="downloader-subtitle">Paste a magnet or video URL, choose where to save it, then extract.</p>
           <div className="downloader-input-row">
             <DlSave selection={saveSelection} onChange={setSaveSelection} />
             <input type="text" className="downloader-input" placeholder="Paste Magnet or Video URL here..." value={inputUrl} onChange={e => setInputUrl(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleRun()} />

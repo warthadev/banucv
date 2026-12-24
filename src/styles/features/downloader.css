@@ -793,3 +793,11 @@
 .downloader-body-inner .cloudview-selection-bar-btn svg { width: 14px !important; height: 14px !important; overflow: visible !important; }
 
 .downloader-body-inner .cloudview-selection-bar-btn { border-radius: 8px !important; }
+
+.downloader-body-inner { max-width: 760px !important; margin: 0 auto !important; padding: 24px 16px 120px !important; display: flex !important; flex-direction: column !important; gap: 16px !important; }
+.downloader-subtitle { margin: -8px 0 4px !important; font-size: 16px !important; line-height: 1.7 !important; color: var(--global-color-text-secondary) !important; }
+.downloader-input-row { display: flex !important; flex-direction: column !important; gap: 12px !important; padding: 20px !important; border-radius: 16px !important; background: var(--global-color-surface) !important; box-shadow: 0 8px 28px rgba(0,0,0,.08) !important; }
+.downloader-input, .downloader-save-target .cloudview-movecopy-select-trigger { width: 100% !important; min-height: 48px !important; }
+.downloader-btn-run { width: 100% !important; min-height: 48px !important; border-radius: 16px !important; font-size: 14px !important; font-weight: 700 !important; }
+.downloader-body-inner .cloudview-selection-bar-btn { width: 44px !important; height: 44px !important; min-width: 44px !important; max-width: 44px !important; min-height: 44px !important; border-radius: 16px !important; overflow: visible !important; }
+.downloader-body-inner .cloudview-selection-bar-btn svg { width: 22px !important; height: 22px !important; }

@@ -819,3 +819,8 @@
 .downloader-input:focus {
   border-color: var(--global-color-text-secondary) !important;
 }
+
+.setting-agent-loading {
+  justify-content: center !important;
+  text-align: center;
+}

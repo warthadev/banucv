@@ -55,7 +55,7 @@ const clampRestoreY = (y: number): number => {
 
 const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
   const location = useLocation();
-  const { isPlaying, setIsPlaying, selectedGenre, volume, isStopped } = useAudio();
+  const { isPlaying, setIsPlaying, selectedGenre, volume, isStopped, currentShuffle } = useAudio();
   const [mediaOverlays, setMediaOverlays] = useState(() => ({
     mediavideo: typeof document !== 'undefined' && !!document.querySelector('.mediavideo-container'),
     slideshow: typeof document !== 'undefined' && !!document.querySelector('.cloudslideshow-overlay'),
@@ -65,7 +65,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
   const playlistMode = !!playlist;
   const playing = playlist?.playing ?? isPlaying;
   const title = playlist?.title || selectedGenre;
-  const cover = playlist?.cover || `https://i.ytimg.com/vi/${(musicDatabase[selectedGenre]?.[0] || 'lCKU-tI-upI')}/hqdefault.jpg`;
+  const cover = playlist?.cover || `https://i.ytimg.com/vi/${(currentShuffle.firstTrack || 'lCKU-tI-upI')}/hqdefault.jpg`;
   const visible = location.pathname !== '/setting' && !mediaOverlays.mediavideo && !mediaOverlays.slideshow && (playlistMode || !!selectedGenre);
   const boundsRef = useRef<HTMLDivElement | HTMLButtonElement | null>(null);
   const dragStartXRef = useRef<number | null>(null);

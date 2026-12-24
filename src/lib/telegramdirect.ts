@@ -1,15 +1,16 @@
 // src/lib/telegramdirect.ts
+import { getActiveBase } from './api';
 
-const STORAGE_KEY = 'tg-direct-v1';
+const API_ID_STORAGE_KEY = 'tg-api-id-v1';
+const LEGACY_STORAGE_KEY = 'tg-direct-v1';
 const CHUNK_SIZE = 512 * 1024;
 const WINDOW_SIZE = 4 * 1024 * 1024;
 const MAX_CACHED_CHUNKS = 160;
 
-interface StoredDirect {
-  apiId: number;
-  apiHash: string;
-  phone?: string;
-  session: string;
+try {
+  localStorage.removeItem(LEGACY_STORAGE_KEY);
+} catch {
+  void 0;
 }
 
 interface TgDocument {
@@ -31,13 +32,6 @@ interface TgClient {
   connect: () => Promise<void>;
   disconnect: () => Promise<void>;
   checkAuthorization: () => Promise<boolean>;
-  start: (params: {
-    phoneNumber: string;
-    phoneCode: () => Promise<string>;
-    password: () => Promise<string>;
-    onError: (err: Error) => Promise<boolean>;
-  }) => Promise<void>;
-  session: { save: () => string };
   getDialogs: (params: { limit: number }) => Promise<TgDialog[]>;
   getEntity: (entity: unknown) => Promise<unknown>;
   getMessages: (entity: unknown, params: { ids: number }) => Promise<Array<TgMessage | undefined>>;
@@ -74,10 +68,12 @@ interface FileEntry {
 export interface TelegramStreamRef {
   chatId: string;
   messageId: number;
+  session: string;
 }
 
 let gramPromise: Promise<TgModule> | null = null;
 let clientPromise: Promise<TgClient> | null = null;
+let clientSession = '';
 let activeClient: TgClient | null = null;
 let dialogsPromise: Promise<Map<string, unknown>> | null = null;
 let swListenerInstalled = false;
@@ -86,25 +82,13 @@ const registry = new Map<string, FileEntry>();
 export const parseTelegramStreamUrl = (url: string): TelegramStreamRef | null => {
   const match = /\/telegram\/stream\/(-?\d+)\/(\d+)/.exec(url || '');
   if (!match) return null;
-  return { chatId: match[1], messageId: Number(match[2]) };
-};
-
-const loadStored = (): StoredDirect | null => {
+  let session = '';
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<StoredDirect>;
-    if (!parsed.apiId || !parsed.apiHash || !parsed.session) return null;
-    return parsed as StoredDirect;
+    session = new URL(url, window.location.href).searchParams.get('tg_session') || '';
   } catch {
-    return null;
+    session = '';
   }
-};
-
-export const hasStoredDirect = (): boolean => loadStored() !== null;
-
-const saveStored = (stored: StoredDirect) => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+  return { chatId: match[1], messageId: Number(match[2]), session };
 };
 
 export const directErrorMessage = (err: unknown): string => {
@@ -130,80 +114,86 @@ const loadGram = (): Promise<TgModule> => {
   return gramPromise;
 };
 
-const createClient = async (stored: StoredDirect): Promise<TgClient> => {
-  const gram = await loadGram();
-  const client = new gram.TelegramClient(
-    new gram.sessions.StringSession(stored.session),
-    stored.apiId,
-    stored.apiHash,
-    { connectionRetries: 5, useWSS: true },
-  );
-  await client.connect();
-  return client;
-};
-
-const getClient = (): Promise<TgClient> => {
-  if (activeClient) return Promise.resolve(activeClient);
-  if (!clientPromise) {
-    clientPromise = (async () => {
-      const stored = loadStored();
-      if (!stored) throw new Error('Sesi Telegram direct belum ada');
-      const client = await createClient(stored);
-      const authorized = await client.checkAuthorization();
-      if (!authorized) throw new Error('Sesi Telegram direct tidak aktif');
-      activeClient = client;
-      return client;
-    })().catch((err) => {
-      clientPromise = null;
-      throw err;
-    });
-  }
-  return clientPromise;
-};
-
-export const loginDirect = async (
-  input: { apiId: number; apiHash: string; phone: string },
-  askCode: () => Promise<string>,
-  askPassword: () => Promise<string>,
-): Promise<void> => {
-  const gram = await loadGram();
-  const client = new gram.TelegramClient(
-    new gram.sessions.StringSession(''),
-    input.apiId,
-    input.apiHash,
-    { connectionRetries: 5, useWSS: true },
-  );
-  await client.connect();
+const fetchApiId = async (): Promise<number> => {
   try {
-    await client.start({
-      phoneNumber: input.phone,
-      phoneCode: askCode,
-      password: askPassword,
-      onError: async () => true,
-    });
-  } catch (err) {
-    await client.disconnect().catch(() => void 0);
-    throw err;
+    const cached = Number(localStorage.getItem(API_ID_STORAGE_KEY));
+    if (Number.isInteger(cached) && cached > 0) return cached;
+  } catch {
+    void 0;
   }
-  const session = client.session.save();
-  if (!session) {
-    await client.disconnect().catch(() => void 0);
-    throw new Error('Sesi Telegram direct kosong');
+  const res = await fetch(`${getActiveBase()}/telegram/api_id`);
+  if (!res.ok) throw new Error('api_id Telegram tidak tersedia');
+  const data = (await res.json()) as { api_id?: unknown };
+  const apiId = Number(data.api_id);
+  if (!Number.isInteger(apiId) || apiId <= 0) throw new Error('api_id Telegram tidak valid');
+  try {
+    localStorage.setItem(API_ID_STORAGE_KEY, String(apiId));
+  } catch {
+    void 0;
   }
-  saveStored({ apiId: input.apiId, apiHash: input.apiHash, phone: input.phone, session });
-  activeClient = client;
-  clientPromise = Promise.resolve(client);
-  dialogsPromise = null;
+  return apiId;
 };
 
-export const disconnectDirect = async (): Promise<void> => {
-  localStorage.removeItem(STORAGE_KEY);
-  registry.clear();
-  dialogsPromise = null;
-  clientPromise = null;
+const releaseBackendSession = async (session: string): Promise<void> => {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 10000);
+  try {
+    await fetch(`${getActiveBase()}/telegram/release_session`, {
+      method: 'POST',
+      headers: { 'X-Telegram-Session': session },
+      signal: controller.signal,
+    });
+  } catch {
+    void 0;
+  } finally {
+    window.clearTimeout(timer);
+  }
+};
+
+const disconnectActiveClient = async (clearState = true): Promise<void> => {
   const client = activeClient;
   activeClient = null;
+  if (clearState) {
+    clientPromise = null;
+    clientSession = '';
+  }
+  dialogsPromise = null;
   if (client) await client.disconnect().catch(() => void 0);
+};
+
+const getClient = (session: string): Promise<TgClient> => {
+  if (activeClient && clientSession === session) return Promise.resolve(activeClient);
+  if (clientPromise && clientSession === session) return clientPromise;
+  clientSession = session;
+  clientPromise = (async () => {
+    if (activeClient) await disconnectActiveClient(false);
+    const apiId = await fetchApiId();
+    await releaseBackendSession(session);
+    const gram = await loadGram();
+    const client = new gram.TelegramClient(
+      new gram.sessions.StringSession(session),
+      apiId,
+      'direct',
+      { connectionRetries: 2, useWSS: true },
+    );
+    try {
+      await client.connect();
+      const authorized = await client.checkAuthorization();
+      if (!authorized) throw new Error('Sesi Telegram tidak aktif');
+    } catch (err) {
+      await client.disconnect().catch(() => void 0);
+      throw err;
+    }
+    activeClient = client;
+    return client;
+  })().catch((err) => {
+    if (clientSession === session) {
+      clientPromise = null;
+      clientSession = '';
+    }
+    throw err;
+  });
+  return clientPromise;
 };
 
 const resolveEntity = async (client: TgClient, chatId: string): Promise<unknown> => {
@@ -254,7 +244,8 @@ const fetchChunk = (entry: FileEntry, index: number, retry = true): Promise<Uint
   const pending = entry.inflight.get(index);
   if (pending) return pending;
   const task = (async () => {
-    const client = await getClient();
+    const client = activeClient;
+    if (!client) throw new Error('Klien Telegram langsung sudah dilepas');
     const gram = await loadGram();
     try {
       const parts: Uint8Array[] = [];
@@ -393,7 +384,8 @@ export const prepareDirectStream = async (
   const swReady = await ensureServiceWorker();
   if (!swReady) throw new Error('Service worker belum aktif');
   installSwListener();
-  const client = await getClient();
+  if (!ref.session) throw new Error('Sesi Telegram tidak ada di URL stream');
+  const client = await getClient(ref.session);
   const message = await fetchMessage(client, ref.chatId, ref.messageId);
   const doc = message.media?.document;
   const size = documentSize(doc) || sizeHint;
@@ -414,4 +406,7 @@ export const prepareDirectStream = async (
 export const releaseDirectStream = (url: string) => {
   const match = /\/tg-stream\/(.+)$/.exec(url || '');
   if (match) registry.delete(match[1]);
+  if (registry.size === 0 && activeClient) {
+    void disconnectActiveClient();
+  }
 };

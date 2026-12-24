@@ -79,7 +79,7 @@ const FolderTreeItem: React.FC<FolderTreeItemProps> = ({
             }}
             aria-label={isExpanded ? 'Collapse' : 'Expand'}
           >
-            <ChevronRight size={14} />
+            <ChevronRight size={22} />
           </button>
         ) : (
           <span className="downloader-folder-tree-toggle-spacer" />
@@ -89,10 +89,10 @@ const FolderTreeItem: React.FC<FolderTreeItemProps> = ({
           className="downloader-folder-tree-main"
           onClick={() => onSelect(node.path)}
         >
-          <Folder size={14} className="downloader-folder-tree-icon" />
+          <Folder size={22} className="downloader-folder-tree-icon" />
           <span className="downloader-folder-tree-name">{node.name}</span>
         </button>
-        {isSelected && <Check size={14} className="downloader-folder-tree-check" />}
+        {isSelected && <Check size={22} className="downloader-folder-tree-check" />}
       </div>
       <AnimatePresence initial={false}>
         {hasChildren && isExpanded && (
@@ -395,7 +395,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
         onClick={handleDropdownToggle}
       >
         <span>Save to Hugging Face</span>
-        <ChevronDown size={16} className={`cloudview-movecopy-select-chevron${dropdownOpen ? ' open' : ''}`} />
+        <ChevronDown size={22} className={`cloudview-movecopy-select-chevron${dropdownOpen ? ' open' : ''}`} />
       </button>
       <AnimatePresence initial={false}>
         {dropdownOpen && (
@@ -420,7 +420,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.18, ease: smoothEase }}
                   >
-                    <Loader2 className="spin" size={14} />
+                    <Loader2 className="spin" size={22} />
                     <span>Loading...</span>
                   </motion.div>
                 ) : (
@@ -443,7 +443,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                           <span className={selection.accountId ? '' : 'placeholder'}>
                             {selectedAccount ? selectedAccount.label : 'Select account...'}
                           </span>
-                          <ChevronDown size={14} className={`cloudview-movecopy-select-chevron${accountDropdownOpen ? ' open' : ''}`} />
+                          <ChevronDown size={22} className={`cloudview-movecopy-select-chevron${accountDropdownOpen ? ' open' : ''}`} />
                         </button>
                         <AnimatePresence initial={false}>
                           {accountDropdownOpen && (
@@ -485,7 +485,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                           <label className="downloader-hf-inline-label">Repository</label>
                           {hfReposLoading ? (
                             <div className="downloader-hf-inline-empty">
-                              <Loader2 className="spin" size={14} />
+                              <Loader2 className="spin" size={22} />
                               <span>Loading...</span>
                             </div>
                           ) : hfReposError ? (
@@ -506,7 +506,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                                 <span className={selection.repoId ? '' : 'placeholder'}>
                                   {selectedRepo ? selectedRepo.label : 'Select repository...'}
                                 </span>
-                                <ChevronDown size={14} className={`cloudview-movecopy-select-chevron${repoDropdownOpen ? ' open' : ''}`} />
+                                <ChevronDown size={22} className={`cloudview-movecopy-select-chevron${repoDropdownOpen ? ' open' : ''}`} />
                               </button>
                               <AnimatePresence initial={false}>
                                 {repoDropdownOpen && (
@@ -552,7 +552,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
 
                           {!hfFoldersLoading && !hfFoldersError && hfFolderPaths.length > 1 && (
                             <div className="downloader-folder-search">
-                              <Search size={14} className="downloader-folder-search-icon" />
+                              <Search size={22} className="downloader-folder-search-icon" />
                               <input
                                 type="text"
                                 className="downloader-folder-search-input"
@@ -567,7 +567,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                                   onClick={() => setFolderSearch('')}
                                   aria-label="Clear search"
                                 >
-                                  <X size={14} />
+                                  <X size={22} />
                                 </button>
                               )}
                             </div>
@@ -576,7 +576,7 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                           <div className="downloader-hf-inline-folder-list">
                             {hfFoldersLoading ? (
                               <div className="downloader-hf-inline-empty">
-                                <Loader2 className="spin" size={14} />
+                                <Loader2 className="spin" size={22} />
                                 <span>Loading...</span>
                               </div>
                             ) : hfFoldersError ? (
@@ -594,11 +594,11 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                                     className="downloader-folder-tree-main"
                                     onClick={() => handleFolderSelect('')}
                                   >
-                                    <Folder size={14} className="downloader-folder-tree-icon" />
+                                    <Folder size={22} className="downloader-folder-tree-icon" />
                                     <span className="downloader-folder-tree-name">Root (/)</span>
                                   </button>
                                   {selection.folder === '' && (
-                                    <Check size={14} className="downloader-folder-tree-check" />
+                                    <Check size={22} className="downloader-folder-tree-check" />
                                   )}
                                 </div>
 
@@ -620,11 +620,11 @@ const DlSave: React.FC<DlSaveProps> = ({ selection, onChange }) => {
                                           className="downloader-folder-tree-main"
                                           onClick={() => handleFolderSelect(path)}
                                         >
-                                          <Folder size={14} className="downloader-folder-tree-icon" />
+                                          <Folder size={22} className="downloader-folder-tree-icon" />
                                           <span className="downloader-folder-tree-name">/{path}</span>
                                         </button>
                                         {selection.folder === path && (
-                                          <Check size={14} className="downloader-folder-tree-check" />
+                                          <Check size={22} className="downloader-folder-tree-check" />
                                         )}
                                       </div>
                                     ))

@@ -785,3 +785,6 @@
 .downloader-body-inner .cloudview-selection-bar-btn, .downloader-body-inner button:has(> svg:only-child), .downloader-results-wrap button:has(> svg:only-child) { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 22px !important; height: 22px !important; min-height: 22px !important; padding: 0 !important; border: 1px solid var(--global-color-border) !important; border-radius: 16px !important; background: var(--global-color-surface) !important; color: var(--global-color-text) !important; flex: none !important; }
 .downloader-body-inner .cloudview-selection-bar-btn svg, .downloader-body-inner button:has(> svg:only-child) svg, .downloader-results-wrap button:has(> svg:only-child) svg { width: 16px !important; height: 16px !important; flex: none !important; }
 @media (max-width: 600px) { .downloader-body-inner .cloudview-selection-bar-btn span { display: none !important; } }
+
+.downloader-body-inner .cloudview-selection-bar-btn { min-width: 22px !important; max-width: 22px !important; overflow: hidden !important; }
+.downloader-body-inner .cloudview-selection-bar-btn span { display: none !important; }

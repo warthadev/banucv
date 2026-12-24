@@ -41,3 +41,14 @@
 .downloader-body-inner{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
 @media(min-width:601px){.downloader-body-inner{padding-left:32px;padding-right:32px}}
 @media(min-width:1025px){.downloader-body-inner{padding-left:40px;padding-right:40px}}
+.downloader-hf-inline,.downloader-hf-inline-field{display:flex;flex-direction:column;gap:8px;width:100%}
+.downloader-hf-inline-label{font-size:14px;font-weight:600;color:var(--global-color-text)}
+.downloader-folder-search{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 16px;border:1px solid var(--global-color-border);border-radius:16px;background:var(--global-color-background);box-sizing:border-box}
+.downloader-folder-search-input{flex:1;border:none;background:transparent;color:var(--global-color-text);font-size:14px;outline:none}
+.downloader-hf-inline-folder-list{display:flex;flex-direction:column;gap:2px;width:100%}
+.downloader-folder-tree-node{width:100%}
+.downloader-folder-tree-main{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border:none;border-radius:16px;background:transparent;color:var(--global-color-text);font-size:14px;text-align:left;cursor:pointer;box-sizing:border-box}
+.downloader-folder-tree-main:hover{background:var(--global-color-accent-alpha)}
+.downloader-folder-tree-icon{width:22px;height:22px;flex:none}
+.downloader-folder-tree-name{flex:1}
+.downloader-folder-tree-children{margin-left:24px;display:flex;flex-direction:column;gap:2px}

@@ -6540,3 +6540,9 @@
     background: var(--global-color-surface) !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar-btn:disabled {
+    margin-top: -8px !important;
+  }
+}

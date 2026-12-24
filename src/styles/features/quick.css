@@ -364,3 +364,7 @@
   backdrop-filter: none !important;
   background-color: var(--global-color-surface) !important;
 }
+
+.quick-dropdown-menu * {
+  text-shadow: none !important;
+}

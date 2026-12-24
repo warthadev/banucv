@@ -1980,3 +1980,13 @@
   padding: 12px 14px 14px;
   text-align: left;
 }
+
+.home-container--dash button,
+.home-container--dash a {
+  transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.home-container--dash button:active,
+.home-container--dash a:active {
+  transform: translateY(0) scale(0.98) !important;
+}

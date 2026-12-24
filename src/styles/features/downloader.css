@@ -778,3 +778,5 @@
 
 .downloader-console-header .cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-height:32px!important;border-radius:10px!important}
 .downloader-console-header .cloudview-selection-bar-btn svg{width:18px!important;height:18px!important}
+
+.downloader-console-header .cloudview-selection-bar-btn{min-width:32px!important;max-width:32px!important;flex:none!important;overflow:hidden!important}

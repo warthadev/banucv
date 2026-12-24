@@ -800,3 +800,5 @@
 .downloader-btn-close{display:flex;align-items:center;justify-content:center;height:48px;border-radius:16px;border:1px solid var(--global-color-border);color:var(--global-color-text);text-decoration:none;font-weight:700}
 
 .downloader-page .downloader-torrent-selection-actions .cloudview-selection-bar-btn span{display:inline!important;visibility:visible!important;opacity:1!important}
+
+.downloader-btn-close{height:48px!important;border-radius:16px!important;font-size:14px!important;font-weight:700!important;width:100%}

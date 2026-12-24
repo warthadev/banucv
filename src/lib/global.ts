@@ -11,6 +11,7 @@ export const ICON_SIZE = {
   small: 14,
   medium: 16,
   large: 20,
+  icon22: 22,
   xlarge: 24,
   display: 32,
 } as const;

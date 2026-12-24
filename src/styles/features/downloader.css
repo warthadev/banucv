@@ -771,3 +771,35 @@
   width: 100%;
   max-width: var(--global-layout-content-width);
 }
+
+.home-container .home-hero {
+  font-family: Inter, sans-serif;
+}
+
+.downloader-title {
+  font-size: clamp(30px, 5vw, 44px) !important;
+  font-weight: 800 !important;
+  color: var(--global-color-text) !important;
+  text-align: left !important;
+}
+
+.downloader-input,
+.downloader-preview,
+.downloader-result-card,
+.setting-agent-card {
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08) !important;
+}
+
+.downloader-input {
+  min-height: 48px;
+  font-size: 14px;
+}
+
+.setting-agent-primary {
+  min-height: 48px;
+  border-radius: 16px !important;
+  font-size: 14px;
+  font-weight: 700;
+}

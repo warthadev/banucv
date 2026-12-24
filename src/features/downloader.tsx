@@ -1,6 +1,6 @@
 // src/features/downloader.tsx
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, Check, Play, CheckCircle2, Circle, LoaderCircle } from 'lucide-react';
+import { ExternalLink, Check, Play, Download, CheckCircle2, Circle, LoaderCircle } from 'lucide-react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import DlLog from './dllog';
@@ -456,7 +456,7 @@ const Downloader: React.FC = () => {
                           <span className="hidden-mobile">{allTSelected ? 'Deselect All' : 'Select All'}</span>
                         </button>
                         <button type="button" className="cloudview-selection-bar-btn" onClick={handleTorrentRemoteClick} disabled={isBusy || !remoteEnabledForTorrent || tSelectedIndexes.size === 0}>
-                          <ExternalLink size={16} /> <span className="hidden-mobile">Run on Kaggle</span>
+                          <Download size={16} /> <span className="hidden-mobile">Run on Kaggle</span>
                         </button>
                       </div>
                     </div>
@@ -511,7 +511,7 @@ const Downloader: React.FC = () => {
                           <span className="hidden-mobile">{allUSelected ? 'Deselect All' : 'Select All'}</span>
                         </button>
                         <button type="button" className="cloudview-selection-bar-btn" onClick={handleUniversalDownload} disabled={isBusy || selectedFormatIndexes.size === 0}>
-                          {uKaggleSession?.sessionId ? <><ExternalLink size={16} /> <span className="hidden-mobile">Add to Kaggle</span></> : <><Play size={16} /> <span className="hidden-mobile">Run on Kaggle</span></>}
+                          {uKaggleSession?.sessionId ? <><ExternalLink size={16} /> <span className="hidden-mobile">Add to Kaggle</span></> : <><Download size={16} /> <span className="hidden-mobile">Run on Kaggle</span></>}
                         </button>
                       </div>
                     </div>

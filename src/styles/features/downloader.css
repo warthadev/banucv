@@ -787,3 +787,6 @@
 
 .downloader-page .downloader-hf-inline-label{margin-top:0!important;margin-bottom:6px!important}
 .downloader-page .downloader-save-menu{padding-top:12px!important}
+
+.downloader-page .cloudview-selection-bar-btn span{display:inline!important}
+.downloader-page .cloudview-selection-bar-btn{width:auto!important;max-width:none!important;padding:0 10px!important;gap:6px!important}

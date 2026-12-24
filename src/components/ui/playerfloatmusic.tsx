@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Music, Pause, Play, Volume2 } from 'lucide-react';
 import { useAudio } from '@hooks/useaudio';
+import { musicDatabase } from '@store/audiodata';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface PlaylistFloatProps {
@@ -64,6 +65,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
   const playlistMode = !!playlist;
   const playing = playlist?.playing ?? isPlaying;
   const title = playlist?.title || selectedGenre;
+  const cover = playlist?.cover || `https://i.ytimg.com/vi/${(musicDatabase[selectedGenre]?.[0] || 'lCKU-tI-upI')}/hqdefault.jpg`;
   const visible = location.pathname !== '/setting' && !mediaOverlays.mediavideo && !mediaOverlays.slideshow && (playlistMode || !!selectedGenre);
   const boundsRef = useRef<HTMLDivElement | HTMLButtonElement | null>(null);
   const dragStartXRef = useRef<number | null>(null);
@@ -206,14 +208,14 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
       {visible && isMinimized && (
         <motion.button
           ref={boundsRef as React.RefObject<HTMLButtonElement>}
-          className={`floating-player-restore${playlist?.cover ? ' has-cover' : ''}`}
+          className={`floating-player-restore${cover ? ' has-cover' : ''}`}
           type="button"
           initial={{ opacity: 0, x: 48 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 48 }}
           transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
           style={{
-            ...(playlist?.cover ? { backgroundImage: `url(${playlist.cover})` } : {}),
+            ...(cover ? { backgroundImage: `url(${cover})` } : {}),
             ...(restoreY !== null ? { top: restoreY + 'px', bottom: 'auto' } : {}),
             touchAction: 'none',
           }}

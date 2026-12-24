@@ -6554,3 +6554,10 @@
     opacity: 1 !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-frow,
+  .cloudview-frow-icon {
+    border-radius: 0 !important;
+  }
+}

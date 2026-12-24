@@ -25,3 +25,6 @@
 .downloader-terminal,.downloader-console-body{min-height:96px;color:var(--global-color-text-secondary)}
 .downloader-body-inner .cloudview-selection-bar-btn{border-color:var(--global-color-text-secondary)}
 .downloader-input-row,.downloader-console-wrap{border-radius:16px}
+.downloader-body-inner{max-width:none;width:100%;padding-left:16px;padding-right:16px;box-sizing:border-box}
+.downloader-input-row,.downloader-console-wrap,.downloader-result-card,.setting-agent-card{background:transparent;box-shadow:none;padding:0;border-radius:16px}
+.downloader-input-row,.downloader-console-wrap{width:100%}

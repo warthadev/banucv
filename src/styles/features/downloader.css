@@ -771,3 +771,7 @@
   width: 100%;
   max-width: var(--global-layout-content-width);
 }
+
+.downloader-console-header .cloudview-selection-bar-btn{width:22px!important;height:22px!important;min-height:22px!important;padding:0!important;border-radius:8px!important}
+.downloader-console-header .cloudview-selection-bar-btn svg{width:14px!important;height:14px!important}
+.downloader-console-header .cloudview-selection-bar-btn span{display:none!important}

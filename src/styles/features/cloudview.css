@@ -6585,3 +6585,17 @@
     overflow: visible !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar {
+    width: 44px !important;
+  }
+
+  .cloudview-selection-bar-btn,
+  .cloudview-selection-bar-cancel {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+}

@@ -6,7 +6,7 @@
   width: 100%;
   max-width: var(--global-layout-content-width);
   margin-bottom: 20px;
-  align-items: stretch;
+  align-items: center;
 }
 
 @media (max-width: 768px) {
@@ -24,7 +24,6 @@
 @media (max-width: 768px) {
   .downloader-save-target {
     min-width: 100%;
-    height: 48px;
   }
 }
 
@@ -389,12 +388,6 @@
   cursor: pointer;
   white-space: nowrap;
   box-sizing: border-box;
-}
-
-@media (max-width: 768px) {
-  .downloader-btn-run {
-    height: 48px;
-  }
 }
 
 .downloader-btn-run.loading {
@@ -772,55 +765,82 @@
   max-width: var(--global-layout-content-width);
 }
 
-.downloader-console-header .cloudview-selection-bar-btn{width:22px!important;height:22px!important;min-height:22px!important;padding:0!important;border-radius:8px!important}
-.downloader-console-header .cloudview-selection-bar-btn svg{width:14px!important;height:14px!important}
-.downloader-console-header .cloudview-selection-bar-btn span{display:none!important}
+/* Downloader buttons: unified 32px (butuh .downloader-page di root, lihat downloader.tsx) */
 
-.downloader-console-header .cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-height:32px!important;border-radius:10px!important}
-.downloader-console-header .cloudview-selection-bar-btn svg{width:18px!important;height:18px!important}
+.downloader-page button,
+.downloader-page .cloudview-movecopy-select-trigger {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  box-sizing: border-box !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
 
-.downloader-console-header .cloudview-selection-bar-btn{min-width:32px!important;max-width:32px!important;flex:none!important;overflow:hidden!important}
+/* Tombol ikon (Select All/Deselect/Run on Kaggle/Copy Log/Reset): 32x32 persis seperti tombol salin log kernel */
+.downloader-page .cloudview-selection-bar-btn {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  flex: none !important;
+  overflow: visible !important;
+  border: 1px solid var(--global-color-border) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.downloader-page .cloudview-selection-bar-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+  flex-shrink: 0 !important;
+}
+.downloader-page .cloudview-selection-bar-btn span {
+  display: none !important;
+}
 
-.downloader-console-header{overflow:visible!important;padding-bottom:2px!important}
-.downloader-console-header .cloudview-selection-bar-btn{overflow:visible!important;box-sizing:border-box!important}
+/* Wrapper wajib pas dengan tombol: no overflow hidden, no extra height/width */
+.downloader-page .downloader-console-header,
+.downloader-page .downloader-console-header-actions,
+.downloader-page .downloader-torrent-header-row,
+.downloader-page .downloader-torrent-selection-actions {
+  overflow: visible !important;
+}
+.downloader-page .downloader-console-header-actions,
+.downloader-page .downloader-torrent-selection-actions {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.downloader-page .downloader-torrent-header-row {
+  min-height: 32px !important;
+  align-items: center !important;
+}
+.downloader-page .downloader-console-header {
+  padding-bottom: 12px !important;
+}
 
-.downloader-console-header{padding-bottom:8px!important;margin-bottom:0!important}
-.downloader-console-header .cloudview-selection-bar-btn{margin-bottom:2px!important}
+/* Kalahkan override global cloudview.css (44px, @max-width:600px) — selector ini lebih spesifik
+   (.downloader-page + tag + class > sekadar .cloudview-selection-bar-btn), menang di semua breakpoint */
+@media (max-width: 600px) {
+  .downloader-page button.cloudview-selection-bar-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+  }
+}
 
-.downloader-console-header .cloudview-selection-bar-btn{border:1px solid var(--global-color-border)!important;box-shadow:none!important;background:transparent!important}
-
-.downloader-page button{min-height:32px!important}
-.downloader-page .downloader-extract-btn{height:32px!important}
-
-.downloader-page button{height:32px!important;min-height:32px!important;max-height:32px!important;padding-top:0!important;padding-bottom:0!important}
-
-.downloader-page .cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important;border-radius:10px!important}
-.downloader-page .cloudview-selection-bar-btn svg{width:18px!important;height:18px!important}
-
-.downloader-page .downloader-save-trigger,.downloader-page .downloader-extract-btn{height:32px!important;min-height:32px!important;max-height:32px!important}
-
-.downloader-page .downloader-format-row,.downloader-page .downloader-format-option{height:32px!important;min-height:32px!important;max-height:32px!important;padding-top:0!important;padding-bottom:0!important}
-
+/* baris file-list (bukan tombol), dipertahankan apa adanya */
 .downloader-torrent-plain-item{height:32px!important;min-height:32px!important;max-height:32px!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}
-.downloader-torrent-selection-actions .cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;padding:0!important}
-.downloader-torrent-selection-actions .cloudview-selection-bar-btn span{display:none!important}
-
-.downloader-torrent-selection-actions .cloudview-selection-bar-btn{border:1px solid var(--global-color-border)!important;box-shadow:none!important;background:transparent!important;border-radius:10px!important}
-.downloader-torrent-selection-actions .cloudview-selection-bar-btn svg{width:18px!important;height:18px!important}
-
-.downloader-torrent-selection-actions{height:32px!important;align-items:center!important}
-.downloader-torrent-header-row{min-height:32px!important;align-items:center!important}
-
-@media (max-width:600px){.downloader-page button.cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important}}
-
-.downloader-input-row{align-items:center!important}
-@media(max-width:768px){.downloader-save-target{height:auto!important}}
-.downloader-page button,.downloader-page .cloudview-movecopy-select-trigger{height:32px!important;min-height:32px!important;max-height:32px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important}
-.downloader-page .cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important;box-sizing:border-box!important;flex:none!important;overflow:visible!important;border:1px solid var(--global-color-border)!important;border-radius:10px!important;box-shadow:none!important;background:transparent!important}
-.downloader-page .cloudview-selection-bar-btn svg{width:18px!important;height:18px!important;flex-shrink:0!important}
-.downloader-page .cloudview-selection-bar-btn span{display:none!important}
-.downloader-page .downloader-console-header,.downloader-page .downloader-console-header-actions,.downloader-page .downloader-torrent-header-row,.downloader-page .downloader-torrent-selection-actions{overflow:visible!important}
-.downloader-page .downloader-console-header-actions,.downloader-page .downloader-torrent-selection-actions{height:32px!important;min-height:32px!important;max-height:32px!important;align-items:center!important;padding:0!important;margin:0!important}
-.downloader-page .downloader-torrent-header-row{min-height:32px!important;align-items:center!important}
-.downloader-page .downloader-console-header{padding-bottom:12px!important}
-@media(max-width:600px){.downloader-page button.cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important;border-radius:10px!important}}

@@ -453,10 +453,10 @@ const Downloader: React.FC = () => {
                       <div className="downloader-torrent-selection-actions">
                         <button type="button" className="cloudview-selection-bar-btn" onClick={() => setTSelectedIndexes(allTSelected ? new Set() : new Set(torrentFiles.map(f => f.index)))} disabled={isBusy}>
                           {allTSelected ? <CheckCircle2 size={16} /> : <Circle size={16} />}
-                          <span className="hidden-mobile">{allTSelected ? 'Deselect All' : 'Select All'}</span>
+                          <span >{allTSelected ? 'Deselect All' : 'Select All'}</span>
                         </button>
                         <button type="button" className="cloudview-selection-bar-btn" onClick={handleTorrentRemoteClick} disabled={isBusy || !remoteEnabledForTorrent || tSelectedIndexes.size === 0}>
-                          <Download size={16} /> <span className="hidden-mobile">Run on Kaggle</span>
+                          <Download size={16} /> <span >Run on Kaggle</span>
                         </button>
                       </div>
                     </div>
@@ -508,10 +508,10 @@ const Downloader: React.FC = () => {
                       <div className="downloader-torrent-selection-actions">
                         <button type="button" className="cloudview-selection-bar-btn" onClick={allUSelected ? () => setSelectedFormatIndexes(new Set()) : () => setSelectedFormatIndexes(new Set(uFormats.map(f => f.index)))} disabled={isBusy}>
                           {allUSelected ? <CheckCircle2 size={16} /> : <Circle size={16} />}
-                          <span className="hidden-mobile">{allUSelected ? 'Deselect All' : 'Select All'}</span>
+                          <span >{allUSelected ? 'Deselect All' : 'Select All'}</span>
                         </button>
                         <button type="button" className="cloudview-selection-bar-btn" onClick={handleUniversalDownload} disabled={isBusy || selectedFormatIndexes.size === 0}>
-                          {uKaggleSession?.sessionId ? <><ExternalLink size={16} /> <span className="hidden-mobile">Add to Kaggle</span></> : <><Download size={16} /> <span className="hidden-mobile">Run on Kaggle</span></>}
+                          {uKaggleSession?.sessionId ? <><ExternalLink size={16} /> <span >Add to Kaggle</span></> : <><Download size={16} /> <span >Run on Kaggle</span></>}
                         </button>
                       </div>
                     </div>

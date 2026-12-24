@@ -812,3 +812,15 @@
 .downloader-torrent-header-row{min-height:32px!important;align-items:center!important}
 
 @media (max-width:600px){.downloader-page button.cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important}}
+
+.downloader-input-row{align-items:center!important}
+@media(max-width:768px){.downloader-save-target{height:auto!important}}
+.downloader-page button,.downloader-page .cloudview-movecopy-select-trigger{height:32px!important;min-height:32px!important;max-height:32px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important}
+.downloader-page .cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important;box-sizing:border-box!important;flex:none!important;overflow:visible!important;border:1px solid var(--global-color-border)!important;border-radius:10px!important;box-shadow:none!important;background:transparent!important}
+.downloader-page .cloudview-selection-bar-btn svg{width:18px!important;height:18px!important;flex-shrink:0!important}
+.downloader-page .cloudview-selection-bar-btn span{display:none!important}
+.downloader-page .downloader-console-header,.downloader-page .downloader-console-header-actions,.downloader-page .downloader-torrent-header-row,.downloader-page .downloader-torrent-selection-actions{overflow:visible!important}
+.downloader-page .downloader-console-header-actions,.downloader-page .downloader-torrent-selection-actions{height:32px!important;min-height:32px!important;max-height:32px!important;align-items:center!important;padding:0!important;margin:0!important}
+.downloader-page .downloader-torrent-header-row{min-height:32px!important;align-items:center!important}
+.downloader-page .downloader-console-header{padding-bottom:12px!important}
+@media(max-width:600px){.downloader-page button.cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important;border-radius:10px!important}}

@@ -371,7 +371,7 @@ const Downloader: React.FC = () => {
 
   if (credentialStep !== 'ready') {
     return (
-      <div className="home-container global-page">
+      <div className="home-container global-page downloader-page">
         <main className="home-hero">
           <div className="downloader-body-inner">
             {credentialStep === 'loading' ? (

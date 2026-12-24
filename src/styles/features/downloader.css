@@ -772,144 +772,16 @@
   max-width: var(--global-layout-content-width);
 }
 
-.home-container .home-hero {
-  font-family: Inter, sans-serif;
-}
 
-.downloader-title {
-  font-size: clamp(30px, 5vw, 44px) !important;
-  font-weight: 800 !important;
-  color: var(--global-color-text) !important;
-  text-align: left !important;
-}
-
-.downloader-input,
-.downloader-preview,
-.downloader-result-card,
-.setting-agent-card {
-  border: none !important;
-  border-radius: 16px !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08) !important;
-}
-
-.downloader-input {
-  min-height: 48px;
-  font-size: 14px;
-}
-
-.setting-agent-primary {
-  min-height: 48px;
-  border-radius: 16px !important;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.downloader-input {
-  min-height: 46px !important;
-  padding: 0 16px !important;
-  border: 1px solid var(--global-color-border) !important;
-  border-radius: 16px !important;
-  background: var(--global-color-surface) !important;
-  color: var(--global-color-text) !important;
-  font-size: 14px !important;
-  box-shadow: none !important;
-  outline: none;
-}
-
-.downloader-input:focus {
-  border-color: var(--global-color-text-secondary) !important;
-}
-
-.setting-agent-loading {
-  justify-content: center !important;
-  text-align: center;
-}
-
-.setting-agent-card .setting-agent-loading {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  width: 100% !important;
-  text-align: center !important;
-}
-
-.setting-agent-card[aria-label="Checking Downloader credentials"] {
-  margin-inline: auto !important;
-  width: fit-content !important;
-  max-width: calc(100% - 32px) !important;
-}
-
-.downloader-body-inner *,
-.downloader-results-wrap * {
-  border-radius: 16px !important;
-}
-
-.downloader-body-inner .cloudview-selection-bar-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  min-height: 44px !important;
-  padding: 0 16px !important;
-  border: 1px solid var(--global-color-border) !important;
-  border-radius: 16px !important;
-  background: var(--global-color-surface) !important;
-  color: var(--global-color-text) !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-}
-
-.downloader-body-inner .cloudview-selection-bar-btn svg {
-  width: 22px !important;
-  height: 22px !important;
-}
-
-.downloader-body-inner .cloudview-selection-bar-btn {
-  width: 44px !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  padding: 0 !important;
-  justify-content: center !important;
-}
-
-.downloader-body-inner .cloudview-selection-bar-btn svg {
-  width: 22px !important;
-  height: 22px !important;
-  flex: none !important;
-}
-
-.downloader-body-inner .cloudview-selection-bar-btn {
-  border-radius: 16px !important;
-}
-
-.downloader-body-inner .cloudview-selection-bar-btn {
-  width: 22px !important;
-  height: 22px !important;
-  min-height: 22px !important;
-  padding: 0 !important;
-}
-
-.downloader-body-inner .cloudview-selection-bar-btn svg {
-  width: 22px !important;
-  height: 22px !important;
-}
-
-.downloader-body-inner button:has(> svg:only-child),
-.downloader-results-wrap button:has(> svg:only-child) {
-  width: 22px !important;
-  height: 22px !important;
-  min-height: 22px !important;
-  padding: 0 !important;
-}
-
-.downloader-body-inner button:has(> svg:only-child) svg,
-.downloader-results-wrap button:has(> svg:only-child) svg {
-  width: 22px !important;
-  height: 22px !important;
-}
-
-.downloader-body-inner .cloudview-selection-bar-btn svg,
-.downloader-body-inner button:has(> svg:only-child) svg,
-.downloader-results-wrap button:has(> svg:only-child) svg {
-  width: 16px !important;
-  height: 16px !important;
-}
+.home-container .home-hero { font-family: Inter, sans-serif; }
+.downloader-title { font-size: clamp(30px, 5vw, 44px) !important; font-weight: 800 !important; color: var(--global-color-text) !important; text-align: left !important; }
+.downloader-preview, .downloader-result-card, .setting-agent-card { border: none !important; border-radius: 16px !important; box-shadow: 0 8px 28px rgba(0,0,0,.08) !important; }
+.downloader-input { min-height: 46px !important; padding: 0 16px !important; border: 1px solid var(--global-color-border) !important; border-radius: 16px !important; background: var(--global-color-surface) !important; color: var(--global-color-text) !important; font-size: 14px !important; box-shadow: none !important; outline: none; }
+.downloader-input:focus { border-color: var(--global-color-text-secondary) !important; }
+.setting-agent-primary { min-height: 48px; border-radius: 16px !important; font-size: 14px; font-weight: 700; }
+.setting-agent-card[aria-label="Checking Downloader credentials"] { margin-inline: auto !important; width: fit-content !important; max-width: calc(100% - 32px) !important; }
+.setting-agent-card .setting-agent-loading { display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; text-align: center !important; }
+.downloader-body-inner *, .downloader-results-wrap * { border-radius: 16px !important; }
+.downloader-body-inner .cloudview-selection-bar-btn, .downloader-body-inner button:has(> svg:only-child), .downloader-results-wrap button:has(> svg:only-child) { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 22px !important; height: 22px !important; min-height: 22px !important; padding: 0 !important; border: 1px solid var(--global-color-border) !important; border-radius: 16px !important; background: var(--global-color-surface) !important; color: var(--global-color-text) !important; flex: none !important; }
+.downloader-body-inner .cloudview-selection-bar-btn svg, .downloader-body-inner button:has(> svg:only-child) svg, .downloader-results-wrap button:has(> svg:only-child) svg { width: 16px !important; height: 16px !important; flex: none !important; }
+@media (max-width: 600px) { .downloader-body-inner .cloudview-selection-bar-btn span { display: none !important; } }

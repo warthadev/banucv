@@ -824,3 +824,11 @@
   justify-content: center !important;
   text-align: center;
 }
+
+.setting-agent-card .setting-agent-loading {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  text-align: center !important;
+}

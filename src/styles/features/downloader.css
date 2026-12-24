@@ -880,3 +880,15 @@
 .downloader-body-inner .cloudview-selection-bar-btn {
   border-radius: 16px !important;
 }
+
+.downloader-body-inner .cloudview-selection-bar-btn {
+  width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 !important;
+}
+
+.downloader-body-inner .cloudview-selection-bar-btn svg {
+  width: 22px !important;
+  height: 22px !important;
+}

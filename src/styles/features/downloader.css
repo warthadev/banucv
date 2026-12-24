@@ -857,3 +857,8 @@
   font-size: 14px !important;
   font-weight: 600 !important;
 }
+
+.downloader-body-inner .cloudview-selection-bar-btn svg {
+  width: 22px !important;
+  height: 22px !important;
+}

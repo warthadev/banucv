@@ -808,3 +808,5 @@
 
 .downloader-body-inner { padding-top: 72px !important; }
 .downloader-title { position: relative !important; z-index: 2 !important; background: var(--global-color-background) !important; }
+
+.downloader-title, .downloader-subtitle { margin-left: 56px !important; }

@@ -121,7 +121,14 @@ const fetchApiId = async (): Promise<number> => {
   } catch {
     void 0;
   }
-  const res = await fetch(`${getActiveBase()}/telegram/api_id`);
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 15000);
+  let res: Response;
+  try {
+    res = await fetch(`${getActiveBase()}/telegram/api_id`, { signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
   if (!res.ok) throw new Error('api_id Telegram tidak tersedia');
   const data = (await res.json()) as { api_id?: unknown };
   const apiId = Number(data.api_id);
@@ -136,7 +143,7 @@ const fetchApiId = async (): Promise<number> => {
 
 const releaseBackendSession = async (session: string): Promise<void> => {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 10000);
+  const timer = window.setTimeout(() => controller.abort(), 6000);
   try {
     await fetch(`${getActiveBase()}/telegram/release_session`, {
       method: 'POST',

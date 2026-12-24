@@ -377,7 +377,7 @@ const Downloader: React.FC = () => {
             {credentialStep === 'loading' ? (
               <section className="setting-agent-card global-card global-section global-card--padded" aria-label="Checking Downloader credentials" aria-busy="true">
                 <div className="setting-agent-loading global-inline-row global-inline-row--gap-8" role="status">
-                  <LoaderCircle size={22} className="setting-agent-spinner" /> Checking account credentials…
+                  <LoaderCircle size={16} className="setting-agent-spinner" /> Checking account credentials…
                 </div>
               </section>
             ) : credentialStep === 'error' ? (
@@ -431,11 +431,9 @@ const Downloader: React.FC = () => {
     <div className="home-container global-page">
       <main className="home-hero">
         <div className="downloader-body-inner">
-          <h1 className="downloader-title">Downloader</h1>
-          <p className="downloader-subtitle">Paste a magnet or video URL, choose where to save it, then extract.</p>
           <div className="downloader-input-row">
             <DlSave selection={saveSelection} onChange={setSaveSelection} />
-            <input type="text" className="downloader-input" placeholder="Paste magnet or video URL" value={inputUrl} onChange={e => setInputUrl(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleRun()} />
+            <input type="text" className="downloader-input" placeholder="Paste Magnet or Video URL here..." value={inputUrl} onChange={e => setInputUrl(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleRun()} />
             <button className={`downloader-btn-run${isBusy ? ' loading' : ''}`} onClick={handleRun} disabled={isBusy}>
               {isBusy && <span className="downloader-spinner" />}
               {torrentStarting || uStarting ? 'Processing...' : 'Extract'}
@@ -454,11 +452,11 @@ const Downloader: React.FC = () => {
                       <p className="downloader-title downloader-title--inline">Torrent · {torrentInfoHash ? torrentInfoHash.slice(0, 12) + '...' : ''}</p>
                       <div className="downloader-torrent-selection-actions">
                         <button type="button" className="cloudview-selection-bar-btn" onClick={() => setTSelectedIndexes(allTSelected ? new Set() : new Set(torrentFiles.map(f => f.index)))} disabled={isBusy}>
-                          {allTSelected ? <CheckCircle2 size={22} /> : <Circle size={22} />}
+                          {allTSelected ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                           <span className="hidden-mobile">{allTSelected ? 'Deselect All' : 'Select All'}</span>
                         </button>
                         <button type="button" className="cloudview-selection-bar-btn" onClick={handleTorrentRemoteClick} disabled={isBusy || !remoteEnabledForTorrent || tSelectedIndexes.size === 0}>
-                          <ExternalLink size={22} /> <span className="hidden-mobile">Run on Kaggle</span>
+                          <ExternalLink size={16} /> <span className="hidden-mobile">Run on Kaggle</span>
                         </button>
                       </div>
                     </div>
@@ -468,7 +466,7 @@ const Downloader: React.FC = () => {
                         return (
                           <div key={f.index} role="button" className={`downloader-torrent-plain-item ${isSelected ? 'downloader-torrent-plain-item--selected' : ''}`} onClick={() => !isBusy && toggleTIndex(f.index)}>
                             <span className={`downloader-torrent-plain-checkbox${isSelected ? ' downloader-torrent-plain-checkbox--checked' : ''}`}>
-                              {isSelected && <Check size={22} strokeWidth={3} />}
+                              {isSelected && <Check size={16} strokeWidth={3} />}
                             </span>
                             <span className="downloader-torrent-plain-name">{f.name}</span>
                             <span className="downloader-torrent-plain-size">{formatBytes(f.size)}</span>
@@ -509,11 +507,11 @@ const Downloader: React.FC = () => {
                       <p className="downloader-title downloader-title--inline">Universal · {uFormats.length} formats</p>
                       <div className="downloader-torrent-selection-actions">
                         <button type="button" className="cloudview-selection-bar-btn" onClick={allUSelected ? () => setSelectedFormatIndexes(new Set()) : () => setSelectedFormatIndexes(new Set(uFormats.map(f => f.index)))} disabled={isBusy}>
-                          {allUSelected ? <CheckCircle2 size={22} /> : <Circle size={22} />}
+                          {allUSelected ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                           <span className="hidden-mobile">{allUSelected ? 'Deselect All' : 'Select All'}</span>
                         </button>
                         <button type="button" className="cloudview-selection-bar-btn" onClick={handleUniversalDownload} disabled={isBusy || selectedFormatIndexes.size === 0}>
-                          {uKaggleSession?.sessionId ? <><ExternalLink size={22} /> <span className="hidden-mobile">Add to Kaggle</span></> : <><Play size={22} /> <span className="hidden-mobile">Run on Kaggle</span></>}
+                          {uKaggleSession?.sessionId ? <><ExternalLink size={16} /> <span className="hidden-mobile">Add to Kaggle</span></> : <><Play size={16} /> <span className="hidden-mobile">Run on Kaggle</span></>}
                         </button>
                       </div>
                     </div>
@@ -523,7 +521,7 @@ const Downloader: React.FC = () => {
                         return (
                           <div key={f.index} role="button" className={`downloader-torrent-plain-item ${isSelected ? 'downloader-torrent-plain-item--selected' : ''}`} onClick={() => !isBusy && toggleUIndex(f.index)}>
                             <span className={`downloader-torrent-plain-checkbox${isSelected ? ' downloader-torrent-plain-checkbox--checked' : ''}`}>
-                              {isSelected && <Check size={22} strokeWidth={3} />}
+                              {isSelected && <Check size={16} strokeWidth={3} />}
                             </span>
                             <span className="downloader-torrent-plain-name">{f.name}</span>
                             <span className="downloader-torrent-plain-size">{[f.label, f.size > 0 ? formatBytes(f.size) : ''].filter(Boolean).join(' · ')}</span>

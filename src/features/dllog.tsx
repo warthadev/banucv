@@ -85,7 +85,7 @@ const DlLog: React.FC<DlLogProps> = ({
                   onClick={onResetSession}
                   title="Start new session"
                 >
-                  <RefreshCw size={22} />
+                  <RefreshCw size={16} />
                   <span>Reset</span>
                 </button>
               )}
@@ -97,7 +97,7 @@ const DlLog: React.FC<DlLogProps> = ({
             onClick={onCopy}
             title="Copy log"
           >
-            <Copy size={22} />
+            <Copy size={16} />
             <span>Copy Log</span>
           </button>
         </div>

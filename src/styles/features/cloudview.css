@@ -6599,3 +6599,11 @@
     min-height: 44px !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar-btn,
+  .cloudview-selection-bar-cancel {
+    box-sizing: border-box !important;
+    padding: 0 !important;
+  }
+}

@@ -40,6 +40,7 @@ const SettingsPage: React.FC = () => {
             </button>
             {menuOpen && (
               <div className="settings-menu-list">
+                <span>WARTHA SENSEI</span>
                 <button type="button" onClick={() => navigate("/")}>Home</button>
                 <button type="button" onClick={() => navigate("/dashboard")}>Dashboard</button>
                 <button type="button" onClick={() => navigate("/donation")}>Support</button>

@@ -606,6 +606,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
             <button type="button" aria-label="Menu" title="WARTHA SENSEI" onClick={(event) => { event.stopPropagation(); setMenuOpen((open) => !open); }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
             {menuOpen && (
               <nav>
+                <span>WARTHA SENSEI</span>
                 <button type="button" onClick={() => navigate("/")}>Home</button>
                 <button type="button" onClick={() => navigate("/donation")}>Support</button>
                 <button type="button" onClick={() => navigate("/setting")}>Setting</button>

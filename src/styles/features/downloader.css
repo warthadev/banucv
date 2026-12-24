@@ -791,3 +791,5 @@
 
 .downloader-body-inner .cloudview-selection-bar-btn { overflow: visible !important; }
 .downloader-body-inner .cloudview-selection-bar-btn svg { width: 14px !important; height: 14px !important; overflow: visible !important; }
+
+.downloader-body-inner .cloudview-selection-bar-btn { border-radius: 8px !important; }

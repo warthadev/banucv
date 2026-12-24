@@ -35,7 +35,7 @@ const SettingsPage: React.FC = () => {
             <p className="header-subtitle"><span>Personalize your experience</span></p>
           </div>
           <div className="settings-menu">
-            <button className="settings-menu-btn" type="button" aria-label="Menu" onClick={(event) => { event.stopPropagation(); setMenuOpen((open) => !open); }}>
+            <button className="settings-menu-btn" type="button" aria-label="Menu" title="WARTHA SENSEI" onClick={(event) => { event.stopPropagation(); setMenuOpen((open) => !open); }}>
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
             {menuOpen && (

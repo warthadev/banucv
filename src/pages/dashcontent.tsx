@@ -603,7 +603,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
       >
         <header className="dash-tools-head">
           <div className="dash-tools-menu">
-            <button type="button" aria-label="Menu" onClick={(event) => { event.stopPropagation(); setMenuOpen((open) => !open); }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
+            <button type="button" aria-label="Menu" title="WARTHA SENSEI" onClick={(event) => { event.stopPropagation(); setMenuOpen((open) => !open); }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
             {menuOpen && (
               <nav>
                 <button type="button" onClick={() => navigate("/")}>Home</button>

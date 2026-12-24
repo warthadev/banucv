@@ -767,3 +767,8 @@
 
 
 .downloader-page .cloudview-selection-bar-btn{box-shadow:none!important;overflow:visible!important}
+
+.downloader-page .cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important;box-sizing:border-box!important;flex:none!important;overflow:visible!important;border:1px solid var(--global-color-border)!important;border-radius:10px!important;box-shadow:none!important;background:transparent!important}
+.downloader-page .cloudview-selection-bar-btn svg{width:18px!important;height:18px!important}
+.downloader-page .cloudview-selection-bar-btn span{display:none!important}
+@media(max-width:600px){.downloader-page button.cloudview-selection-bar-btn{width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important}}

@@ -1,6 +1,7 @@
 // src/pages/setting.tsx
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useNavbar } from '@hooks/usenavbar';
 import { Menu, X } from 'lucide-react';
 import SettingAudio from './settingaudio';
 import SettingMemory from './settingmemory';
@@ -9,6 +10,7 @@ import SettingUser from './settinguser';
 
 const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
+  const { handleLogout } = useNavbar();
   const [isProfileLoading, setIsProfileLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const isSettingsLoading = isProfileLoading;
@@ -41,6 +43,7 @@ const SettingsPage: React.FC = () => {
                 <button type="button" onClick={() => navigate("/")}>Home</button>
                 <button type="button" onClick={() => navigate("/dashboard")}>Dashboard</button>
                 <button type="button" onClick={() => navigate("/donation")}>Support</button>
+                <button type="button" onClick={handleLogout}>Logout</button>
               </div>
             )}
           </div>

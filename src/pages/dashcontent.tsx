@@ -1,6 +1,7 @@
 // src/pages/dashcontent.tsx
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useNavbar } from "@hooks/usenavbar";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import {
@@ -479,6 +480,7 @@ const subtitleVariants: Variants = {
 
 const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools" }) => {
   const navigate = useNavigate();
+  const { handleLogout } = useNavbar();
   const [toolQuery, setToolQuery] = useState("");
   const [toolCategory, setToolCategory] = useState("All");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -607,6 +609,7 @@ const DashContent: React.FC<DashContentProps> = ({ ready = false, mode = "tools"
                 <button type="button" onClick={() => navigate("/")}>Home</button>
                 <button type="button" onClick={() => navigate("/donation")}>Support</button>
                 <button type="button" onClick={() => navigate("/setting")}>Setting</button>
+                <button type="button" onClick={handleLogout}>Logout</button>
               </nav>
             )}
           </div>

@@ -892,3 +892,17 @@
   width: 22px !important;
   height: 22px !important;
 }
+
+.downloader-body-inner button:has(> svg:only-child),
+.downloader-results-wrap button:has(> svg:only-child) {
+  width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 !important;
+}
+
+.downloader-body-inner button:has(> svg:only-child) svg,
+.downloader-results-wrap button:has(> svg:only-child) svg {
+  width: 22px !important;
+  height: 22px !important;
+}

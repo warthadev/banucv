@@ -34,3 +34,7 @@
 .downloader-console-header-actions{margin-left:auto}
 .downloader-terminal,.downloader-console-body{padding-left:0;background:transparent}
 .downloader-input{border-color:var(--global-color-border)}
+.downloader-save-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--global-color-surface);border:1px solid var(--global-color-border);border-radius:16px;padding:6px;z-index:300;box-shadow:0 8px 28px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:2px;max-height:min(320px,45dvh);overflow-y:auto}
+.downloader-save-menu .cloudview-movecopy-select-item{display:flex;align-items:center;width:100%;padding:10px 12px;border:none;background:transparent;color:var(--global-color-text);font-size:14px;cursor:pointer;text-align:left;border-radius:16px;font-family:Inter,sans-serif}
+.downloader-save-menu .cloudview-movecopy-select-item:hover,.downloader-save-menu .cloudview-movecopy-select-item.active{background:var(--global-color-accent-alpha)}
+.downloader-save-target{position:relative}

@@ -790,3 +790,6 @@
 
 .downloader-page .cloudview-selection-bar-btn span{display:inline!important}
 .downloader-page .cloudview-selection-bar-btn{width:auto!important;max-width:none!important;padding:0 10px!important;gap:6px!important}
+
+.downloader-page .downloader-console-header .cloudview-selection-bar-btn span{display:none!important}
+.downloader-page .downloader-console-header .cloudview-selection-bar-btn{width:32px!important;max-width:32px!important;padding:0!important}

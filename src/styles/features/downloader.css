@@ -70,3 +70,6 @@
 .downloader-save-menu{position:relative!important;top:auto!important;left:auto!important;right:auto!important}
 .downloader-folder-tree-toggle{width:22px!important;height:22px!important;min-height:22px!important;padding:0!important;border:none!important;background:transparent!important;color:var(--global-color-text)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important}
 .downloader-folder-tree-toggle svg{width:22px!important;height:22px!important}
+.downloader-console-header{display:flex!important;width:100%!important}
+.downloader-console-header-actions{margin-left:auto!important}
+.downloader-hf-inline-folder-list{max-height:320px;overflow-y:auto;padding-bottom:16px}

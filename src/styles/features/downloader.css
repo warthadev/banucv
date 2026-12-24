@@ -805,3 +805,6 @@
 .home-hero::before, .home-hero::after, .downloader-title::before, .downloader-title::after { display: none !important; content: none !important; }
 .downloader-body-inner { padding-bottom: 160px !important; }
 .downloader-terminal { min-height: 180px !important; }
+
+.downloader-body-inner { padding-top: 72px !important; }
+.downloader-title { position: relative !important; z-index: 2 !important; background: var(--global-color-background) !important; }

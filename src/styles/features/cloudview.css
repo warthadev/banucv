@@ -6579,3 +6579,9 @@
     animation-name: cloudview-selection-out-up;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar {
+    overflow: visible !important;
+  }
+}

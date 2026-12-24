@@ -803,3 +803,19 @@
   font-size: 14px;
   font-weight: 700;
 }
+
+.downloader-input {
+  min-height: 46px !important;
+  padding: 0 16px !important;
+  border: 1px solid var(--global-color-border) !important;
+  border-radius: 16px !important;
+  background: var(--global-color-surface) !important;
+  color: var(--global-color-text) !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.downloader-input:focus {
+  border-color: var(--global-color-text-secondary) !important;
+}

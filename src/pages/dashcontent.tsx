@@ -344,14 +344,6 @@ const projectItems: ProjectItem[] = [
       "Generate high-quality QR codes for links, WhatsApp messages, and WiFi credentials. Download them in HD resolution for print or digital distribution across any channel.",
   },
   {
-    name: "Video Player",
-    path: "/video-player",
-    category: "Media",
-    icon: Video,
-    description:
-      "Play streaming video links directly in the browser through the backend proxy, with your own SRT or VTT subtitle file loaded alongside the video.",
-  },
-  {
     name: "Cloud Manager",
     path: "/cloudview",
     category: "Storage",

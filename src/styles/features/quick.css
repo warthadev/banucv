@@ -358,3 +358,9 @@
 .quick-action-wrapper .quick-toggle-btn {
   border: 1px solid var(--global-color-text-secondary) !important;
 }
+
+.quick-dropdown-menu {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: var(--global-color-surface) !important;
+}

@@ -196,3 +196,9 @@
   color: var(--global-color-background) !important;
   stroke: var(--global-color-background) !important;
 }
+
+.floating-player-restore.has-cover {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}

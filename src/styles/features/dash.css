@@ -1970,3 +1970,7 @@
   letter-spacing: 1px;
   text-transform: uppercase;
 }
+
+.dash-tools-menu nav > span {
+  padding-bottom: 14px;
+}

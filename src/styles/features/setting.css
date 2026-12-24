@@ -1604,3 +1604,7 @@
   letter-spacing: 1px;
   text-transform: uppercase;
 }
+
+.settings-menu-list > span {
+  padding-bottom: 14px;
+}

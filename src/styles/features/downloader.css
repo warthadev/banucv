@@ -19,3 +19,9 @@
 .downloader-torrent-plain-list{display:flex;flex-direction:column;gap:8px}
 .downloader-torrent-header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 @media(max-width:600px){.downloader-body-inner{padding:24px 16px 160px}.downloader-input-row,.downloader-console-wrap{padding:16px}}
+.downloader-body-inner{padding-top:24px}
+.downloader-input{background:var(--global-color-surface);border-color:var(--global-color-text-secondary)}
+.downloader-input::placeholder{color:var(--global-color-text-secondary)}
+.downloader-terminal,.downloader-console-body{min-height:96px;color:var(--global-color-text-secondary)}
+.downloader-body-inner .cloudview-selection-bar-btn{border-color:var(--global-color-text-secondary)}
+.downloader-input-row,.downloader-console-wrap{border-radius:16px}

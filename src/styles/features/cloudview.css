@@ -6561,3 +6561,9 @@
     border-radius: 0 !important;
   }
 }
+
+@media (max-width: 600px) {
+  .cloudview-frow-icon {
+    border-radius: 16px !important;
+  }
+}

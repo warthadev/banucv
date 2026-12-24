@@ -255,3 +255,5 @@
 }
 
 .global-icon-22 { width: var(--global-icon-22); height: var(--global-icon-22); }
+
+button:has(> svg:only-child){box-shadow:none!important}

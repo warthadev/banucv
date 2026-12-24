@@ -1990,3 +1990,18 @@
 .home-container--dash a:active {
   transform: translateY(0) scale(0.98) !important;
 }
+
+.dash-tools-search-field {
+  position: relative;
+}
+
+.dash-tools-search-field button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}

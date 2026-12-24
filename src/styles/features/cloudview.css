@@ -6662,3 +6662,11 @@
     font-size: 14px !important;
   }
 }
+
+@media (min-width: 601px) {
+  .cloudview-frow-icon {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 16px !important;
+  }
+}

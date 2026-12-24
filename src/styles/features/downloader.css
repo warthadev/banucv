@@ -52,3 +52,10 @@
 .downloader-folder-tree-icon{width:22px;height:22px;flex:none}
 .downloader-folder-tree-name{flex:1}
 .downloader-folder-tree-children{margin-left:24px;display:flex;flex-direction:column;gap:2px}
+.downloader-save-menu{position:static;background:transparent;border:none;box-shadow:none;padding:16px 0 0;max-height:none;overflow:visible}
+.downloader-hf-inline .cloudview-movecopy-custom-select{position:relative;width:100%}
+.downloader-hf-inline .cloudview-movecopy-select-trigger{width:100%;min-height:48px;padding:0 16px;border:1px solid var(--global-color-border);border-radius:16px;background:var(--global-color-background);color:var(--global-color-text);display:flex;align-items:center;justify-content:space-between;font-size:14px;box-sizing:border-box}
+.downloader-hf-inline .cloudview-movecopy-select-menu{position:static;background:transparent;border:none;box-shadow:none;padding:8px 0 0;display:flex;flex-direction:column;gap:2px;max-height:none;overflow:visible}
+.downloader-hf-inline .cloudview-movecopy-select-item{min-height:44px;padding:0 12px;border-radius:16px}
+.downloader-folder-tree-main{display:flex!important;flex-direction:row!important;align-items:center!important}
+.downloader-folder-tree-check{margin-left:auto}

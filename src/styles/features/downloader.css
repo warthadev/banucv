@@ -28,3 +28,9 @@
 .downloader-body-inner{max-width:none;width:100%;padding-left:16px;padding-right:16px;box-sizing:border-box}
 .downloader-input-row,.downloader-console-wrap,.downloader-result-card,.setting-agent-card{background:transparent;box-shadow:none;padding:0;border-radius:16px}
 .downloader-input-row,.downloader-console-wrap{width:100%}
+.home-container,.home-hero{padding-left:0!important;padding-right:0!important;max-width:none!important;width:100%!important}
+.downloader-body-inner{padding-left:16px!important;padding-right:16px!important}
+.downloader-console-header{width:100%}
+.downloader-console-header-actions{margin-left:auto}
+.downloader-terminal,.downloader-console-body{padding-left:0;background:transparent}
+.downloader-input{border-color:var(--global-color-border)}

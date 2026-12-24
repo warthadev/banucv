@@ -83,8 +83,7 @@ const Home: React.FC = () => {
           className="home-grid"
           variants={gridVariants}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          animate="visible"
         >
           {features.map((item, index) => (
             <FeatureCard 

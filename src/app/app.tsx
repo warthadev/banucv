@@ -23,6 +23,7 @@ const Download = lazy(() => import("@features/downloader"));
 const GithubEditor = lazy(() => import("@features/githubeditor"));
 const Barcode = lazy(() => import("@features/barcode"));
 const Dash = lazy(() => import("@pages/dash"));
+const VideoPlayer = lazy(() => import("@features/videoplayer"));
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -129,6 +130,7 @@ const AppContent: React.FC = () => {
           <Route path="/loading" element={<GateAuth><Loading /></GateAuth>} />
           <Route path="/collect-photo" element={<GateAuth><CollectPhoto /></GateAuth>} />
           <Route path="/cloudview" element={<GateAuth><CloudView /></GateAuth>} />
+          <Route path="/video-player" element={<GateAuth><VideoPlayer /></GateAuth>} />
           
           <Route path="/donation" element={<GateAuth><Dash mode="support" /></GateAuth>} />
           <Route

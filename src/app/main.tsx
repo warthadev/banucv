@@ -23,6 +23,7 @@ import "@styles/features/cloudview.css";
 import "@styles/features/mediavideo.css";
 import "@styles/features/apiaichecking.css";
 import "@styles/features/dash.css";
+import "@styles/features/videoplayer.css";
 import "@styles/components.css";
 import "@styles/utilities.css";
 import { initializeFirebase } from "@lib/firebase";

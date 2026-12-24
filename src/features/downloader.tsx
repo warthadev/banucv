@@ -435,7 +435,7 @@ const Downloader: React.FC = () => {
           <p className="downloader-subtitle">Paste a magnet or video URL, choose where to save it, then extract.</p>
           <div className="downloader-input-row">
             <DlSave selection={saveSelection} onChange={setSaveSelection} />
-            <input type="text" className="downloader-input" placeholder="Paste Magnet or Video URL here..." value={inputUrl} onChange={e => setInputUrl(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleRun()} />
+            <input type="text" className="downloader-input" placeholder="Paste magnet or video URL" value={inputUrl} onChange={e => setInputUrl(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleRun()} />
             <button className={`downloader-btn-run${isBusy ? ' loading' : ''}`} onClick={handleRun} disabled={isBusy}>
               {isBusy && <span className="downloader-spinner" />}
               {torrentStarting || uStarting ? 'Processing...' : 'Extract'}

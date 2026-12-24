@@ -832,3 +832,9 @@
   width: 100% !important;
   text-align: center !important;
 }
+
+.setting-agent-card[aria-label="Checking Downloader credentials"] {
+  margin-inline: auto !important;
+  width: fit-content !important;
+  max-width: calc(100% - 32px) !important;
+}

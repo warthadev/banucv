@@ -74,10 +74,10 @@ const Home: React.FC = () => {
           </div>
         </motion.div>
 
-        <div className="home-section-head">
+        <motion.div className="home-section-head" variants={gridVariants} initial="hidden" animate="visible">
           <h2>Everything, in one workspace</h2>
           <p>Cloud files, AI chat, downloads, and code tools — designed to stay fast and simple on any screen.</p>
-        </div>
+        </motion.div>
 
         <motion.div
           className="home-grid"

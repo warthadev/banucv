@@ -6567,3 +6567,15 @@
     border-radius: 16px !important;
   }
 }
+
+@keyframes cloudview-selection-out-up {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-12px) scale(0.92); }
+}
+
+@media (max-width: 600px) {
+  .cloudview-selection-bar--closing .cloudview-selection-bar-btn,
+  .cloudview-selection-bar--closing .cloudview-selection-bar-cancel {
+    animation-name: cloudview-selection-out-up;
+  }
+}

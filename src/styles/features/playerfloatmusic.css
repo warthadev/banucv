@@ -186,3 +186,13 @@
   color: #111111 !important;
   stroke: #111111 !important;
 }
+
+.player-action-btn {
+  background-color: var(--global-color-text) !important;
+  color: var(--global-color-background) !important;
+}
+
+.player-action-btn svg {
+  color: var(--global-color-background) !important;
+  stroke: var(--global-color-background) !important;
+}

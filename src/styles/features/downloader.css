@@ -38,3 +38,6 @@
 .downloader-save-menu .cloudview-movecopy-select-item{display:flex;align-items:center;width:100%;padding:10px 12px;border:none;background:transparent;color:var(--global-color-text);font-size:14px;cursor:pointer;text-align:left;border-radius:16px;font-family:Inter,sans-serif}
 .downloader-save-menu .cloudview-movecopy-select-item:hover,.downloader-save-menu .cloudview-movecopy-select-item.active{background:var(--global-color-accent-alpha)}
 .downloader-save-target{position:relative}
+.downloader-body-inner{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
+@media(min-width:601px){.downloader-body-inner{padding-left:32px;padding-right:32px}}
+@media(min-width:1025px){.downloader-body-inner{padding-left:40px;padding-right:40px}}

@@ -791,3 +791,5 @@
 
 .downloader-page button{min-height:32px!important}
 .downloader-page .downloader-extract-btn{height:32px!important}
+
+.downloader-page button{height:32px!important;min-height:32px!important;max-height:32px!important;padding-top:0!important;padding-bottom:0!important}

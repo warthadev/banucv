@@ -368,3 +368,9 @@
 .quick-dropdown-menu * {
   text-shadow: none !important;
 }
+
+.quick-dropdown-menu {
+  background-color: var(--global-color-background-alpha) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+}

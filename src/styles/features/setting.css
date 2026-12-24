@@ -1608,3 +1608,9 @@
 .settings-menu-list > span {
   padding-bottom: 14px;
 }
+
+.settings-menu-list > span {
+  display: block;
+  padding: 12px 14px 14px;
+  text-align: left;
+}

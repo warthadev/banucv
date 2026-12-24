@@ -1974,3 +1974,9 @@
 .dash-tools-menu nav > span {
   padding-bottom: 14px;
 }
+
+.dash-tools-menu nav > span {
+  display: block;
+  padding: 12px 14px 14px;
+  text-align: left;
+}

@@ -807,3 +807,6 @@
 
 .downloader-torrent-selection-actions .cloudview-selection-bar-btn{border:1px solid var(--global-color-border)!important;box-shadow:none!important;background:transparent!important;border-radius:10px!important}
 .downloader-torrent-selection-actions .cloudview-selection-bar-btn svg{width:18px!important;height:18px!important}
+
+.downloader-torrent-selection-actions{height:32px!important;align-items:center!important}
+.downloader-torrent-header-row{min-height:32px!important;align-items:center!important}

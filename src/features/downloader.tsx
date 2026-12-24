@@ -1,6 +1,6 @@
 // src/features/downloader.tsx
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, Check, Play, Download, CheckCircle2, Circle, LoaderCircle } from 'lucide-react';
+import { ExternalLink, Check, Download, CheckCircle2, Circle, LoaderCircle } from 'lucide-react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import DlLog from './dllog';

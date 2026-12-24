@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Music, Pause, Play, Volume2 } from 'lucide-react';
 import { useAudio } from '@hooks/useaudio';
-import { musicDatabase } from '@store/audiodata';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface PlaylistFloatProps {
@@ -55,7 +54,7 @@ const clampRestoreY = (y: number): number => {
 
 const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
   const location = useLocation();
-  const { isPlaying, setIsPlaying, selectedGenre, volume, isStopped, currentShuffle } = useAudio();
+  const { isPlaying, setIsPlaying, selectedGenre, volume, currentShuffle } = useAudio();
   const [mediaOverlays, setMediaOverlays] = useState(() => ({
     mediavideo: typeof document !== 'undefined' && !!document.querySelector('.mediavideo-container'),
     slideshow: typeof document !== 'undefined' && !!document.querySelector('.cloudslideshow-overlay'),

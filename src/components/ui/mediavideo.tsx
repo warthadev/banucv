@@ -7,6 +7,15 @@ import { formatDuration, formatBytes } from '@lib/utils';
 import Loading from '@ui/loading';
 import { MediaVideoModal, HF_SIGNED_URL_MAX_AGE_MS } from './mediavideomodal';
 import { resolveHfSignedUrl, downloadMediaWithName } from './mediavideomodalutils';
+import {
+  parseTelegramStreamUrl,
+  hasStoredDirect,
+  prepareDirectStream,
+  releaseDirectStream,
+  loginDirect,
+  disconnectDirect,
+  directErrorMessage,
+} from '@lib/telegramdirect';
 
 const HF_SIGNED_URL_REFRESH_MS = 5 * 60 * 1000;
 
@@ -137,7 +146,15 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   const needsAuthFetch = !!token;
   const isHfSource = isHfUrl(item.url);
-  const [mediaSrc, setMediaSrc] = useState<string>(needsAuthFetch || isHfSource ? '' : item.url);
+  const tgRef = parseTelegramStreamUrl(item.url);
+  const isTelegramSource = tgRef !== null;
+  const [hasDirect, setHasDirect] = useState<boolean>(() => hasStoredDirect());
+  const [directUrl, setDirectUrl] = useState('');
+  const [pathLabel, setPathLabel] = useState<'direct' | 'render' | 'preparing' | null>(null);
+  const directFailedRef = useRef(false);
+  const [mediaSrc, setMediaSrc] = useState<string>(
+    needsAuthFetch || isHfSource || (isTelegramSource && hasStoredDirect()) ? '' : item.url,
+  );
   
   const [srcTick, setSrcTick] = useState(0);
   const retriedRef = useRef(false);
@@ -154,10 +171,22 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
   const [videoErrorKind, setVideoErrorKind] = useState<MediaErrorKind | null>(null);
 
   const [extOpen, setExtOpen] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const [setupStep, setSetupStep] = useState<'form' | 'code' | 'password'>('form');
+  const [setupBusy, setSetupBusy] = useState(false);
+  const [setupError, setSetupError] = useState<string | null>(null);
+  const [apiIdInput, setApiIdInput] = useState('');
+  const [apiHashInput, setApiHashInput] = useState('');
+  const [phoneInput, setPhoneInput] = useState('');
+  const [codeInput, setCodeInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
+  const codeResolverRef = useRef<((value: string) => void) | null>(null);
+  const passwordResolverRef = useRef<((value: string) => void) | null>(null);
   const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     retriedRef.current = false;
+    directFailedRef.current = false;
     const saved = recallPlayback(item.url);
     resumeTimeRef.current = saved && saved.time > 0.5 ? saved.time : 0;
     playingIntentRef.current = !!saved?.playing;
@@ -172,6 +201,9 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
   }, [item.url]);
 
   useEffect(() => {
+    if (isTelegramSource && hasDirect && !directFailedRef.current) {
+      return;
+    }
     if (!needsAuthFetch && !isHfSource) {
       queueMicrotask(() => setMediaSrc(item.url));
       return;
@@ -234,7 +266,59 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [item.url, item.name, item.type, token, needsAuthFetch, isHfSource, srcTick]);
+  }, [item.url, item.name, item.type, token, needsAuthFetch, isHfSource, srcTick, isTelegramSource, hasDirect]);
+
+  useEffect(() => {
+    const ref = parseTelegramStreamUrl(item.url);
+    if (!isTelegramSource || !ref) {
+      queueMicrotask(() => setPathLabel(null));
+      return;
+    }
+    if (!hasDirect || directFailedRef.current) {
+      queueMicrotask(() => setPathLabel('render'));
+      return;
+    }
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) setPathLabel('preparing');
+    });
+    prepareDirectStream(ref, item.size || 0, guessMime(item.name, ''))
+      .then((url) => {
+        if (cancelled) {
+          releaseDirectStream(url);
+          return;
+        }
+        setDirectUrl(url);
+        setPathLabel('direct');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        directFailedRef.current = true;
+        setDirectUrl('');
+        setPathLabel('render');
+        setMediaSrc(item.url);
+        setIsLoading(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [item.url, item.size, item.name, isTelegramSource, hasDirect]);
+
+  useEffect(() => {
+    if (!directUrl) return;
+    const timer = window.setTimeout(() => {
+      const element = videoRef.current;
+      if (element && element.readyState < 1 && element.currentTime === 0 && !directFailedRef.current) {
+        directFailedRef.current = true;
+        releaseDirectStream(directUrl);
+        setDirectUrl('');
+        setPathLabel('render');
+        setMediaSrc(item.url);
+        setIsLoading(true);
+      }
+    }, 25000);
+    return () => window.clearTimeout(timer);
+  }, [directUrl, item.url]);
 
   const itemUrlRef = useRef(item.url);
   useEffect(() => {
@@ -557,6 +641,20 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   const handleError = useCallback(() => {
     const videoEl = videoRef.current;
+    if (directUrl && !directFailedRef.current) {
+      directFailedRef.current = true;
+      resumeTimeRef.current = savedTimeRef.current;
+      playingIntentRef.current = true;
+      releaseDirectStream(directUrl);
+      setDirectUrl('');
+      setPathLabel('render');
+      setCodecIssue(false);
+      setVideoErrorKind(null);
+      setError(null);
+      setMediaSrc(item.url);
+      setIsLoading(true);
+      return;
+    }
 
     if (isVideo) {
       let kind: MediaErrorKind = 'unknown';
@@ -609,7 +707,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     setError(`Failed to load ${item.type}`);
     onError?.(new Error(`Failed to load ${item.type}`));
     setIsLoading(false);
-  }, [item.type, onError, token, isVideo, mediaSrc, isHfSource]);
+  }, [item.type, item.url, onError, token, isVideo, mediaSrc, isHfSource, directUrl]);
 
   const handleVideoEnded = useCallback(() => {
     playbackMemory.delete(itemUrlRef.current);
@@ -659,6 +757,58 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     return () => { if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current); };
   }, [resetControlsTimeout]);
 
+  const handleDirectLogin = useCallback(async () => {
+    const apiId = Number(apiIdInput.trim());
+    if (!apiId || !apiHashInput.trim() || !phoneInput.trim()) {
+      setSetupError('Isi api_id, api_hash, dan nomor HP dulu');
+      return;
+    }
+    setSetupBusy(true);
+    setSetupError(null);
+    try {
+      await loginDirect(
+        { apiId, apiHash: apiHashInput.trim(), phone: phoneInput.trim() },
+        () => new Promise<string>((resolve) => {
+          codeResolverRef.current = resolve;
+          setSetupStep('code');
+          setSetupBusy(false);
+        }),
+        () => new Promise<string>((resolve) => {
+          passwordResolverRef.current = resolve;
+          setSetupStep('password');
+          setSetupBusy(false);
+        }),
+      );
+      const element = videoRef.current;
+      resumeTimeRef.current = element ? element.currentTime : 0;
+      playingIntentRef.current = true;
+      directFailedRef.current = false;
+      setSetupOpen(false);
+      setSetupStep('form');
+      setCodeInput('');
+      setPasswordInput('');
+      setMediaSrc('');
+      setIsLoading(true);
+      setHasDirect(true);
+    } catch (err) {
+      setSetupError(directErrorMessage(err));
+      setSetupStep('form');
+    } finally {
+      setSetupBusy(false);
+    }
+  }, [apiIdInput, apiHashInput, phoneInput]);
+
+  const handleDirectDisconnect = useCallback(async () => {
+    await disconnectDirect();
+    directFailedRef.current = true;
+    if (directUrl) releaseDirectStream(directUrl);
+    setDirectUrl('');
+    setHasDirect(false);
+    setPathLabel('render');
+    setSetupOpen(false);
+    setMediaSrc(item.url);
+  }, [directUrl, item.url]);
+
   const formatTime = (seconds: number) => {
     if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
     const mins = Math.floor(seconds / 60);
@@ -670,7 +820,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   const sanitizedName = sanitizeText(item.name);
   const sanitizedCaption = sanitizeText(item.caption);
-  const videoUrl = mediaSrc;
+  const videoUrl = directUrl || mediaSrc;
 
   return (
     <div ref={containerRef} className={`mediavideo-container ${className} ${isFullscreen ? 'is-fullscreen' : ''}`}>
@@ -773,6 +923,86 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
             {item.width && item.height && <span>{item.width}×{item.height}</span>}
           </div>
           {item.caption && <p className="mediavideo-caption">{sanitizedCaption}</p>}
+          {isTelegramSource && (
+            <div className="mediavideo-direct">
+              {hasDirect && (
+                <span className="mediavideo-direct-status">
+                  {pathLabel === 'direct'
+                    ? 'Telegram langsung aktif'
+                    : pathLabel === 'preparing'
+                      ? 'Menyiapkan Telegram langsung'
+                      : 'Telegram langsung tidak jalan, lewat Render'}
+                </span>
+              )}
+              {!hasDirect && (
+                <button type="button" className="mediavideo-direct-btn" onClick={() => setSetupOpen(true)}>
+                  Streaming langsung Telegram
+                </button>
+              )}
+              {hasDirect && (
+                <button type="button" className="mediavideo-direct-btn mediavideo-direct-btn-ghost" onClick={() => void handleDirectDisconnect()}>
+                  Putuskan
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {isTelegramSource && setupOpen && (
+        <div className="global-modal-overlay" onClick={() => setSetupOpen(false)}>
+          <div className="global-modal mediavideo-direct-modal" onClick={(e) => e.stopPropagation()}>
+            <p className="mediavideo-direct-title">Streaming langsung Telegram</p>
+            <p className="mediavideo-direct-note">
+              Login Telegram khusus browser ini, sesi tersimpan lokal dan tidak dikirim ke server. api_id dan api_hash dari my.telegram.org.
+            </p>
+            {setupStep === 'form' && (
+              <>
+                <input className="mediavideo-direct-input" inputMode="numeric" placeholder="api_id" value={apiIdInput} onChange={(e) => setApiIdInput(e.target.value)} />
+                <input className="mediavideo-direct-input" placeholder="api_hash" value={apiHashInput} onChange={(e) => setApiHashInput(e.target.value)} />
+                <input className="mediavideo-direct-input" inputMode="tel" placeholder="Nomor HP +62..." value={phoneInput} onChange={(e) => setPhoneInput(e.target.value)} />
+                <button type="button" className="mediavideo-direct-primary" disabled={setupBusy} onClick={() => void handleDirectLogin()}>
+                  {setupBusy ? 'Menghubungkan...' : 'Kirim kode'}
+                </button>
+              </>
+            )}
+            {setupStep === 'code' && (
+              <>
+                <input className="mediavideo-direct-input" inputMode="numeric" placeholder="Kode dari Telegram" value={codeInput} onChange={(e) => setCodeInput(e.target.value)} />
+                <button
+                  type="button"
+                  className="mediavideo-direct-primary"
+                  disabled={setupBusy}
+                  onClick={() => {
+                    setSetupBusy(true);
+                    codeResolverRef.current?.(codeInput.trim());
+                  }}
+                >
+                  Verifikasi
+                </button>
+              </>
+            )}
+            {setupStep === 'password' && (
+              <>
+                <input className="mediavideo-direct-input" type="password" placeholder="Password 2FA" value={passwordInput} onChange={(e) => setPasswordInput(e.target.value)} />
+                <button
+                  type="button"
+                  className="mediavideo-direct-primary"
+                  disabled={setupBusy}
+                  onClick={() => {
+                    setSetupBusy(true);
+                    passwordResolverRef.current?.(passwordInput);
+                  }}
+                >
+                  Verifikasi
+                </button>
+              </>
+            )}
+            {setupError && <p className="mediavideo-direct-error">{setupError}</p>}
+            <button type="button" className="mediavideo-direct-btn mediavideo-direct-btn-ghost" onClick={() => setSetupOpen(false)}>
+              Tutup
+            </button>
+          </div>
         </div>
       )}
 

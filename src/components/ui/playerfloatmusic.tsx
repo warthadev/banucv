@@ -64,7 +64,7 @@ const PlayerFloatMusic: React.FC<PlayerFloatMusicProps> = ({ playlist }) => {
   const playlistMode = !!playlist;
   const playing = playlist?.playing ?? isPlaying;
   const title = playlist?.title || selectedGenre;
-  const visible = location.pathname !== '/setting' && !mediaOverlays.mediavideo && !mediaOverlays.slideshow && (playlistMode || (!isStopped && !!selectedGenre));
+  const visible = location.pathname !== '/setting' && !mediaOverlays.mediavideo && !mediaOverlays.slideshow && (playlistMode || !!selectedGenre);
   const boundsRef = useRef<HTMLDivElement | HTMLButtonElement | null>(null);
   const dragStartXRef = useRef<number | null>(null);
   const dragDistanceRef = useRef(0);

@@ -12,6 +12,10 @@ const SW_REGISTER_TIMEOUT_MS = 8000;
 const SW_READY_TIMEOUT_MS = 10000;
 const SW_CONTROLLER_TIMEOUT_MS = 6000;
 const FETCH_MESSAGE_TIMEOUT_MS = 10000;
+// Versi build untuk beacon: membuktikan bundle mana yang jalan di browser
+// (SW basi bisa menyajikan bundle lama). Naikkan tiap perubahan direct.
+// Pendek supaya tidak kena redaksi token di directBeacon.
+export const BUILD_VERSION = 'v20261225-sw1';
 
 const withTimeout = <T,>(promise: Promise<T>, ms: number, label: string): Promise<T> =>
   new Promise<T>((resolve, reject) => {
@@ -512,16 +516,43 @@ const isStreamController = (): boolean =>
 // deployment lama, mis. /cloudview/sw.js scope /cloudview/ yang menang
 // dari scope '/' (scope terpanjang) dan memblokir intercept /tg-stream/.
 // Unregister semuanya, scope apa pun.
-const cleanupForeignRegistrations = async (): Promise<void> => {
-  const registrations = await navigator.serviceWorker.getRegistrations();
-  await Promise.all(registrations.map(async (reg) => {
-    const script = reg.active?.scriptURL || reg.waiting?.scriptURL || reg.installing?.scriptURL || '';
-    const pathname = scriptPathname(script);
-    if (pathname && pathname !== STREAM_SW_PATH) {
+const STALE_SW_PATH = '/cloudview/sw.js';
+const SW_EVICT_RELOAD_GUARD_KEY = 'tg-sw-evict-v1';
+
+// Eviksi paksa SW basi sisa deployment lama (/cloudview/sw.js scope
+// /cloudview/): update() dulu supaya kill-switch terpasang, lalu
+// unregister + hapus semua Cache Storage (bundle lama bisa disajikan
+// dari cache SW itu). Beacon sw-evict mencatat hasilnya.
+const evictStaleServiceWorkers = async (): Promise<{ evicted: boolean; wasController: boolean }> => {
+  const controllerPath = scriptPathname(navigator.serviceWorker.controller?.scriptURL);
+  const wasController = !!controllerPath && controllerPath !== STREAM_SW_PATH;
+  let evicted = false;
+  try {
+    const registrations = await navigator.serviceWorker.getRegistrations();
+    for (const reg of registrations) {
+      const script = reg.active?.scriptURL || reg.waiting?.scriptURL || reg.installing?.scriptURL || '';
+      const pathname = scriptPathname(script);
+      if (!pathname || pathname === STREAM_SW_PATH) continue;
+      if (pathname === STALE_SW_PATH) {
+        await reg.update().catch(() => void 0);
+      }
       const removed = await reg.unregister().catch(() => false);
-      directBeacon('sw-cleanup', removed, 0, `${pathname} scope=${new URL(reg.scope).pathname}`);
+      evicted = evicted || removed;
+      directBeacon('sw-evict', removed, 0, `${pathname} scope=${new URL(reg.scope).pathname}`);
     }
-  }));
+    if (evicted && 'caches' in window) {
+      const keys = await caches.keys().catch(() => [] as string[]);
+      await Promise.all(keys.map((key) => caches.delete(key).catch(() => false)));
+      directBeacon('sw-evict', true, 0, `caches-cleared=${keys.length}`);
+    }
+  } catch (err) {
+    directBeacon('sw-evict', false, 0, directErrorMessage(err));
+  }
+  return { evicted, wasController };
+};
+
+const cleanupForeignRegistrations = async (): Promise<void> => {
+  await evictStaleServiceWorkers();
 };
 
 
@@ -532,10 +563,24 @@ const cleanupForeignRegistrations = async (): Promise<void> => {
 // controller ke halaman yang sudah terbuka: satu soft reload awal
 // (guard sessionStorage, tidak loop) membuat halaman terkontrol.
 export const registerStreamServiceWorkerEarly = (): void => {
+  directBeacon('build', true, 0, `version=${BUILD_VERSION}`);
   if (!('serviceWorker' in navigator)) return;
   void (async () => {
     try {
-      await cleanupForeignRegistrations();
+      const { evicted, wasController } = await evictStaleServiceWorkers();
+      // Halaman dikontrol SW basi dan baru dieviksi: bundle yang jalan
+      // bisa versi lama dari cache-nya. Satu reload ber-guard supaya
+      // bundle segar yang jalan.
+      if (evicted && wasController && performance.now() <= 20000) {
+        let guardSet = false;
+        try { guardSet = sessionStorage.getItem(SW_EVICT_RELOAD_GUARD_KEY) === '1'; } catch { void 0; }
+        if (!guardSet) {
+          try { sessionStorage.setItem(SW_EVICT_RELOAD_GUARD_KEY, '1'); } catch { void 0; }
+          directBeacon('sw-evict', true, Math.round(performance.now()), 'reload');
+          window.location.reload();
+          return;
+        }
+      }
       const registration = await registerStreamSw();
       await waitForActiveWorker(registration);
       if (isStreamController()) {
@@ -1070,6 +1115,7 @@ export const prepareDirectPlayback = async (
   durationHint = 0,
 ): Promise<DirectPlayback> => {
   const startedAt = performance.now();
+  directBeacon('build', true, 0, `version=${BUILD_VERSION}`);
   directBeacon('prepare-start', true, 0);
   try {
     const playback = await withTimeout(

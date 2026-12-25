@@ -710,7 +710,7 @@ const extractInitSegment = (chunk: Uint8Array): Uint8Array | null => {
 class MseDirectSession {
   private entry: FileEntry;
   private durationHint: number;
-  private mediaSource: MediaSource;
+  private mediaSource: MediaSource | null;
   private sourceBuffer: SourceBuffer | null = null;
   private video: HTMLVideoElement | null = null;
   private onFail: ((reason: string) => void) | null = null;
@@ -723,6 +723,7 @@ class MseDirectSession {
   private mimeCandidates: string[] = [];
   private mimeIndex = 0;
   private seekWatchdog: number | null = null;
+  private sourceOpenHandled = false;
   readonly url: string;
 
   constructor(entry: FileEntry, durationHint: number) {
@@ -739,10 +740,10 @@ class MseDirectSession {
     this.video = video;
     this.onFail = onFail;
     video.addEventListener('seeking', this.handleSeeking);
-    if (this.mediaSource.readyState === 'open') {
+    if (this.mediaSource?.readyState === 'open') {
       this.onSourceOpen();
     } else {
-      this.mediaSource.addEventListener('sourceopen', this.onSourceOpen, { once: true });
+      this.mediaSource?.addEventListener('sourceopen', this.onSourceOpen, { once: true });
     }
   };
 
@@ -755,7 +756,16 @@ class MseDirectSession {
   };
 
   private onSourceOpen = () => {
-    if (this.disposed) return;
+    // Idempoten: sourceopen/attach ganda atau sesi yang sudah dilepas
+    // tidak boleh addSourceBuffer lagi (mediaSource bisa sudah null).
+    if (this.disposed || this.sourceOpenHandled || this.sourceBuffer) return;
+    const mediaSource = this.mediaSource;
+    if (!mediaSource || mediaSource.readyState !== 'open') {
+      this.fail('mse-start: mediaSource tidak open');
+      return;
+    }
+    this.sourceOpenHandled = true;
+    const generation = this.generation;
     const startedAt = performance.now();
     try {
       const candidates = mseMimeCandidates(this.entry.mime);
@@ -764,7 +774,7 @@ class MseDirectSession {
       let lastError: unknown = null;
       for (const candidate of candidates) {
         try {
-          this.sourceBuffer = this.mediaSource.addSourceBuffer(candidate);
+          this.sourceBuffer = mediaSource.addSourceBuffer(candidate);
           this.mimeIndex = candidates.indexOf(candidate);
           directBeacon('mse-mime', true, 0, candidate);
           break;
@@ -774,10 +784,10 @@ class MseDirectSession {
       }
       if (!this.sourceBuffer) throw lastError || new Error('addSourceBuffer gagal');
       if (this.durationHint > 0 && isFinite(this.durationHint)) {
-        try { this.mediaSource.duration = this.durationHint; } catch { void 0; }
+        try { mediaSource.duration = this.durationHint; } catch { void 0; }
       }
       directBeacon('mse-start', true, Math.round(performance.now() - startedAt));
-      void this.pump(this.generation);
+      if (!this.disposed && generation === this.generation) void this.pump(generation);
     } catch (err) {
       this.fail(`mse-start: ${directErrorMessage(err)}`);
     }
@@ -795,9 +805,9 @@ class MseDirectSession {
     sb.addEventListener('error', onError);
   });
 
-  private appendBytes = async (bytes: Uint8Array): Promise<void> => {
+  private appendBytes = async (bytes: Uint8Array, generation = this.generation): Promise<void> => {
     const sb = this.sourceBuffer;
-    if (!sb || this.disposed) return;
+    if (!sb || this.disposed || generation !== this.generation || !this.mediaSource) return;
     await this.waitUpdateEnd(sb);
     try {
       sb.appendBuffer(bytes as BufferSource);
@@ -816,14 +826,15 @@ class MseDirectSession {
       // Append pertama gagal (deklarasi codec tidak cocok isi moov):
       // coba kandidat mime berikutnya via changeType, termasuk codec
       // persis dari avcC chunk ini, sebelum menyerah ke fallback.
-      if (this.appendedOnce) throw err;
+      if (this.appendedOnce || this.disposed || generation !== this.generation) throw err;
       const exact = parseAvcCodec(bytes);
       const retry = mseMimeCandidates(this.entry.mime, exact)
         .filter((c) => !this.mimeCandidates.slice(0, this.mimeIndex + 1).includes(c));
       let recovered = false;
       for (const candidate of retry) {
         try {
-          if (typeof sb.changeType !== 'function') break;
+          if (this.disposed || generation !== this.generation || !this.mediaSource ||
+              this.mediaSource.readyState !== 'open' || typeof sb.changeType !== 'function') break;
           sb.changeType(candidate);
           directBeacon('mse-mime', true, 0, candidate);
           sb.appendBuffer(bytes as BufferSource);
@@ -856,8 +867,8 @@ class MseDirectSession {
     try {
       while (!this.disposed && generation === this.generation) {
         if (this.nextIndex >= this.totalChunks) {
-          if (this.mediaSource.readyState === 'open') {
-            try { this.mediaSource.endOfStream(); } catch { void 0; }
+          if (this.mediaSource?.readyState === 'open') {
+            try { this.mediaSource?.endOfStream(); } catch { void 0; }
           }
           directBeacon('mse-eof', true, 0);
           return;
@@ -875,7 +886,7 @@ class MseDirectSession {
         if (index === 0 && !this.initSegment) {
           this.initSegment = extractInitSegment(bytes);
         }
-        await this.appendBytes(bytes);
+        await this.appendBytes(bytes, generation);
         if (generation !== this.generation) return;
         this.nextIndex = index + 1;
       }
@@ -921,7 +932,7 @@ class MseDirectSession {
         }
         if (this.disposed || generation !== this.generation) return;
         try { sb.timestampOffset = target; } catch { void 0; }
-        if (this.initSegment) await this.appendBytes(this.initSegment);
+        if (this.initSegment) await this.appendBytes(this.initSegment, generation);
         if (this.disposed || generation !== this.generation) return;
         void this.pump(generation);
         // MP4 progresif tidak selalu bisa resync dari tengah file;
@@ -951,6 +962,8 @@ class MseDirectSession {
     if (this.video) this.video.removeEventListener('seeking', this.handleSeeking);
     this.video = null;
     this.onFail = null;
+    this.sourceBuffer = null;
+    this.mediaSource = null;
     try { URL.revokeObjectURL(this.url); } catch { void 0; }
     mseSessionCount = Math.max(0, mseSessionCount - 1);
     if (registry.size === 0 && mseSessionCount === 0 && activeClient) {

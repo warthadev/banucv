@@ -6,6 +6,22 @@ const LEGACY_STORAGE_KEY = 'tg-direct-v1';
 const CHUNK_SIZE = 512 * 1024;
 const WINDOW_SIZE = 4 * 1024 * 1024;
 const MAX_CACHED_CHUNKS = 160;
+const PREPARE_BUDGET_MS = 12000;
+const CONNECT_TIMEOUT_MS = 8000;
+const SW_TIMEOUT_MS = 4000;
+const FETCH_MESSAGE_TIMEOUT_MS = 8000;
+
+const withTimeout = <T,>(promise: Promise<T>, ms: number, label: string): Promise<T> =>
+  new Promise<T>((resolve, reject) => {
+    const timer = window.setTimeout(
+      () => reject(new Error(`Timeout ${label} setelah ${Math.round(ms / 1000)} detik`)),
+      ms,
+    );
+    promise.then(
+      (value) => { window.clearTimeout(timer); resolve(value); },
+      (err) => { window.clearTimeout(timer); reject(err); },
+    );
+  });
 
 try {
   localStorage.removeItem(LEGACY_STORAGE_KEY);
@@ -76,6 +92,7 @@ let clientPromise: Promise<TgClient> | null = null;
 let clientSession = '';
 let activeClient: TgClient | null = null;
 let dialogsPromise: Promise<Map<string, unknown>> | null = null;
+let clientGeneration = 0;
 let swListenerInstalled = false;
 const registry = new Map<string, FileEntry>();
 
@@ -122,7 +139,7 @@ const fetchApiId = async (): Promise<number> => {
     void 0;
   }
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 15000);
+  const timer = window.setTimeout(() => controller.abort(), 6000);
   let res: Response;
   try {
     res = await fetch(`${getActiveBase()}/telegram/api_id`, { signal: controller.signal });
@@ -143,7 +160,7 @@ const fetchApiId = async (): Promise<number> => {
 
 const releaseBackendSession = async (session: string): Promise<void> => {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 6000);
+  const timer = window.setTimeout(() => controller.abort(), 3000);
   try {
     await fetch(`${getActiveBase()}/telegram/release_session`, {
       method: 'POST',
@@ -172,11 +189,12 @@ const getClient = (session: string): Promise<TgClient> => {
   if (activeClient && clientSession === session) return Promise.resolve(activeClient);
   if (clientPromise && clientSession === session) return clientPromise;
   clientSession = session;
+  const generation = ++clientGeneration;
   clientPromise = (async () => {
     if (activeClient) await disconnectActiveClient(false);
     const apiId = await fetchApiId();
     await releaseBackendSession(session);
-    const gram = await loadGram();
+    const gram = await withTimeout(loadGram(), CONNECT_TIMEOUT_MS, 'memuat GramJS');
     const client = new gram.TelegramClient(
       new gram.sessions.StringSession(session),
       apiId,
@@ -184,12 +202,22 @@ const getClient = (session: string): Promise<TgClient> => {
       { connectionRetries: 2, useWSS: true },
     );
     try {
-      await client.connect();
-      const authorized = await client.checkAuthorization();
-      if (!authorized) throw new Error('Sesi Telegram tidak aktif');
+      await withTimeout(
+        (async () => {
+          await client.connect();
+          const authorized = await client.checkAuthorization();
+          if (!authorized) throw new Error('Sesi Telegram tidak aktif');
+        })(),
+        CONNECT_TIMEOUT_MS,
+        'koneksi Telegram langsung',
+      );
     } catch (err) {
-      await client.disconnect().catch(() => void 0);
+      void client.disconnect().catch(() => void 0);
       throw err;
+    }
+    if (generation !== clientGeneration) {
+      void client.disconnect().catch(() => void 0);
+      throw new Error('Klien Telegram langsung dibatalkan');
     }
     activeClient = client;
     return client;
@@ -371,8 +399,14 @@ const installSwListener = () => {
 
 const ensureServiceWorker = async (): Promise<boolean> => {
   if (!('serviceWorker' in navigator)) return false;
-  await navigator.serviceWorker.register('/tg-stream-sw.js', { scope: '/' });
-  await navigator.serviceWorker.ready;
+  await withTimeout(
+    (async () => {
+      await navigator.serviceWorker.register('/tg-stream-sw.js', { scope: '/' });
+      await navigator.serviceWorker.ready;
+    })(),
+    SW_TIMEOUT_MS,
+    'service worker stream',
+  );
   if (navigator.serviceWorker.controller) return true;
   return new Promise<boolean>((resolve) => {
     const timer = window.setTimeout(() => resolve(!!navigator.serviceWorker.controller), 3000);
@@ -383,7 +417,7 @@ const ensureServiceWorker = async (): Promise<boolean> => {
   });
 };
 
-export const prepareDirectStream = async (
+const prepareDirectStreamInner = async (
   ref: TelegramStreamRef,
   sizeHint: number,
   mimeHint: string,
@@ -393,7 +427,11 @@ export const prepareDirectStream = async (
   installSwListener();
   if (!ref.session) throw new Error('Sesi Telegram tidak ada di URL stream');
   const client = await getClient(ref.session);
-  const message = await fetchMessage(client, ref.chatId, ref.messageId);
+  const message = await withTimeout(
+    fetchMessage(client, ref.chatId, ref.messageId),
+    FETCH_MESSAGE_TIMEOUT_MS,
+    'mengambil file Telegram',
+  );
   const doc = message.media?.document;
   const size = documentSize(doc) || sizeHint;
   if (!size) throw new Error('Ukuran file Telegram tidak diketahui');
@@ -415,5 +453,28 @@ export const releaseDirectStream = (url: string) => {
   if (match) registry.delete(match[1]);
   if (registry.size === 0 && activeClient) {
     void disconnectActiveClient();
+  }
+};
+
+export const prepareDirectStream = async (
+  ref: TelegramStreamRef,
+  sizeHint: number,
+  mimeHint: string,
+): Promise<string> => {
+  try {
+    return await withTimeout(
+      prepareDirectStreamInner(ref, sizeHint, mimeHint),
+      PREPARE_BUDGET_MS,
+      'menyiapkan stream langsung',
+    );
+  } catch (err) {
+    // Jangan biarkan klien yang macet meracuni percobaan berikutnya:
+    // batalkan generasi klien, bersihkan promise, putuskan koneksi.
+    clientGeneration += 1;
+    clientPromise = null;
+    clientSession = '';
+    dialogsPromise = null;
+    void disconnectActiveClient();
+    throw err;
   }
 };

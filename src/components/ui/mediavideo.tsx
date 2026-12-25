@@ -11,6 +11,7 @@ import {
   parseTelegramStreamUrl,
   prepareDirectStream,
   releaseDirectStream,
+  directErrorMessage,
 } from '@lib/telegramdirect';
 
 const HF_SIGNED_URL_REFRESH_MS = 5 * 60 * 1000;
@@ -322,8 +323,11 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         }
         setDirectUrl(url);
       })
-      .catch(() => {
+      .catch((err: unknown) => {
         if (cancelled) return;
+        console.warn('[MediaVideo] direct stream gagal, fallback ke stream server', {
+          reason: directErrorMessage(err),
+        });
         directFailedRef.current = true;
         setDirectUrl('');
         setMediaSrc(item.url);

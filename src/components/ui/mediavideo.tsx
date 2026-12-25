@@ -66,7 +66,36 @@ interface MediaVideoProps {
   token?: string;
 }
 
-type MediaErrorKind = 'codec' | 'network' | 'unknown';
+type MediaErrorKind = 'codec' | 'network' | 'server' | 'notfound' | 'unknown';
+
+interface MediaErrorDetail {
+  kind: MediaErrorKind;
+  status: number | null;
+  mediaErrorCode: number | null;
+}
+
+const ERROR_NOTICE: Record<MediaErrorKind, { title: string; body: string }> = {
+  codec: {
+    title: "Video can't be displayed",
+    body: "This file's video codec (e.g. HEVC/H.265, or another unsupported codec) isn't supported by your browser. Download it or watch it in another app.",
+  },
+  notfound: {
+    title: 'Video not found on the server',
+    body: 'The server could not find this file or its message, so no video was sent to your browser. This is not a codec problem. Try refreshing the file list.',
+  },
+  server: {
+    title: 'Server failed to send this video',
+    body: 'The streaming server returned an error before sending the video. This is not a codec problem. Try again in a moment.',
+  },
+  network: {
+    title: 'Connection problem',
+    body: 'The video stream could not be reached over the network. This is not a codec problem. Check your connection and try again.',
+  },
+  unknown: {
+    title: "Video can't be played",
+    body: 'Playback failed for an unknown reason. The browser console log has the technical detail.',
+  },
+};
 
 const MIME_BY_EXT: Record<string, string> = {
   mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm',
@@ -86,6 +115,30 @@ const classifyVideoError = (videoEl: HTMLVideoElement | null): MediaErrorKind =>
   if (code === 3 || code === 4) return 'codec';
   if (code === 2) return 'network';
   return 'unknown';
+};
+
+// Cek status stream sebenarnya tanpa mengunduh file: HEAD dulu, kalau server
+// tidak mendukung HEAD pakai Range 1 byte lalu batalkan body-nya.
+const probeStreamStatus = async (url: string): Promise<number | null> => {
+  if (!url || !url.startsWith('http')) return null;
+  try {
+    const head = await fetch(url, { method: 'HEAD' });
+    if (head.status !== 405 && head.status !== 501) return head.status;
+  } catch {
+    return null;
+  }
+  try {
+    const controller = new AbortController();
+    const res = await fetch(url, {
+      headers: { Range: 'bytes=0-0' },
+      signal: controller.signal,
+    });
+    const status = res.status;
+    controller.abort();
+    return status;
+  } catch {
+    return null;
+  }
 };
 
 const isHfUrl = (url: string): boolean => {
@@ -163,6 +216,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   const [codecIssue, setCodecIssue] = useState(false);
   const [videoErrorKind, setVideoErrorKind] = useState<MediaErrorKind | null>(null);
+  const [errorDetail, setErrorDetail] = useState<MediaErrorDetail | null>(null);
 
   const [extOpen, setExtOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -177,6 +231,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     queueMicrotask(() => {
       setCodecIssue(false);
       setVideoErrorKind(null);
+      setErrorDetail(null);
       setExtOpen(false);
       if (saved?.playing) setIsPlaying(true);
       if (saved && saved.time > 0.5) setCurrentTime(saved.time);
@@ -456,6 +511,14 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
           setIsPlaying(false);
           setIsLoading(false);
           setVideoErrorKind('codec');
+          setErrorDetail({ kind: 'codec', status: null, mediaErrorCode: videoRef.current.error?.code ?? null });
+          console.error('[MediaVideo] playback error', {
+            source: isHfSource ? 'huggingface' : isTelegramSource ? 'telegram' : 'other',
+            kind: 'codec',
+            reason: 'metadata-loaded-zero-video-size',
+            mediaErrorCode: videoRef.current.error?.code ?? null,
+            streamStatus: null,
+          });
         }
       }
       if (isFinite(element.duration)) {
@@ -478,7 +541,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         });
       }
     }
-  }, [isVideo, showControlsTemporarily]);
+  }, [isVideo, showControlsTemporarily, isHfSource, isTelegramSource]);
 
   const handleDurationChange = useCallback(() => {
     const element = videoRef.current;
@@ -584,10 +647,35 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         setIsPlaying(false);
         setIsLoading(false);
         setVideoErrorKind('codec');
+        setErrorDetail({ kind: 'codec', status: null, mediaErrorCode: v.error?.code ?? null });
+        console.error('[MediaVideo] playback error', {
+          source: isHfSource ? 'huggingface' : isTelegramSource ? 'telegram' : 'other',
+          kind: 'codec',
+          reason: 'zero-decoded-frames',
+          mediaErrorCode: v.error?.code ?? null,
+          streamStatus: null,
+        });
       }
     }, 2500);
     return () => clearTimeout(timer);
-  }, [isVideo, isPlaying, codecIssue, mediaSrc]);
+  }, [isVideo, isPlaying, codecIssue, mediaSrc, isHfSource, isTelegramSource]);
+
+  const handleRetry = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    retriedRef.current = false;
+    setCodecIssue(false);
+    setVideoErrorKind(null);
+    setErrorDetail(null);
+    setError(null);
+    setIsLoading(true);
+    playingIntentRef.current = true;
+    if (isTelegramSource) {
+      setMediaSrc('');
+      window.setTimeout(() => setMediaSrc(item.url), 50);
+    } else {
+      setSrcTick(t => t + 1);
+    }
+  }, [isTelegramSource, item.url]);
 
   const openExternalMenu = useCallback((e?: React.MouseEvent) => {
     e?.stopPropagation();
@@ -617,6 +705,10 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
   const handleError = useCallback(() => {
     const videoEl = videoRef.current;
     if (directUrl && !directFailedRef.current) {
+      console.warn('[MediaVideo] direct stream gagal, fallback ke stream server', {
+        source: 'telegram',
+        mediaErrorCode: videoEl?.error?.code ?? null,
+      });
       directFailedRef.current = true;
       resumeTimeRef.current = savedTimeRef.current;
       playingIntentRef.current = true;
@@ -624,51 +716,62 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       setDirectUrl('');
       setCodecIssue(false);
       setVideoErrorKind(null);
+      setErrorDetail(null);
       setError(null);
       setMediaSrc(item.url);
       setIsLoading(true);
       return;
     }
 
-    if (isVideo) {
-      let kind: MediaErrorKind = 'unknown';
+    if (!isVideo) {
+      setError(`Failed to load ${item.type}`);
+      onError?.(new Error(`Failed to load ${item.type}`));
+      setIsLoading(false);
+      return;
+    }
 
-      if (videoEl) {
-        kind = classifyVideoError(videoEl);
-      }
+    const mediaErrorCode = videoEl?.error?.code ?? null;
+    const source = isHfSource ? 'huggingface' : isTelegramSource ? 'telegram' : 'other';
+    const probeUrl = mediaSrc && mediaSrc.startsWith('http') ? mediaSrc : item.url;
 
-      if (
-        kind === 'unknown' &&
-        isVideo &&
-        videoEl &&
-        isFinite(videoEl.duration) &&
-        videoEl.duration > 0 &&
-        videoEl.videoWidth === 0
+    void (async () => {
+      const status = await probeStreamStatus(probeUrl);
+      let kind: MediaErrorKind;
+      if (status === 404 || status === 410) {
+        kind = 'notfound';
+      } else if (status !== null && status >= 500) {
+        kind = 'server';
+      } else if (status === 401 || status === 403) {
+        kind = 'server';
+      } else if (status === null) {
+        kind = mediaErrorCode === 2 ? 'network' : classifyVideoError(videoEl);
+        if (kind === 'unknown') kind = 'network';
+      } else if (mediaErrorCode === 3 || mediaErrorCode === 4) {
+        kind = 'codec';
+      } else if (
+        videoEl && isFinite(videoEl.duration) && videoEl.duration > 0 && videoEl.videoWidth === 0
       ) {
         kind = 'codec';
+      } else if (mediaErrorCode === 2) {
+        kind = 'network';
+      } else {
+        kind = 'unknown';
       }
 
-      if (kind === 'unknown') {
-        kind = 'codec';
-      }
-
-      setVideoErrorKind(kind);
+      console.error('[MediaVideo] playback error', {
+        source,
+        kind,
+        mediaErrorCode,
+        streamStatus: status,
+      });
 
       const looksExpired =
         isHfSource &&
         signedAtRef.current > 0 &&
         Date.now() - signedAtRef.current > HF_SIGNED_URL_MAX_AGE_MS;
-
-      if (kind === 'codec' && !looksExpired) {
-        videoEl?.pause();
-        setCodecIssue(true);
-        setError(null);
-        setIsPlaying(false);
-        setIsLoading(false);
-        return;
-      }
-
-      const canRetrySigned = (token || isHfSource) && !retriedRef.current && mediaSrc.startsWith('http');
+      const canRetrySigned =
+        (token || isHfSource) && !retriedRef.current && mediaSrc.startsWith('http') &&
+        (looksExpired || status === 401 || status === 403);
       if (canRetrySigned) {
         retriedRef.current = true;
         resumeTimeRef.current = savedTimeRef.current;
@@ -676,12 +779,17 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         setSrcTick(t => t + 1);
         return;
       }
-    }
 
-    setError(`Failed to load ${item.type}`);
-    onError?.(new Error(`Failed to load ${item.type}`));
-    setIsLoading(false);
-  }, [item.type, item.url, onError, token, isVideo, mediaSrc, isHfSource, directUrl]);
+      videoEl?.pause();
+      setVideoErrorKind(kind);
+      setErrorDetail({ kind, status, mediaErrorCode });
+      setCodecIssue(true);
+      setError(null);
+      setIsPlaying(false);
+      setIsLoading(false);
+      onError?.(new Error(`Video playback failed: ${kind}${status ? ` (HTTP ${status})` : ''}`));
+    })();
+  }, [item.type, item.url, onError, token, isVideo, mediaSrc, isHfSource, isTelegramSource, directUrl]);
 
   const handleVideoEnded = useCallback(() => {
     playbackMemory.delete(itemUrlRef.current);
@@ -782,15 +890,21 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
           <div className="mediavideo-codec-notice" onClick={(e) => e.stopPropagation()}>
             <div className="mediavideo-codec-inner">
               <AlertTriangle size={32} />
-              <strong>Video can't be displayed</strong>
+              <strong>{ERROR_NOTICE[errorDetail?.kind ?? videoErrorKind ?? 'unknown'].title}</strong>
               <p>
-                This file's video codec (e.g. HEVC/H.265 in MKV, or other unsupported codecs) isn't supported by your browser. Download it or watch it in another app.
+                {ERROR_NOTICE[errorDetail?.kind ?? videoErrorKind ?? 'unknown'].body}
+                {errorDetail?.status ? ` (HTTP ${errorDetail.status})` : ''}
               </p>
               <div className="mediavideo-codec-actions">
-                {showDownload && (
+                {(errorDetail?.kind === 'server' || errorDetail?.kind === 'network' || errorDetail?.kind === 'notfound') && (
+                  <button onClick={handleRetry}><Play size={16} /> Try again</button>
+                )}
+                {showDownload && (errorDetail?.kind === 'codec' || errorDetail?.kind === 'unknown' || !errorDetail) && (
                   <button onClick={handleDownloadBtn} disabled={downloading} style={{ opacity: downloading ? 0.5 : 1 }}>{downloading ? <div className="mediavideo-download-spinner" /> : <Download size={16} />} {downloading ? 'Downloading...' : 'Download'}</button>
                 )}
-                <button onClick={openExternalMenu}><ExternalLink size={16} /> Watch in another app</button>
+                {(errorDetail?.kind === 'codec' || errorDetail?.kind === 'unknown' || !errorDetail) && (
+                  <button onClick={openExternalMenu}><ExternalLink size={16} /> Watch in another app</button>
+                )}
               </div>
             </div>
           </div>

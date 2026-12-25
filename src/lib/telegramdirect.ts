@@ -6,10 +6,10 @@ const LEGACY_STORAGE_KEY = 'tg-direct-v1';
 const CHUNK_SIZE = 512 * 1024;
 const WINDOW_SIZE = 4 * 1024 * 1024;
 const MAX_CACHED_CHUNKS = 160;
-const PREPARE_BUDGET_MS = 12000;
-const CONNECT_TIMEOUT_MS = 8000;
+const PREPARE_BUDGET_MS = 20000;
+const CONNECT_TIMEOUT_MS = 10000;
 const SW_TIMEOUT_MS = 4000;
-const FETCH_MESSAGE_TIMEOUT_MS = 8000;
+const FETCH_MESSAGE_TIMEOUT_MS = 10000;
 
 const withTimeout = <T,>(promise: Promise<T>, ms: number, label: string): Promise<T> =>
   new Promise<T>((resolve, reject) => {
@@ -22,6 +22,27 @@ const withTimeout = <T,>(promise: Promise<T>, ms: number, label: string): Promis
       (err) => { window.clearTimeout(timer); reject(err); },
     );
   });
+
+const stepLog = (step: string, startedAt: number, error?: unknown) => {
+  const elapsedMs = Math.round(performance.now() - startedAt);
+  if (error) {
+    console.warn('[TelegramDirect] step', { step, elapsedMs, ok: false, reason: (error as {errorMessage?:string;message?:string})?.errorMessage || (error as {message?:string})?.message || 'gagal' });
+  } else {
+    console.info('[TelegramDirect] step', { step, elapsedMs, ok: true });
+  }
+};
+
+const runStep = async <T,>(step: string, fn: () => Promise<T>): Promise<T> => {
+  const startedAt = performance.now();
+  try {
+    const value = await fn();
+    stepLog(step, startedAt);
+    return value;
+  } catch (err) {
+    stepLog(step, startedAt, err);
+    throw err;
+  }
+};
 
 try {
   localStorage.removeItem(LEGACY_STORAGE_KEY);
@@ -48,6 +69,7 @@ interface TgClient {
   connect: () => Promise<void>;
   disconnect: () => Promise<void>;
   checkAuthorization: () => Promise<boolean>;
+  getMe: () => Promise<unknown>;
   getDialogs: (params: { limit: number }) => Promise<TgDialog[]>;
   getEntity: (entity: unknown) => Promise<unknown>;
   getMessages: (entity: unknown, params: { ids: number }) => Promise<Array<TgMessage | undefined>>;
@@ -67,7 +89,12 @@ interface TgModule {
     apiHash: string,
     options: Record<string, unknown>,
   ) => TgClient;
-  sessions: { StringSession: new (session?: string) => unknown };
+  sessions: { StringSession: new (session?: string) => {
+    dcId: number;
+    serverAddress?: string;
+    port?: number;
+    setDC: (dcId: number, serverAddress: string, port: number) => void;
+  } };
   utils: { parseID: (id: string) => unknown };
 }
 
@@ -162,11 +189,15 @@ const releaseBackendSession = async (session: string): Promise<void> => {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 3000);
   try {
-    await fetch(`${getActiveBase()}/telegram/release_session`, {
+    const res = await fetch(`${getActiveBase()}/telegram/release_session`, {
       method: 'POST',
       headers: { 'X-Telegram-Session': session },
       signal: controller.signal,
     });
+    console.info('[TelegramDirect] step', { step: 'release-backend-session', ok: res.ok, status: res.status });
+    // Beri jeda singkat supaya koneksi backend benar-benar tertutup
+    // sebelum auth key yang sama dipakai dari browser.
+    await new Promise((resolve) => window.setTimeout(resolve, 300));
   } catch {
     void 0;
   } finally {
@@ -192,25 +223,53 @@ const getClient = (session: string): Promise<TgClient> => {
   const generation = ++clientGeneration;
   clientPromise = (async () => {
     if (activeClient) await disconnectActiveClient(false);
-    const apiId = await fetchApiId();
-    await releaseBackendSession(session);
-    const gram = await withTimeout(loadGram(), CONNECT_TIMEOUT_MS, 'memuat GramJS');
+    const apiId = await runStep('fetch-api-id', () => fetchApiId());
+    await runStep('release-backend-session', () => releaseBackendSession(session));
+    const gram = await runStep('load-gramjs', () => withTimeout(loadGram(), CONNECT_TIMEOUT_MS, 'memuat GramJS'));
+    const stringSession = new gram.sessions.StringSession(session);
+    // Sesi Telethon menyimpan alamat DC sebagai IP mentah. Di browser,
+    // GramJS membuka wss://<alamat>:443/apiws sehingga IP mentah gagal
+    // validasi TLS dan koneksi menggantung. Petakan DC ke hostname web
+    // resmi Telegram (sama seperti GramJS getDC untuk browser).
+    const dcHosts: Record<number, string> = {
+      1: 'pluto.web.telegram.org',
+      2: 'venus.web.telegram.org',
+      3: 'aurora.web.telegram.org',
+      4: 'vesta.web.telegram.org',
+      5: 'flora.web.telegram.org',
+    };
+    const dcHost = dcHosts[stringSession.dcId];
+    console.info('[TelegramDirect] step', {
+      step: 'session-dc',
+      dcId: stringSession.dcId,
+      addressKind: stringSession.serverAddress && /^[\d.]+$/.test(stringSession.serverAddress) ? 'ip' : 'host',
+      remapped: !!dcHost,
+    });
+    if (dcHost) stringSession.setDC(stringSession.dcId, dcHost, 443);
     const client = new gram.TelegramClient(
-      new gram.sessions.StringSession(session),
+      stringSession,
       apiId,
       'direct',
-      { connectionRetries: 2, useWSS: true },
+      {
+        connectionRetries: 1,
+        autoReconnect: false,
+        retryDelay: 500,
+        requestRetries: 2,
+        floodSleepThreshold: 0,
+        timeout: 5,
+        useWSS: true,
+        deviceModel: 'Web Browser',
+        systemVersion: 'Web',
+        appVersion: '1.0',
+        langCode: 'id',
+        systemLangCode: 'id',
+      },
     );
     try {
-      await withTimeout(
-        (async () => {
-          await client.connect();
-          const authorized = await client.checkAuthorization();
-          if (!authorized) throw new Error('Sesi Telegram tidak aktif');
-        })(),
-        CONNECT_TIMEOUT_MS,
-        'koneksi Telegram langsung',
-      );
+      await runStep('connect', () => withTimeout(client.connect(), CONNECT_TIMEOUT_MS, 'koneksi Telegram langsung'));
+      // getMe melempar error asli (mis. AUTH_KEY_DUPLICATED), sedangkan
+      // checkAuthorization menelan semua error jadi false.
+      await runStep('get-me', () => withTimeout(client.getMe(), CONNECT_TIMEOUT_MS, 'cek sesi Telegram'));
     } catch (err) {
       void client.disconnect().catch(() => void 0);
       throw err;
@@ -422,16 +481,16 @@ const prepareDirectStreamInner = async (
   sizeHint: number,
   mimeHint: string,
 ): Promise<string> => {
-  const swReady = await ensureServiceWorker();
+  const swReady = await runStep('service-worker', () => ensureServiceWorker());
   if (!swReady) throw new Error('Service worker belum aktif');
   installSwListener();
   if (!ref.session) throw new Error('Sesi Telegram tidak ada di URL stream');
   const client = await getClient(ref.session);
-  const message = await withTimeout(
+  const message = await runStep('fetch-message', () => withTimeout(
     fetchMessage(client, ref.chatId, ref.messageId),
     FETCH_MESSAGE_TIMEOUT_MS,
     'mengambil file Telegram',
-  );
+  ));
   const doc = message.media?.document;
   const size = documentSize(doc) || sizeHint;
   if (!size) throw new Error('Ukuran file Telegram tidak diketahui');

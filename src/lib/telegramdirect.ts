@@ -23,12 +23,32 @@ const withTimeout = <T,>(promise: Promise<T>, ms: number, label: string): Promis
     );
   });
 
+// Beacon diagnostik kecil ke backend supaya langkah direct yang gagal
+// terbaca di log Render (browser perangkat tidak punya console).
+// Hanya step/ok/elapsed/reason singkat; tidak ada session/token/api/chat.
+const beacon = (step: string, ok: boolean, elapsedMs: number, reason = '') => {
+  try {
+    const clean = reason.replace(/[A-Za-z0-9+/=_-]{24,}/g, '[redacted]').slice(0, 160);
+    void fetch(`${getActiveBase()}/telegram/direct_log`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ step, ok, elapsed_ms: elapsedMs, reason: clean }),
+      keepalive: true,
+    }).catch(() => void 0);
+  } catch {
+    void 0;
+  }
+};
+
 const stepLog = (step: string, startedAt: number, error?: unknown) => {
   const elapsedMs = Math.round(performance.now() - startedAt);
   if (error) {
-    console.warn('[TelegramDirect] step', { step, elapsedMs, ok: false, reason: (error as {errorMessage?:string;message?:string})?.errorMessage || (error as {message?:string})?.message || 'gagal' });
+    const reason = (error as {errorMessage?:string;message?:string})?.errorMessage || (error as {message?:string})?.message || 'gagal';
+    console.warn('[TelegramDirect] step', { step, elapsedMs, ok: false, reason });
+    beacon(step, false, elapsedMs, reason);
   } else {
     console.info('[TelegramDirect] step', { step, elapsedMs, ok: true });
+    beacon(step, true, elapsedMs);
   }
 };
 
@@ -460,7 +480,9 @@ const ensureServiceWorker = async (): Promise<boolean> => {
   if (!('serviceWorker' in navigator)) return false;
   await withTimeout(
     (async () => {
-      await navigator.serviceWorker.register('/tg-stream-sw.js', { scope: '/' });
+      const registration = await navigator.serviceWorker.register('/tg-stream-sw.js?v=2', { scope: '/' });
+      await registration.update().catch(() => void 0);
+      if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
       await navigator.serviceWorker.ready;
     })(),
     SW_TIMEOUT_MS,
@@ -520,13 +542,18 @@ export const prepareDirectStream = async (
   sizeHint: number,
   mimeHint: string,
 ): Promise<string> => {
+  const startedAt = performance.now();
+  beacon('prepare-start', true, 0);
   try {
-    return await withTimeout(
+    const url = await withTimeout(
       prepareDirectStreamInner(ref, sizeHint, mimeHint),
       PREPARE_BUDGET_MS,
       'menyiapkan stream langsung',
     );
+    beacon('prepare-ok', true, Math.round(performance.now() - startedAt));
+    return url;
   } catch (err) {
+    beacon('prepare-fail', false, Math.round(performance.now() - startedAt), directErrorMessage(err));
     // Jangan biarkan klien yang macet meracuni percobaan berikutnya:
     // batalkan generasi klien, bersihkan promise, putuskan koneksi.
     clientGeneration += 1;

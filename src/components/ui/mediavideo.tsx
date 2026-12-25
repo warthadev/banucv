@@ -256,6 +256,10 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     playingIntentRef.current = !!saved?.playing;
     autoRefreshInFlightRef.current = false;
     queueMicrotask(() => {
+      // Jangan pakai src file sebelumnya: direct harus dicoba dulu,
+      // fallback Render hanya setelah direct gagal/timeout.
+      setMediaSrc('');
+      setDirectUrl('');
       setCodecIssue(false);
       setVideoErrorKind(null);
       setErrorDetail(null);
@@ -874,7 +878,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
 
   const sanitizedName = sanitizeText(item.name);
   const sanitizedCaption = sanitizeText(item.caption);
-  const videoUrl = directUrl || mediaSrc;
+  const videoUrl = directUrl || (isTelegramSource && mediaSrc !== item.url ? '' : mediaSrc);
 
   return (
     <div ref={containerRef} className={`mediavideo-container ${className} ${isFullscreen ? 'is-fullscreen' : ''}`}>

@@ -1,6 +1,10 @@
 // public/tg-stream-sw.js
+const SW_VERSION = 'tg-stream-v2';
 self.addEventListener('install', () => {
   self.skipWaiting();
+});
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {

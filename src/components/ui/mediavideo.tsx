@@ -149,7 +149,6 @@ const resolveErrorKind = (
   if (status !== null && (status >= 500 || status === 401 || status === 403)) return 'server';
   const delivered = bytesDelivered || status === 200 || status === 206;
   if ((mediaErrorCode === 3 || mediaErrorCode === 4) && delivered) return 'codec';
-  if (mediaErrorCode === 3) return 'codec';
   if (status === null) return 'network';
   if (mediaErrorCode === 2) return 'network';
   return delivered ? 'codec' : 'unknown';
@@ -241,6 +240,10 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
   const [codecIssue, setCodecIssue] = useState(false);
   const [videoErrorKind, setVideoErrorKind] = useState<MediaErrorKind | null>(null);
   const [errorDetail, setErrorDetail] = useState<MediaErrorDetail | null>(null);
+  // Kind non-codec yang sudah menetap (notfound/server/network) tidak boleh
+  // ditimpa jalur dugaan codec yang selesai belakangan, supaya catatan codec
+  // tidak muncul di bawah notice penyebab asli.
+  const settledKindRef = useRef<MediaErrorKind | null>(null);
 
   const [extOpen, setExtOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -256,6 +259,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       setCodecIssue(false);
       setVideoErrorKind(null);
       setErrorDetail(null);
+      settledKindRef.current = null;
       setExtOpen(false);
       if (saved?.playing) setIsPlaying(true);
       if (saved && saved.time > 0.5) setCurrentTime(saved.time);
@@ -394,6 +398,8 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       const status = await probeStreamStatus(probeUrl);
       if (itemUrlRef.current !== forItemUrl) return;
       const kind = resolveErrorKind(status, mediaErrorCode ?? 3, hasDeliveredBytes(videoEl));
+      if (settledKindRef.current && settledKindRef.current !== 'codec' && kind === 'codec') return;
+      if (kind !== 'codec') settledKindRef.current = kind;
       console.error('[MediaVideo] playback error', {
         source: isHfSource ? 'huggingface' : isTelegramSource ? 'telegram' : 'other',
         kind,
@@ -698,6 +704,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     setCodecIssue(false);
     setVideoErrorKind(null);
     setErrorDetail(null);
+      settledKindRef.current = null;
     setError(null);
     setIsLoading(true);
     playingIntentRef.current = true;
@@ -749,6 +756,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       setCodecIssue(false);
       setVideoErrorKind(null);
       setErrorDetail(null);
+      settledKindRef.current = null;
       setError(null);
       setMediaSrc(item.url);
       setIsLoading(true);
@@ -771,6 +779,8 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       const status = await probeStreamStatus(probeUrl);
       if (itemUrlRef.current !== forItemUrl) return;
       const kind = resolveErrorKind(status, mediaErrorCode, hasDeliveredBytes(videoEl));
+      if (settledKindRef.current && settledKindRef.current !== 'codec' && kind === 'codec') return;
+      if (kind !== 'codec') settledKindRef.current = kind;
 
       console.error('[MediaVideo] playback error', {
         source,

@@ -111,13 +111,6 @@ const guessMime = (name: string | undefined, current: string): string => {
   return MIME_BY_EXT[ext] || 'video/mp4';
 };
 
-const classifyVideoError = (videoEl: HTMLVideoElement | null): MediaErrorKind => {
-  const code = videoEl?.error?.code;
-  if (code === 3 || code === 4) return 'codec';
-  if (code === 2) return 'network';
-  return 'unknown';
-};
-
 // Cek status stream sebenarnya tanpa mengunduh file: HEAD dulu, kalau server
 // tidak mendukung HEAD pakai Range 1 byte lalu batalkan body-nya.
 const probeStreamStatus = async (url: string): Promise<number | null> => {
@@ -126,7 +119,8 @@ const probeStreamStatus = async (url: string): Promise<number | null> => {
     const head = await fetch(url, { method: 'HEAD' });
     if (head.status !== 405 && head.status !== 501) return head.status;
   } catch {
-    return null;
+    // HEAD bisa gagal (CORS/jaringan) padahal stream-nya menjawab;
+    // lanjut coba Range di bawah, jangan langsung menyerah.
   }
   try {
     const controller = new AbortController();
@@ -139,6 +133,35 @@ const probeStreamStatus = async (url: string): Promise<number | null> => {
     return status;
   } catch {
     return null;
+  }
+};
+
+// Penyebab asli dari status probe + bukti byte terkirim. 404/410 selalu
+// notfound, tidak pernah codec. Codec hanya kalau byte benar-benar sampai
+// (probe 200/206, metadata/buffer ada, atau error decode code 3) lalu gagal
+// didecode; probe gagal total tanpa byte = network, bukan codec.
+const resolveErrorKind = (
+  status: number | null,
+  mediaErrorCode: number | null,
+  bytesDelivered: boolean,
+): MediaErrorKind => {
+  if (status === 404 || status === 410) return 'notfound';
+  if (status !== null && (status >= 500 || status === 401 || status === 403)) return 'server';
+  const delivered = bytesDelivered || status === 200 || status === 206;
+  if ((mediaErrorCode === 3 || mediaErrorCode === 4) && delivered) return 'codec';
+  if (mediaErrorCode === 3) return 'codec';
+  if (status === null) return 'network';
+  if (mediaErrorCode === 2) return 'network';
+  return delivered ? 'codec' : 'unknown';
+};
+
+const hasDeliveredBytes = (videoEl: HTMLVideoElement | null): boolean => {
+  if (!videoEl) return false;
+  if (videoEl.readyState >= 1 || videoEl.currentTime > 0) return true;
+  try {
+    return videoEl.buffered.length > 0 && videoEl.buffered.end(0) > 0;
+  } catch {
+    return false;
   }
 };
 
@@ -359,6 +382,33 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     itemUrlRef.current = item.url;
   }, [item.url]);
 
+  // Jalur dugaan codec (metadata tanpa ukuran video / nol frame terdecode)
+  // tetap probe stream dulu: kalau server menjawab 404/410, penyebabnya
+  // notfound, bukan codec, walau metadata sempat termuat.
+  const reportDecodeFailure = useCallback((reason: string) => {
+    const videoEl = videoRef.current;
+    const mediaErrorCode = videoEl?.error?.code ?? null;
+    const probeUrl = mediaSrc && mediaSrc.startsWith('http') ? mediaSrc : item.url;
+    const forItemUrl = item.url;
+    void (async () => {
+      const status = await probeStreamStatus(probeUrl);
+      if (itemUrlRef.current !== forItemUrl) return;
+      const kind = resolveErrorKind(status, mediaErrorCode ?? 3, hasDeliveredBytes(videoEl));
+      console.error('[MediaVideo] playback error', {
+        source: isHfSource ? 'huggingface' : isTelegramSource ? 'telegram' : 'other',
+        kind,
+        reason,
+        mediaErrorCode,
+        streamStatus: status,
+      });
+      setVideoErrorKind(kind);
+      setErrorDetail({ kind, status, mediaErrorCode });
+      setCodecIssue(true);
+      setIsPlaying(false);
+      setIsLoading(false);
+    })();
+  }, [item.url, mediaSrc, isHfSource, isTelegramSource]);
+
   useEffect(() => {
     const element = videoRef.current;
     return () => {
@@ -511,18 +561,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         setVideoOrientation(videoWidth >= videoHeight ? 'landscape' : 'portrait');
         if (videoWidth === 0 && videoHeight === 0 && isFinite(videoRef.current.duration)) {
           videoRef.current.pause();
-          setCodecIssue(true);
-          setIsPlaying(false);
-          setIsLoading(false);
-          setVideoErrorKind('codec');
-          setErrorDetail({ kind: 'codec', status: null, mediaErrorCode: videoRef.current.error?.code ?? null });
-          console.error('[MediaVideo] playback error', {
-            source: isHfSource ? 'huggingface' : isTelegramSource ? 'telegram' : 'other',
-            kind: 'codec',
-            reason: 'metadata-loaded-zero-video-size',
-            mediaErrorCode: videoRef.current.error?.code ?? null,
-            streamStatus: null,
-          });
+          reportDecodeFailure('metadata-loaded-zero-video-size');
         }
       }
       if (isFinite(element.duration)) {
@@ -545,7 +584,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         });
       }
     }
-  }, [isVideo, showControlsTemporarily, isHfSource, isTelegramSource]);
+  }, [isVideo, showControlsTemporarily, reportDecodeFailure]);
 
   const handleDurationChange = useCallback(() => {
     const element = videoRef.current;
@@ -647,22 +686,11 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       const decoded = quality ? quality.totalVideoFrames : (v as HTMLVideoElement & { webkitDecodedFrameCount?: number }).webkitDecodedFrameCount;
       if (typeof decoded === 'number' && decoded === 0) {
         v.pause();
-        setCodecIssue(true);
-        setIsPlaying(false);
-        setIsLoading(false);
-        setVideoErrorKind('codec');
-        setErrorDetail({ kind: 'codec', status: null, mediaErrorCode: v.error?.code ?? null });
-        console.error('[MediaVideo] playback error', {
-          source: isHfSource ? 'huggingface' : isTelegramSource ? 'telegram' : 'other',
-          kind: 'codec',
-          reason: 'zero-decoded-frames',
-          mediaErrorCode: v.error?.code ?? null,
-          streamStatus: null,
-        });
+        reportDecodeFailure('zero-decoded-frames');
       }
     }, 2500);
     return () => clearTimeout(timer);
-  }, [isVideo, isPlaying, codecIssue, mediaSrc, isHfSource, isTelegramSource]);
+  }, [isVideo, isPlaying, codecIssue, mediaSrc, reportDecodeFailure]);
 
   const handleRetry = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
@@ -738,29 +766,11 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     const source = isHfSource ? 'huggingface' : isTelegramSource ? 'telegram' : 'other';
     const probeUrl = mediaSrc && mediaSrc.startsWith('http') ? mediaSrc : item.url;
 
+    const forItemUrl = item.url;
     void (async () => {
       const status = await probeStreamStatus(probeUrl);
-      let kind: MediaErrorKind;
-      if (status === 404 || status === 410) {
-        kind = 'notfound';
-      } else if (status !== null && status >= 500) {
-        kind = 'server';
-      } else if (status === 401 || status === 403) {
-        kind = 'server';
-      } else if (status === null) {
-        kind = mediaErrorCode === 2 ? 'network' : classifyVideoError(videoEl);
-        if (kind === 'unknown') kind = 'network';
-      } else if (mediaErrorCode === 3 || mediaErrorCode === 4) {
-        kind = 'codec';
-      } else if (
-        videoEl && isFinite(videoEl.duration) && videoEl.duration > 0 && videoEl.videoWidth === 0
-      ) {
-        kind = 'codec';
-      } else if (mediaErrorCode === 2) {
-        kind = 'network';
-      } else {
-        kind = 'unknown';
-      }
+      if (itemUrlRef.current !== forItemUrl) return;
+      const kind = resolveErrorKind(status, mediaErrorCode, hasDeliveredBytes(videoEl));
 
       console.error('[MediaVideo] playback error', {
         source,

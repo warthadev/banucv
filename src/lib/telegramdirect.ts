@@ -498,6 +498,33 @@ const registerStreamSw = (): Promise<ServiceWorkerRegistration> => {
 
 const SW_RELOAD_GUARD_KEY = 'tg-sw-reload-v1';
 
+const STREAM_SW_PATH = '/tg-stream-sw.js';
+
+const scriptPathname = (scriptURL: string | undefined): string => {
+  if (!scriptURL) return '';
+  try { return new URL(scriptURL).pathname; } catch { return ''; }
+};
+
+const isStreamController = (): boolean =>
+  scriptPathname(navigator.serviceWorker.controller?.scriptURL) === STREAM_SW_PATH;
+
+// Repo ini hanya punya satu SW (tg-stream). Registrasi lain adalah sisa
+// deployment lama, mis. /cloudview/sw.js scope /cloudview/ yang menang
+// dari scope '/' (scope terpanjang) dan memblokir intercept /tg-stream/.
+// Unregister semuanya, scope apa pun.
+const cleanupForeignRegistrations = async (): Promise<void> => {
+  const registrations = await navigator.serviceWorker.getRegistrations();
+  await Promise.all(registrations.map(async (reg) => {
+    const script = reg.active?.scriptURL || reg.waiting?.scriptURL || reg.installing?.scriptURL || '';
+    const pathname = scriptPathname(script);
+    if (pathname && pathname !== STREAM_SW_PATH) {
+      const removed = await reg.unregister().catch(() => false);
+      directBeacon('sw-cleanup', removed, 0, `${pathname} scope=${new URL(reg.scope).pathname}`);
+    }
+  }));
+};
+
+
 // Daftarkan SW sedini mungkin (entry aplikasi) supaya halaman sudah
 // terkontrol sebelum video pertama dibuka; registrasi lazy saat play
 // di browser in-app Android sering melewati budget timeout.
@@ -508,30 +535,21 @@ export const registerStreamServiceWorkerEarly = (): void => {
   if (!('serviceWorker' in navigator)) return;
   void (async () => {
     try {
-      // Bersihkan registrasi lama scope '/' dari script lain yang
-      // bisa merebut controller dari SW stream ini.
-      const registrations = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(registrations.map(async (reg) => {
-        const script = reg.active?.scriptURL || reg.waiting?.scriptURL || reg.installing?.scriptURL || '';
-        const pathname = script ? new URL(script).pathname : '';
-        if (reg.scope === `${window.location.origin}/` && pathname && pathname !== '/tg-stream-sw.js') {
-          await reg.unregister().catch(() => void 0);
-        }
-      }));
+      await cleanupForeignRegistrations();
       const registration = await registerStreamSw();
       await waitForActiveWorker(registration);
-      if (navigator.serviceWorker.controller) {
+      if (isStreamController()) {
         try { sessionStorage.removeItem(SW_RELOAD_GUARD_KEY); } catch { void 0; }
         return;
       }
       // Beri kesempatan controllerchange sebentar sebelum reload.
       const granted = await new Promise<boolean>((resolve) => {
         const timer = window.setTimeout(
-          () => resolve(!!navigator.serviceWorker.controller), 3000,
+          () => resolve(isStreamController()), 3000,
         );
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           window.clearTimeout(timer);
-          resolve(true);
+          resolve(isStreamController());
         }, { once: true });
       });
       if (granted) {
@@ -582,6 +600,7 @@ const waitForActiveWorker = async (registration: ServiceWorkerRegistration): Pro
 
 const ensureServiceWorker = async (): Promise<boolean> => {
   if (!('serviceWorker' in navigator)) return false;
+  await cleanupForeignRegistrations().catch(() => void 0);
   const registration = await runStep('sw-register', () => withTimeout(
     registerStreamSw(), SW_REGISTER_TIMEOUT_MS, 'registrasi service worker',
   ));
@@ -589,14 +608,14 @@ const ensureServiceWorker = async (): Promise<boolean> => {
     waitForActiveWorker(registration), SW_READY_TIMEOUT_MS, 'aktivasi service worker',
   ));
   const controlled = await runStep('sw-controller', async () => {
-    if (navigator.serviceWorker.controller) return true;
+    if (isStreamController()) return true;
     return new Promise<boolean>((resolve) => {
       const timer = window.setTimeout(
-        () => resolve(!!navigator.serviceWorker.controller), SW_CONTROLLER_TIMEOUT_MS,
+        () => resolve(isStreamController()), SW_CONTROLLER_TIMEOUT_MS,
       );
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         window.clearTimeout(timer);
-        resolve(true);
+        resolve(isStreamController());
       }, { once: true });
     });
   });

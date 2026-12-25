@@ -496,12 +496,68 @@ const registerStreamSw = (): Promise<ServiceWorkerRegistration> => {
   return swRegistrationPromise;
 };
 
+const SW_RELOAD_GUARD_KEY = 'tg-sw-reload-v1';
+
 // Daftarkan SW sedini mungkin (entry aplikasi) supaya halaman sudah
 // terkontrol sebelum video pertama dibuka; registrasi lazy saat play
 // di browser in-app Android sering melewati budget timeout.
+// Di browser in-app, skipWaiting+clients.claim kadang tidak memberi
+// controller ke halaman yang sudah terbuka: satu soft reload awal
+// (guard sessionStorage, tidak loop) membuat halaman terkontrol.
 export const registerStreamServiceWorkerEarly = (): void => {
   if (!('serviceWorker' in navigator)) return;
-  void registerStreamSw().catch(() => void 0);
+  void (async () => {
+    try {
+      // Bersihkan registrasi lama scope '/' dari script lain yang
+      // bisa merebut controller dari SW stream ini.
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map(async (reg) => {
+        const script = reg.active?.scriptURL || reg.waiting?.scriptURL || reg.installing?.scriptURL || '';
+        const pathname = script ? new URL(script).pathname : '';
+        if (reg.scope === `${window.location.origin}/` && pathname && pathname !== '/tg-stream-sw.js') {
+          await reg.unregister().catch(() => void 0);
+        }
+      }));
+      const registration = await registerStreamSw();
+      await waitForActiveWorker(registration);
+      if (navigator.serviceWorker.controller) {
+        try { sessionStorage.removeItem(SW_RELOAD_GUARD_KEY); } catch { void 0; }
+        return;
+      }
+      // Beri kesempatan controllerchange sebentar sebelum reload.
+      const granted = await new Promise<boolean>((resolve) => {
+        const timer = window.setTimeout(
+          () => resolve(!!navigator.serviceWorker.controller), 3000,
+        );
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          window.clearTimeout(timer);
+          resolve(true);
+        }, { once: true });
+      });
+      if (granted) {
+        try { sessionStorage.removeItem(SW_RELOAD_GUARD_KEY); } catch { void 0; }
+        return;
+      }
+      let guardSet = false;
+      try { guardSet = sessionStorage.getItem(SW_RELOAD_GUARD_KEY) === '1'; } catch { void 0; }
+      if (guardSet) {
+        directBeacon('sw-controller', false, 0,
+          `uncontrolled-after-reload scope=${registration.scope}`);
+        return;
+      }
+      // Hanya reload di awal load, sebelum user sempat berinteraksi
+      // jauh / memutar video.
+      if (performance.now() > 20000) {
+        directBeacon('sw-controller', false, 0, 'uncontrolled-late-no-reload');
+        return;
+      }
+      try { sessionStorage.setItem(SW_RELOAD_GUARD_KEY, '1'); } catch { void 0; }
+      directBeacon('sw-reload', true, Math.round(performance.now()));
+      window.location.reload();
+    } catch {
+      void 0;
+    }
+  })();
 };
 
 const waitForActiveWorker = async (registration: ServiceWorkerRegistration): Promise<void> => {

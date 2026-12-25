@@ -26,7 +26,7 @@ const withTimeout = <T,>(promise: Promise<T>, ms: number, label: string): Promis
 // Beacon diagnostik kecil ke backend supaya langkah direct yang gagal
 // terbaca di log Render (browser perangkat tidak punya console).
 // Hanya step/ok/elapsed/reason singkat; tidak ada session/token/api/chat.
-const beacon = (step: string, ok: boolean, elapsedMs: number, reason = '') => {
+export const directBeacon = (step: string, ok: boolean, elapsedMs: number, reason = '') => {
   try {
     const clean = reason.replace(/[A-Za-z0-9+/=_-]{24,}/g, '[redacted]').slice(0, 160);
     void fetch(`${getActiveBase()}/telegram/direct_log`, {
@@ -45,10 +45,10 @@ const stepLog = (step: string, startedAt: number, error?: unknown) => {
   if (error) {
     const reason = (error as {errorMessage?:string;message?:string})?.errorMessage || (error as {message?:string})?.message || 'gagal';
     console.warn('[TelegramDirect] step', { step, elapsedMs, ok: false, reason });
-    beacon(step, false, elapsedMs, reason);
+    directBeacon(step, false, elapsedMs, reason);
   } else {
     console.info('[TelegramDirect] step', { step, elapsedMs, ok: true });
-    beacon(step, true, elapsedMs);
+    directBeacon(step, true, elapsedMs);
   }
 };
 
@@ -126,6 +126,7 @@ interface FileEntry {
   media: unknown;
   chunks: Map<number, Uint8Array>;
   inflight: Map<number, Promise<Uint8Array>>;
+  chunkBeaconSent?: boolean;
 }
 
 export interface TelegramStreamRef {
@@ -463,13 +464,19 @@ const installSwListener = () => {
           return;
         }
         end = Math.min(end, entry.size - 1, start + WINDOW_SIZE - 1);
+        const chunkStartedAt = performance.now();
         const bytes = await fetchRange(entry, start, end);
+        if (!entry.chunkBeaconSent) {
+          entry.chunkBeaconSent = true;
+          directBeacon('sw-chunk', true, Math.round(performance.now() - chunkStartedAt));
+        }
         const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
         port.postMessage(
           { ok: true, size: entry.size, mime: entry.mime, start, end: start + bytes.length - 1, buffer },
           [buffer],
         );
       } catch (err) {
+        directBeacon('sw-chunk', false, 0, directErrorMessage(err));
         port.postMessage({ ok: false, status: 502, error: directErrorMessage(err) });
       }
     })();
@@ -517,7 +524,7 @@ const prepareDirectStreamInner = async (
   const size = documentSize(doc) || sizeHint;
   if (!size) throw new Error('Ukuran file Telegram tidak diketahui');
   const token = `${ref.chatId.replace('-', 'n')}-${ref.messageId}-${Math.random().toString(36).slice(2, 10)}`;
-  registry.set(token, {
+  const entry: FileEntry = {
     chatId: ref.chatId,
     messageId: ref.messageId,
     size,
@@ -525,7 +532,17 @@ const prepareDirectStreamInner = async (
     media: message.media,
     chunks: new Map(),
     inflight: new Map(),
-  });
+  };
+  registry.set(token, entry);
+  // Buktikan jalur chunk (termasuk DC media) benar-benar jalan sebelum
+  // player diberi URL direct; kalau gagal, fallback terjadi segera
+  // dengan alasan terbaca di log, bukan watchdog 25 detik.
+  try {
+    await runStep('chunk-prefetch', () => withTimeout(fetchChunk(entry, 0), FETCH_MESSAGE_TIMEOUT_MS, 'chunk pertama Telegram'));
+  } catch (err) {
+    registry.delete(token);
+    throw err;
+  }
   return `/tg-stream/${token}`;
 };
 
@@ -543,17 +560,17 @@ export const prepareDirectStream = async (
   mimeHint: string,
 ): Promise<string> => {
   const startedAt = performance.now();
-  beacon('prepare-start', true, 0);
+  directBeacon('prepare-start', true, 0);
   try {
     const url = await withTimeout(
       prepareDirectStreamInner(ref, sizeHint, mimeHint),
       PREPARE_BUDGET_MS,
       'menyiapkan stream langsung',
     );
-    beacon('prepare-ok', true, Math.round(performance.now() - startedAt));
+    directBeacon('prepare-ok', true, Math.round(performance.now() - startedAt));
     return url;
   } catch (err) {
-    beacon('prepare-fail', false, Math.round(performance.now() - startedAt), directErrorMessage(err));
+    directBeacon('prepare-fail', false, Math.round(performance.now() - startedAt), directErrorMessage(err));
     // Jangan biarkan klien yang macet meracuni percobaan berikutnya:
     // batalkan generasi klien, bersihkan promise, putuskan koneksi.
     clientGeneration += 1;

@@ -12,6 +12,7 @@ import {
   prepareDirectStream,
   releaseDirectStream,
   directErrorMessage,
+  directBeacon,
 } from '@lib/telegramdirect';
 
 const HF_SIGNED_URL_REFRESH_MS = 5 * 60 * 1000;
@@ -359,6 +360,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         console.warn('[MediaVideo] direct stream gagal, fallback ke stream server', {
           reason: directErrorMessage(err),
         });
+        directBeacon('fallback', false, 0, `prepare: ${directErrorMessage(err)}`);
         directFailedRef.current = true;
         setDirectUrl('');
         setMediaSrc(item.url);
@@ -368,13 +370,14 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       cancelled = true;
       if (preparedUrl) releaseDirectStream(preparedUrl);
     };
-  }, [item.url, item.size, item.name, isTelegramSource]);
+  }, [item.url, item.size, item.name, isTelegramSource, srcTick]);
 
   useEffect(() => {
     if (!directUrl) return;
     const timer = window.setTimeout(() => {
       const element = videoRef.current;
       if (element && element.readyState < 1 && element.currentTime === 0 && !directFailedRef.current) {
+        directBeacon('fallback', false, 25000, 'watchdog: metadata direct tidak termuat');
         directFailedRef.current = true;
         releaseDirectStream(directUrl);
         setDirectUrl('');
@@ -713,8 +716,11 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
     setIsLoading(true);
     playingIntentRef.current = true;
     if (isTelegramSource) {
+      // Retry tetap coba direct dulu; Render hanya kalau direct gagal lagi.
+      directFailedRef.current = false;
+      setDirectUrl('');
       setMediaSrc('');
-      window.setTimeout(() => setMediaSrc(item.url), 50);
+      setSrcTick(t => t + 1);
     } else {
       setSrcTick(t => t + 1);
     }
@@ -752,6 +758,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
         source: 'telegram',
         mediaErrorCode: videoEl?.error?.code ?? null,
       });
+      directBeacon('fallback', false, 0, `video-error code=${videoEl?.error?.code ?? 'null'}`);
       directFailedRef.current = true;
       resumeTimeRef.current = savedTimeRef.current;
       playingIntentRef.current = true;

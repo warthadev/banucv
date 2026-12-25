@@ -753,20 +753,10 @@ export const PlayerPanel: React.FC<{
     );
   }
 
-  const handleMediaError = async () => {
+  const handleMediaError = () => {
     if (selectedFile.media_type === 'image') {
       onImageError(toTelegramId(selectedFile.id));
       onFileGone(toTelegramId(selectedFile.id));
-    } else {
-      try {
-        const res = await fetch(streamUrl, {
-          method: 'HEAD',
-          headers: sourceType === 'hf_dataset' && hfToken ? { Authorization: `Bearer ${hfToken}` } : undefined,
-        });
-        if (res.status === 410) onFileGone(toTelegramId(selectedFile.id));
-      } catch {
-        onFileGone(toTelegramId(selectedFile.id));
-      }
     }
     onMediaLoaded(toTelegramId(selectedFile.id));
   };

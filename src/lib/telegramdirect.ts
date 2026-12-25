@@ -645,17 +645,40 @@ const mseSupported = (): boolean =>
   'MediaSource' in window &&
   typeof MediaSource.isTypeSupported === 'function';
 
-const mseMimeCandidates = (mime: string): string[] => {
+const mseMimeCandidates = (mime: string, exactCodec?: string): string[] => {
   const base = (mime || 'video/mp4').split(';')[0].trim() || 'video/mp4';
+  const codecs = [
+    ...(exactCodec ? [`${exactCodec},mp4a.40.2`, exactCodec] : []),
+    'avc1.4d401f,mp4a.40.2',
+    'avc1.42E01E,mp4a.40.2',
+    'avc1.640028,mp4a.40.2',
+    'avc1.4d401f',
+    'avc1.42E01E',
+    'avc1.640028',
+  ];
   const candidates = [
-    `${base}; codecs="avc1.640028,mp4a.40.2"`,
+    ...codecs.map((c) => `${base}; codecs="${c}"`),
     base,
-    'video/mp4; codecs="avc1.640028,mp4a.40.2"',
+    ...codecs.map((c) => `video/mp4; codecs="${c}"`),
     'video/mp4',
   ];
   return [...new Set(candidates)].filter((candidate) => {
     try { return MediaSource.isTypeSupported(candidate); } catch { return false; }
   });
+};
+
+// Codec avc1 persis dari box avcC di init segment (profile/compat/level),
+// mis. avc1.4d401f. Deklarasi mime yang tidak cocok dengan isi moov bikin
+// appendBuffer error di WebView, jadi kandidat persis dicoba paling dulu.
+const parseAvcCodec = (chunk: Uint8Array): string | undefined => {
+  for (let i = 0; i + 7 < chunk.length; i += 1) {
+    if (chunk[i] === 0x61 && chunk[i + 1] === 0x76 && chunk[i + 2] === 0x63 && chunk[i + 3] === 0x43) {
+      const hex = [chunk[i + 5], chunk[i + 6], chunk[i + 7]]
+        .map((b) => b.toString(16).padStart(2, '0')).join('');
+      return `avc1.${hex}`;
+    }
+  }
+  return undefined;
 };
 
 // Init segment MP4 (ftyp+moov) dari chunk pertama bila moov ada sebelum
@@ -697,6 +720,8 @@ class MseDirectSession {
   private totalChunks: number;
   private appendedOnce = false;
   private initSegment: Uint8Array | null = null;
+  private mimeCandidates: string[] = [];
+  private mimeIndex = 0;
   private seekWatchdog: number | null = null;
   readonly url: string;
 
@@ -734,11 +759,14 @@ class MseDirectSession {
     const startedAt = performance.now();
     try {
       const candidates = mseMimeCandidates(this.entry.mime);
+      this.mimeCandidates = candidates;
       if (!candidates.length) throw new Error('MediaSource mime tidak didukung');
       let lastError: unknown = null;
       for (const candidate of candidates) {
         try {
           this.sourceBuffer = this.mediaSource.addSourceBuffer(candidate);
+          this.mimeIndex = candidates.indexOf(candidate);
+          directBeacon('mse-mime', true, 0, candidate);
           break;
         } catch (err) {
           lastError = err;
@@ -782,7 +810,30 @@ class MseDirectSession {
       await this.waitUpdateEnd(sb);
       sb.appendBuffer(bytes as BufferSource);
     }
-    await this.waitUpdateEnd(sb);
+    try {
+      await this.waitUpdateEnd(sb);
+    } catch (err) {
+      // Append pertama gagal (deklarasi codec tidak cocok isi moov):
+      // coba kandidat mime berikutnya via changeType, termasuk codec
+      // persis dari avcC chunk ini, sebelum menyerah ke fallback.
+      if (this.appendedOnce) throw err;
+      const exact = parseAvcCodec(bytes);
+      const retry = mseMimeCandidates(this.entry.mime, exact)
+        .filter((c) => !this.mimeCandidates.slice(0, this.mimeIndex + 1).includes(c));
+      let recovered = false;
+      for (const candidate of retry) {
+        try {
+          if (typeof sb.changeType !== 'function') break;
+          sb.changeType(candidate);
+          directBeacon('mse-mime', true, 0, candidate);
+          sb.appendBuffer(bytes as BufferSource);
+          await this.waitUpdateEnd(sb);
+          recovered = true;
+          break;
+        } catch { void 0; }
+      }
+      if (!recovered) throw err;
+    }
     if (!this.appendedOnce) {
       this.appendedOnce = true;
       directBeacon('mse-append-ok', true, 0);

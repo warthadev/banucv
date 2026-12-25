@@ -9,10 +9,10 @@ import { MediaVideoModal, HF_SIGNED_URL_MAX_AGE_MS } from './mediavideomodal';
 import { resolveHfSignedUrl, downloadMediaWithName } from './mediavideomodalutils';
 import {
   parseTelegramStreamUrl,
-  prepareDirectStream,
-  releaseDirectStream,
+  prepareDirectPlayback,
   directErrorMessage,
   directBeacon,
+  type DirectPlayback,
 } from '@lib/telegramdirect';
 
 const HF_SIGNED_URL_REFRESH_MS = 5 * 60 * 1000;
@@ -223,6 +223,11 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
   const isTelegramSource = tgRef !== null;
   const [directUrl, setDirectUrl] = useState('');
   const directFailedRef = useRef(false);
+  const directPlaybackRef = useRef<DirectPlayback | null>(null);
+  const releaseDirectPlayback = useCallback(() => {
+    directPlaybackRef.current?.release();
+    directPlaybackRef.current = null;
+  }, []);
   const [mediaSrc, setMediaSrc] = useState<string>(
     needsAuthFetch || isHfSource || isTelegramSource ? '' : item.url,
   );
@@ -345,15 +350,16 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       return;
     }
     let cancelled = false;
-    let preparedUrl = '';
-    prepareDirectStream(ref, item.size || 0, guessMime(item.name, ''))
-      .then((url) => {
-        preparedUrl = url;
+    let prepared: DirectPlayback | null = null;
+    prepareDirectPlayback(ref, item.size || 0, guessMime(item.name, ''), item.duration || 0)
+      .then((playback) => {
+        prepared = playback;
         if (cancelled) {
-          releaseDirectStream(url);
+          playback.release();
           return;
         }
-        setDirectUrl(url);
+        directPlaybackRef.current = playback;
+        setDirectUrl(playback.url);
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -368,9 +374,13 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       });
     return () => {
       cancelled = true;
-      if (preparedUrl) releaseDirectStream(preparedUrl);
+      if (prepared && directPlaybackRef.current === prepared) {
+        releaseDirectPlayback();
+      } else if (prepared) {
+        prepared.release();
+      }
     };
-  }, [item.url, item.size, item.name, isTelegramSource, srcTick]);
+  }, [item.url, item.size, item.name, item.duration, isTelegramSource, srcTick, releaseDirectPlayback]);
 
   useEffect(() => {
     if (!directUrl) return;
@@ -379,13 +389,40 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       if (element && element.readyState < 1 && element.currentTime === 0 && !directFailedRef.current) {
         directBeacon('fallback', false, 25000, 'watchdog: metadata direct tidak termuat');
         directFailedRef.current = true;
-        releaseDirectStream(directUrl);
+        releaseDirectPlayback();
         setDirectUrl('');
         setMediaSrc(item.url);
         setIsLoading(true);
       }
-    }, 25000);
+    }, directUrl.startsWith('blob:') ? 45000 : 25000);
     return () => window.clearTimeout(timer);
+  }, [directUrl, item.url, releaseDirectPlayback]);
+
+  // Jalur MediaSource: pasang sesi direct ke elemen video begitu src
+  // blob terpasang. Gagal append/seek -> fallback Render dengan posisi
+  // resume, alasan tercatat beacon mse-fail/fallback.
+  useEffect(() => {
+    const playback = directPlaybackRef.current;
+    if (!directUrl || !playback || playback.kind !== 'mse' || playback.url !== directUrl) return;
+    const element = videoRef.current;
+    if (!element) return;
+    playback.attach(element, (reason) => {
+      if (directFailedRef.current) return;
+      console.warn('[MediaVideo] direct MSE gagal, fallback ke stream server', { reason });
+      directBeacon('fallback', false, 0, `mse: ${reason}`);
+      directFailedRef.current = true;
+      resumeTimeRef.current = element.currentTime > 0.5 ? element.currentTime : savedTimeRef.current;
+      playingIntentRef.current = true;
+      directPlaybackRef.current = null;
+      setDirectUrl('');
+      setCodecIssue(false);
+      setVideoErrorKind(null);
+      setErrorDetail(null);
+      settledKindRef.current = null;
+      setError(null);
+      setMediaSrc(item.url);
+      setIsLoading(true);
+    });
   }, [directUrl, item.url]);
 
   const itemUrlRef = useRef(item.url);
@@ -762,7 +799,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       directFailedRef.current = true;
       resumeTimeRef.current = savedTimeRef.current;
       playingIntentRef.current = true;
-      releaseDirectStream(directUrl);
+      releaseDirectPlayback();
       setDirectUrl('');
       setCodecIssue(false);
       setVideoErrorKind(null);
@@ -824,7 +861,7 @@ export const MediaVideo: React.FC<MediaVideoProps> = ({
       setIsLoading(false);
       onError?.(new Error(`Video playback failed: ${kind}${status ? ` (HTTP ${status})` : ''}`));
     })();
-  }, [item.type, item.url, onError, token, isVideo, mediaSrc, isHfSource, isTelegramSource, directUrl]);
+  }, [item.type, item.url, onError, token, isVideo, mediaSrc, isHfSource, isTelegramSource, directUrl, releaseDirectPlayback]);
 
   const handleVideoEnded = useCallback(() => {
     playbackMemory.delete(itemUrlRef.current);

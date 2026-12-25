@@ -623,14 +623,296 @@ const ensureServiceWorker = async (): Promise<boolean> => {
   return true;
 };
 
-const prepareDirectStreamInner = async (
+// ---------------------------------------------------------------------------
+// Jalur MediaSource (tanpa service worker): dipakai bila halaman tidak
+// terkontrol SW tg-stream (mis. SW lama /cloudview/sw.js di browser
+// in-app yang update-nya tidak terpicu). Chunk GramJS di-append berurutan
+// ke SourceBuffer; byte video tetap browser<->Telegram, Render hanya
+// metadata/beacon kecil, tidak ada outbound video.
+// ---------------------------------------------------------------------------
+
+export interface DirectPlayback {
+  kind: 'sw' | 'mse';
+  url: string;
+  attach: (video: HTMLVideoElement, onFail: (reason: string) => void) => void;
+  release: () => void;
+}
+
+let mseSessionCount = 0;
+
+const mseSupported = (): boolean =>
+  typeof window !== 'undefined' &&
+  'MediaSource' in window &&
+  typeof MediaSource.isTypeSupported === 'function';
+
+const mseMimeCandidates = (mime: string): string[] => {
+  const base = (mime || 'video/mp4').split(';')[0].trim() || 'video/mp4';
+  const candidates = [
+    `${base}; codecs="avc1.640028,mp4a.40.2"`,
+    base,
+    'video/mp4; codecs="avc1.640028,mp4a.40.2"',
+    'video/mp4',
+  ];
+  return [...new Set(candidates)].filter((candidate) => {
+    try { return MediaSource.isTypeSupported(candidate); } catch { return false; }
+  });
+};
+
+// Init segment MP4 (ftyp+moov) dari chunk pertama bila moov ada sebelum
+// mdat; dipakai ulang saat seek restart supaya parser punya konteks.
+const extractInitSegment = (chunk: Uint8Array): Uint8Array | null => {
+  let offset = 0;
+  let moovEnd = 0;
+  while (offset + 8 <= chunk.length) {
+    const view = new DataView(chunk.buffer, chunk.byteOffset + offset, 8);
+    let boxSize = view.getUint32(0);
+    const type = String.fromCharCode(chunk[offset + 4], chunk[offset + 5], chunk[offset + 6], chunk[offset + 7]);
+    if (boxSize === 1) {
+      if (offset + 16 > chunk.length) break;
+      const large = new DataView(chunk.buffer, chunk.byteOffset + offset + 8, 8);
+      boxSize = large.getUint32(0) * 4294967296 + large.getUint32(4);
+    } else if (boxSize === 0) {
+      boxSize = chunk.length - offset;
+    }
+    if (boxSize < 8) break;
+    if (type === 'moov') moovEnd = offset + boxSize;
+    if (type === 'mdat') break;
+    offset += boxSize;
+    if (moovEnd && offset >= moovEnd) break;
+  }
+  if (!moovEnd || moovEnd > chunk.length) return null;
+  return chunk.subarray(0, moovEnd);
+};
+
+class MseDirectSession {
+  private entry: FileEntry;
+  private durationHint: number;
+  private mediaSource: MediaSource;
+  private sourceBuffer: SourceBuffer | null = null;
+  private video: HTMLVideoElement | null = null;
+  private onFail: ((reason: string) => void) | null = null;
+  private disposed = false;
+  private generation = 0;
+  private nextIndex = 0;
+  private totalChunks: number;
+  private appendedOnce = false;
+  private initSegment: Uint8Array | null = null;
+  private seekWatchdog: number | null = null;
+  readonly url: string;
+
+  constructor(entry: FileEntry, durationHint: number) {
+    this.entry = entry;
+    this.durationHint = durationHint;
+    this.totalChunks = Math.max(1, Math.ceil(entry.size / CHUNK_SIZE));
+    this.mediaSource = new MediaSource();
+    this.url = URL.createObjectURL(this.mediaSource);
+    mseSessionCount += 1;
+  }
+
+  attach = (video: HTMLVideoElement, onFail: (reason: string) => void) => {
+    if (this.disposed || this.video) return;
+    this.video = video;
+    this.onFail = onFail;
+    video.addEventListener('seeking', this.handleSeeking);
+    if (this.mediaSource.readyState === 'open') {
+      this.onSourceOpen();
+    } else {
+      this.mediaSource.addEventListener('sourceopen', this.onSourceOpen, { once: true });
+    }
+  };
+
+  private fail = (reason: string) => {
+    if (this.disposed) return;
+    directBeacon('mse-fail', false, 0, reason);
+    const callback = this.onFail;
+    this.release();
+    callback?.(reason);
+  };
+
+  private onSourceOpen = () => {
+    if (this.disposed) return;
+    const startedAt = performance.now();
+    try {
+      const candidates = mseMimeCandidates(this.entry.mime);
+      if (!candidates.length) throw new Error('MediaSource mime tidak didukung');
+      let lastError: unknown = null;
+      for (const candidate of candidates) {
+        try {
+          this.sourceBuffer = this.mediaSource.addSourceBuffer(candidate);
+          break;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      if (!this.sourceBuffer) throw lastError || new Error('addSourceBuffer gagal');
+      if (this.durationHint > 0 && isFinite(this.durationHint)) {
+        try { this.mediaSource.duration = this.durationHint; } catch { void 0; }
+      }
+      directBeacon('mse-start', true, Math.round(performance.now() - startedAt));
+      void this.pump(this.generation);
+    } catch (err) {
+      this.fail(`mse-start: ${directErrorMessage(err)}`);
+    }
+  };
+
+  private waitUpdateEnd = (sb: SourceBuffer): Promise<void> => new Promise((resolve, reject) => {
+    if (!sb.updating) { resolve(); return; }
+    const onEnd = () => { cleanup(); resolve(); };
+    const onError = () => { cleanup(); reject(new Error('SourceBuffer error')); };
+    const cleanup = () => {
+      sb.removeEventListener('updateend', onEnd);
+      sb.removeEventListener('error', onError);
+    };
+    sb.addEventListener('updateend', onEnd);
+    sb.addEventListener('error', onError);
+  });
+
+  private appendBytes = async (bytes: Uint8Array): Promise<void> => {
+    const sb = this.sourceBuffer;
+    if (!sb || this.disposed) return;
+    await this.waitUpdateEnd(sb);
+    try {
+      sb.appendBuffer(bytes as BufferSource);
+    } catch (err) {
+      if ((err as { name?: string })?.name !== 'QuotaExceededError' || !this.video) throw err;
+      // Bebaskan rentang di belakang playhead lalu coba sekali lagi.
+      const removeEnd = Math.max(0, this.video.currentTime - 5);
+      if (removeEnd <= 0 || !sb.buffered.length) throw err;
+      sb.remove(0, removeEnd);
+      await this.waitUpdateEnd(sb);
+      sb.appendBuffer(bytes as BufferSource);
+    }
+    await this.waitUpdateEnd(sb);
+    if (!this.appendedOnce) {
+      this.appendedOnce = true;
+      directBeacon('mse-append-ok', true, 0);
+    }
+  };
+
+  private bufferedAhead = (): number => {
+    const video = this.video;
+    if (!video || !video.buffered.length) return 0;
+    for (let i = 0; i < video.buffered.length; i += 1) {
+      if (video.currentTime >= video.buffered.start(i) - 0.5 &&
+          video.currentTime <= video.buffered.end(i)) {
+        return video.buffered.end(i) - video.currentTime;
+      }
+    }
+    return 0;
+  };
+
+  private pump = async (generation: number): Promise<void> => {
+    try {
+      while (!this.disposed && generation === this.generation) {
+        if (this.nextIndex >= this.totalChunks) {
+          if (this.mediaSource.readyState === 'open') {
+            try { this.mediaSource.endOfStream(); } catch { void 0; }
+          }
+          directBeacon('mse-eof', true, 0);
+          return;
+        }
+        // Jangan tarik terlalu jauh di depan playhead (hemat kuota MSE
+        // dan bandwidth); metadata belum termuat -> buffered kosong,
+        // tetap append supaya moov ketemu.
+        if (this.bufferedAhead() > 30) {
+          await new Promise((resolve) => window.setTimeout(resolve, 500));
+          continue;
+        }
+        const index = this.nextIndex;
+        const bytes = await fetchChunk(this.entry, index);
+        if (this.disposed || generation !== this.generation) return;
+        if (index === 0 && !this.initSegment) {
+          this.initSegment = extractInitSegment(bytes);
+        }
+        await this.appendBytes(bytes);
+        if (generation !== this.generation) return;
+        this.nextIndex = index + 1;
+      }
+    } catch (err) {
+      if (!this.disposed && generation === this.generation) {
+        this.fail(`mse-append: ${directErrorMessage(err)}`);
+      }
+    }
+  };
+
+  private handleSeeking = () => {
+    const video = this.video;
+    const sb = this.sourceBuffer;
+    if (!video || !sb || this.disposed) return;
+    const target = video.currentTime;
+    if (!isFinite(target)) return;
+    for (let i = 0; i < video.buffered.length; i += 1) {
+      if (target >= video.buffered.start(i) && target <= video.buffered.end(i) - 0.25) {
+        return; // sudah ter-buffer, pump lanjut seperti biasa
+      }
+    }
+    const duration = isFinite(video.duration) && video.duration > 0
+      ? video.duration
+      : this.durationHint;
+    if (!duration) return;
+    directBeacon('mse-seek', true, 0, `target=${Math.round(target)}s`);
+    const generation = ++this.generation;
+    const byteOffset = Math.min(
+      this.entry.size - 1,
+      Math.max(0, Math.floor((target / duration) * this.entry.size)),
+    );
+    this.nextIndex = Math.floor(byteOffset / CHUNK_SIZE);
+    void (async () => {
+      try {
+        if (sb.updating) {
+          try { sb.abort(); } catch { void 0; }
+          await this.waitUpdateEnd(sb).catch(() => void 0);
+        }
+        if (this.disposed || generation !== this.generation) return;
+        if (sb.buffered.length) {
+          sb.remove(0, Number.MAX_SAFE_INTEGER);
+          await this.waitUpdateEnd(sb);
+        }
+        if (this.disposed || generation !== this.generation) return;
+        try { sb.timestampOffset = target; } catch { void 0; }
+        if (this.initSegment) await this.appendBytes(this.initSegment);
+        if (this.disposed || generation !== this.generation) return;
+        void this.pump(generation);
+        // MP4 progresif tidak selalu bisa resync dari tengah file;
+        // kalau frame tidak kunjung jalan, fallback Render dengan
+        // posisi resume, bukan macet selamanya.
+        if (this.seekWatchdog) window.clearTimeout(this.seekWatchdog);
+        const startTime = video.currentTime;
+        this.seekWatchdog = window.setTimeout(() => {
+          if (this.disposed || generation !== this.generation) return;
+          if (video.readyState < 3 && Math.abs(video.currentTime - startTime) < 0.5) {
+            this.fail('mse-seek-no-frames');
+          }
+        }, 10000);
+      } catch (err) {
+        if (!this.disposed && generation === this.generation) {
+          this.fail(`mse-seek: ${directErrorMessage(err)}`);
+        }
+      }
+    })();
+  };
+
+  release = () => {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.generation += 1;
+    if (this.seekWatchdog) window.clearTimeout(this.seekWatchdog);
+    if (this.video) this.video.removeEventListener('seeking', this.handleSeeking);
+    this.video = null;
+    this.onFail = null;
+    try { URL.revokeObjectURL(this.url); } catch { void 0; }
+    mseSessionCount = Math.max(0, mseSessionCount - 1);
+    if (registry.size === 0 && mseSessionCount === 0 && activeClient) {
+      void disconnectActiveClient();
+    }
+  };
+}
+
+const prepareEntry = async (
   ref: TelegramStreamRef,
   sizeHint: number,
   mimeHint: string,
-): Promise<string> => {
-  const swReady = await runStep('service-worker', () => ensureServiceWorker());
-  if (!swReady) throw new Error('Service worker belum aktif');
-  installSwListener();
+): Promise<FileEntry> => {
   if (!ref.session) throw new Error('Sesi Telegram tidak ada di URL stream');
   const client = await getClient(ref.session);
   const message = await runStep('fetch-message', () => withTimeout(
@@ -641,7 +923,6 @@ const prepareDirectStreamInner = async (
   const doc = message.media?.document;
   const size = documentSize(doc) || sizeHint;
   if (!size) throw new Error('Ukuran file Telegram tidak diketahui');
-  const token = `${ref.chatId.replace('-', 'n')}-${ref.messageId}-${Math.random().toString(36).slice(2, 10)}`;
   const entry: FileEntry = {
     chatId: ref.chatId,
     messageId: ref.messageId,
@@ -651,42 +932,89 @@ const prepareDirectStreamInner = async (
     chunks: new Map(),
     inflight: new Map(),
   };
-  registry.set(token, entry);
   // Buktikan jalur chunk (termasuk DC media) benar-benar jalan sebelum
-  // player diberi URL direct; kalau gagal, fallback terjadi segera
-  // dengan alasan terbaca di log, bukan watchdog 25 detik.
-  try {
-    await runStep('chunk-prefetch', () => withTimeout(fetchChunk(entry, 0), FETCH_MESSAGE_TIMEOUT_MS, 'chunk pertama Telegram'));
-  } catch (err) {
-    registry.delete(token);
-    throw err;
+  // player diberi jalur direct; kalau gagal, fallback terjadi segera
+  // dengan alasan terbaca di log, bukan watchdog.
+  await runStep('chunk-prefetch', () => withTimeout(fetchChunk(entry, 0), FETCH_MESSAGE_TIMEOUT_MS, 'chunk pertama Telegram'));
+  return entry;
+};
+
+const prepareDirectPlaybackInner = async (
+  ref: TelegramStreamRef,
+  sizeHint: number,
+  mimeHint: string,
+  durationHint: number,
+): Promise<DirectPlayback> => {
+  const swControlled = 'serviceWorker' in navigator && isStreamController();
+  if (swControlled) {
+    installSwListener();
+    const entry = await prepareEntry(ref, sizeHint, mimeHint);
+    const token = `${ref.chatId.replace('-', 'n')}-${ref.messageId}-${Math.random().toString(36).slice(2, 10)}`;
+    registry.set(token, entry);
+    const url = `/tg-stream/${token}`;
+    directBeacon('direct-mode', true, 0, 'sw');
+    return {
+      kind: 'sw',
+      url,
+      attach: () => void 0,
+      release: () => releaseDirectStream(url),
+    };
   }
-  return `/tg-stream/${token}`;
+  if (mseSupported() && mseMimeCandidates(mimeHint || 'video/mp4').length) {
+    // SW tetap didaftarkan di latar untuk kunjungan berikutnya, tapi
+    // play kali ini tidak menunggu controller yang tidak kunjung datang.
+    registerStreamServiceWorkerEarly();
+    const entry = await prepareEntry(ref, sizeHint, mimeHint);
+    const session = new MseDirectSession(entry, durationHint);
+    directBeacon('direct-mode', true, 0, 'mse sw-not-controlled');
+    return {
+      kind: 'mse',
+      url: session.url,
+      attach: session.attach,
+      release: session.release,
+    };
+  }
+  // MSE tidak didukung: jalur lama, tunggu SW terkontrol.
+  const swReady = await runStep('service-worker', () => ensureServiceWorker());
+  if (!swReady) throw new Error('Service worker belum aktif');
+  installSwListener();
+  const entry = await prepareEntry(ref, sizeHint, mimeHint);
+  const token = `${ref.chatId.replace('-', 'n')}-${ref.messageId}-${Math.random().toString(36).slice(2, 10)}`;
+  registry.set(token, entry);
+  const url = `/tg-stream/${token}`;
+  directBeacon('direct-mode', true, 0, 'sw-after-wait');
+  return {
+    kind: 'sw',
+    url,
+    attach: () => void 0,
+    release: () => releaseDirectStream(url),
+  };
 };
 
 export const releaseDirectStream = (url: string) => {
   const match = /\/tg-stream\/(.+)$/.exec(url || '');
   if (match) registry.delete(match[1]);
-  if (registry.size === 0 && activeClient) {
+  if (registry.size === 0 && mseSessionCount === 0 && activeClient) {
     void disconnectActiveClient();
   }
 };
 
-export const prepareDirectStream = async (
+export const prepareDirectPlayback = async (
   ref: TelegramStreamRef,
   sizeHint: number,
   mimeHint: string,
-): Promise<string> => {
+  durationHint = 0,
+): Promise<DirectPlayback> => {
   const startedAt = performance.now();
   directBeacon('prepare-start', true, 0);
   try {
-    const url = await withTimeout(
-      prepareDirectStreamInner(ref, sizeHint, mimeHint),
+    const playback = await withTimeout(
+      prepareDirectPlaybackInner(ref, sizeHint, mimeHint, durationHint),
       PREPARE_BUDGET_MS,
       'menyiapkan stream langsung',
     );
-    directBeacon('prepare-ok', true, Math.round(performance.now() - startedAt));
-    return url;
+    directBeacon('prepare-ok', true, Math.round(performance.now() - startedAt), playback.kind);
+    return playback;
   } catch (err) {
     directBeacon('prepare-fail', false, Math.round(performance.now() - startedAt), directErrorMessage(err));
     // Jangan biarkan klien yang macet meracuni percobaan berikutnya:
@@ -699,3 +1027,9 @@ export const prepareDirectStream = async (
     throw err;
   }
 };
+
+export const prepareDirectStream = async (
+  ref: TelegramStreamRef,
+  sizeHint: number,
+  mimeHint: string,
+): Promise<string> => (await prepareDirectPlayback(ref, sizeHint, mimeHint)).url;

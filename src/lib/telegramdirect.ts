@@ -8,7 +8,9 @@ const WINDOW_SIZE = 4 * 1024 * 1024;
 const MAX_CACHED_CHUNKS = 160;
 const PREPARE_BUDGET_MS = 20000;
 const CONNECT_TIMEOUT_MS = 10000;
-const SW_TIMEOUT_MS = 4000;
+const SW_REGISTER_TIMEOUT_MS = 8000;
+const SW_READY_TIMEOUT_MS = 10000;
+const SW_CONTROLLER_TIMEOUT_MS = 6000;
 const FETCH_MESSAGE_TIMEOUT_MS = 10000;
 
 const withTimeout = <T,>(promise: Promise<T>, ms: number, label: string): Promise<T> =>
@@ -483,26 +485,67 @@ const installSwListener = () => {
   });
 };
 
+let swRegistrationPromise: Promise<ServiceWorkerRegistration> | null = null;
+
+const registerStreamSw = (): Promise<ServiceWorkerRegistration> => {
+  if (!swRegistrationPromise) {
+    swRegistrationPromise = navigator.serviceWorker
+      .register('/tg-stream-sw.js?v=2', { scope: '/', updateViaCache: 'none' })
+      .catch((err) => { swRegistrationPromise = null; throw err; });
+  }
+  return swRegistrationPromise;
+};
+
+// Daftarkan SW sedini mungkin (entry aplikasi) supaya halaman sudah
+// terkontrol sebelum video pertama dibuka; registrasi lazy saat play
+// di browser in-app Android sering melewati budget timeout.
+export const registerStreamServiceWorkerEarly = (): void => {
+  if (!('serviceWorker' in navigator)) return;
+  void registerStreamSw().catch(() => void 0);
+};
+
+const waitForActiveWorker = async (registration: ServiceWorkerRegistration): Promise<void> => {
+  const poke = () => {
+    if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+  };
+  poke();
+  if (registration.active) return;
+  await new Promise<void>((resolve) => {
+    const check = () => { poke(); if (registration.active) { cleanup(); resolve(); } };
+    const onUpdate = () => {
+      const worker = registration.installing || registration.waiting;
+      if (worker) worker.addEventListener('statechange', check);
+      check();
+    };
+    const cleanup = () => registration.removeEventListener('updatefound', onUpdate);
+    registration.addEventListener('updatefound', onUpdate);
+    onUpdate();
+    void navigator.serviceWorker.ready.then(() => { cleanup(); resolve(); });
+  });
+};
+
 const ensureServiceWorker = async (): Promise<boolean> => {
   if (!('serviceWorker' in navigator)) return false;
-  await withTimeout(
-    (async () => {
-      const registration = await navigator.serviceWorker.register('/tg-stream-sw.js?v=2', { scope: '/' });
-      await registration.update().catch(() => void 0);
-      if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-      await navigator.serviceWorker.ready;
-    })(),
-    SW_TIMEOUT_MS,
-    'service worker stream',
-  );
-  if (navigator.serviceWorker.controller) return true;
-  return new Promise<boolean>((resolve) => {
-    const timer = window.setTimeout(() => resolve(!!navigator.serviceWorker.controller), 3000);
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      window.clearTimeout(timer);
-      resolve(true);
-    }, { once: true });
+  const registration = await runStep('sw-register', () => withTimeout(
+    registerStreamSw(), SW_REGISTER_TIMEOUT_MS, 'registrasi service worker',
+  ));
+  await runStep('sw-ready', () => withTimeout(
+    waitForActiveWorker(registration), SW_READY_TIMEOUT_MS, 'aktivasi service worker',
+  ));
+  const controlled = await runStep('sw-controller', async () => {
+    if (navigator.serviceWorker.controller) return true;
+    return new Promise<boolean>((resolve) => {
+      const timer = window.setTimeout(
+        () => resolve(!!navigator.serviceWorker.controller), SW_CONTROLLER_TIMEOUT_MS,
+      );
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        window.clearTimeout(timer);
+        resolve(true);
+      }, { once: true });
+    });
   });
+  if (!controlled) throw new Error('Halaman belum terkontrol service worker');
+  return true;
 };
 
 const prepareDirectStreamInner = async (

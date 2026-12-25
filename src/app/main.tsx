@@ -27,11 +27,14 @@ import "@styles/components.css";
 import "@styles/utilities.css";
 import { initializeFirebase } from "@lib/firebase";
 import { initActiveBase } from "@lib/api";
+import { registerStreamServiceWorkerEarly } from "@lib/telegramdirect";
 
 const rootElement = document.getElementById("root");
 
 if (rootElement) {
   rootElement.classList.add("global-responsive-page");
+
+  registerStreamServiceWorkerEarly();
 
   const bootstrap = async () => {
     try {
